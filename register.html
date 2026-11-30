@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101f3c">
   <title>Create Account | AHRUH</title>
 
   <style>
@@ -84,7 +85,7 @@
     }
 
     .form-section {
-      padding: 45px 45px;
+      padding: 45px;
     }
 
     .form-section h2 {
@@ -329,88 +330,61 @@
 
           <div class="field">
             <label for="firstName">First Name</label>
-            <input
-              type="text"
-              id="firstName"
+            <input type="text" id="firstName"
               name="firstName"
               placeholder="Enter first name"
-              autocomplete="given-name"
-              required
-            >
+              autocomplete="given-name" required>
           </div>
 
           <div class="field">
             <label for="lastName">Last Name</label>
-            <input
-              type="text"
-              id="lastName"
+            <input type="text" id="lastName"
               name="lastName"
               placeholder="Enter last name"
-              autocomplete="family-name"
-              required
-            >
+              autocomplete="family-name" required>
           </div>
 
           <div class="field full">
             <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
+            <input type="email" id="email"
               name="email"
               placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
+              autocomplete="email" required>
           </div>
 
           <div class="field full">
             <label for="phone">Phone Number</label>
-            <input
-              type="tel"
-              id="phone"
+            <input type="tel" id="phone"
               name="phone"
               placeholder="Enter your phone number"
-              autocomplete="tel"
-              required
-            >
+              autocomplete="tel" required>
           </div>
 
           <div class="field">
             <label for="password">Create Password</label>
-            <input
-              type="password"
-              id="password"
+            <input type="password" id="password"
               name="password"
               placeholder="Create password"
               autocomplete="new-password"
-              minlength="8"
-              required
-            >
+              minlength="8" required>
           </div>
 
           <div class="field">
             <label for="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
+            <input type="password" id="confirmPassword"
               name="confirmPassword"
               placeholder="Confirm password"
               autocomplete="new-password"
-              minlength="8"
-              required
-            >
+              minlength="8" required>
           </div>
 
           <div class="field full">
             <label for="referralCode">
               Referral Code <span class="optional">(Optional)</span>
             </label>
-            <input
-              type="text"
-              id="referralCode"
+            <input type="text" id="referralCode"
               name="referralCode"
-              placeholder="Enter referral code if you have one"
-            >
+              placeholder="Enter referral code if you have one">
           </div>
 
         </div>
@@ -455,15 +429,9 @@
   </main>
 
   <script>
-    /*
-      IMPORTANT:
-      Replace this placeholder with your real backend endpoint
-      when the AHRUH backend is deployed.
-
-      Do not put your Flutterwave secret key in this file.
-    */
-
-    const REGISTRATION_API = "/api/register";
+    // AHRUH backend address
+    const REGISTRATION_API =
+      "https://ahruh-backend.onrender.com/api/register";
 
     const form = document.getElementById("registerForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -506,11 +474,6 @@
         return;
       }
 
-      if (!document.getElementById("terms").checked) {
-        showError("Please accept the Terms and Conditions.");
-        return;
-      }
-
       submitBtn.disabled = true;
       submitBtn.textContent = "Connecting to Payment...";
 
@@ -526,8 +489,7 @@
             email,
             phone,
             password,
-            referralCode,
-            currency: "NGN"
+            referralCode
           })
         });
 
@@ -545,7 +507,7 @@
           );
         }
 
-        // Redirect the user to the secure Flutterwave checkout.
+        // Redirect to Flutterwave's secure checkout.
         window.location.assign(result.checkout_url);
 
       } catch (error) {

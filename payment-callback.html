@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1d36">
+  <title>Payment Verification | AHRUH</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b1d36;
+      font-family: Arial, sans-serif;
+      color: #18243a;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      padding: 42px 28px;
+      background: #fff;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    .logo {
+      color: #d7ad43;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 32px;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 25px;
+      border: 4px solid #eee;
+      border-top-color: #d7ad43;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 22px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .success {
+      background: #e5f6eb;
+      color: #168344;
+    }
+
+    .failure {
+      background: #fdeaea;
+      color: #c73535;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-bottom: 13px;
+    }
+
+    p {
+      color: #687386;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: none;
+      margin-top: 28px;
+      padding: 15px 25px;
+      background: #d7ad43;
+      color: #17243a;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    .support {
+      margin-top: 22px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+    <div class="logo">Ⓐ AHRUH</div>
+
+    <div class="spinner" id="spinner"></div>
+
+    <div class="status-icon success" id="successIcon">
+      ✓
+    </div>
+
+    <div class="status-icon failure" id="failureIcon">
+      !
+    </div>
+
+    <h1 id="heading">Verifying Your Payment</h1>
+
+    <p id="message">
+      Please wait while we securely confirm your
+      Flutterwave payment. Do not close this page.
+    </p>
+
+    <a href="login.html" class="button" id="loginButton">
+      Continue to Sign In
+    </a>
+
+    <a href="register.html" class="button" id="retryButton">
+      Return to Registration
+    </a>
+
+    <p class="support" id="support"></p>
+  </main>
+
+  <script>
+    const API_URL = "https://ahruh-backend.onrender.com";
+
+    const spinner = document.getElementById("spinner");
+    const heading = document.getElementById("heading");
+    const message = document.getElementById("message");
+    const successIcon = document.getElementById("successIcon");
+    const failureIcon = document.getElementById("failureIcon");
+    const loginButton = document.getElementById("loginButton");
+    const retryButton = document.getElementById("retryButton");
+    const support = document.getElementById("support");
+
+    function showFailure(text) {
+      spinner.style.display = "none";
+      failureIcon.style.display = "flex";
+      heading.textContent = "Payment Not Confirmed";
+      message.textContent = text;
+      retryButton.style.display = "inline-block";
+      support.textContent =
+        "If you were charged, please contact AHRUH support before paying again.";
+    }
+
+    async function verifyPayment() {
+      const params = new URLSearchParams(window.location.search);
+
+      const transactionId = params.get("transaction_id");
+      const txRef = params.get("tx_ref");
+      const paymentStatus = params.get("status");
+
+      if (
+        !transactionId ||
+        !txRef ||
+        paymentStatus !== "successful"
+      ) {
+        showFailure(
+          "We could not confirm a successful payment. Please check your transaction details."
+        );
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${API_URL}/api/payments/verify`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              transaction_id: transactionId,
+              tx_ref: txRef
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (
+          !response.ok ||
+          !result.account_activated ||
+          !result.member_id
+        ) {
+          throw new Error(
+            result.message || "Payment verification failed."
+          );
+        }
+
+        spinner.style.display = "none";
+        successIcon.style.display = "flex";
+
+        heading.textContent = "Payment Confirmed!";
+        message.textContent =
+          "Your AHRUH registration payment has been verified. Your membership ID is " +
+          result.member_id +
+          ". You can now continue to sign in.";
+
+        loginButton.style.display = "inline-block";
+
+      } catch (error) {
+        console.error("Payment verification error:", error);
+
+        showFailure(
+          "We could not complete payment verification. Please do not pay again until your transaction has been checked."
+        );
+      }
+    }
+
+    verifyPayment();
+  </script>
+
+</body>
+</html>

@@ -16,116 +16,234 @@
 
     body {
       min-height: 100vh;
-      background: #f3f5f9;
+      background: #0b1930;
+      color: white;
+    }
+
+    /* TOP NAVIGATION */
+
+    .navbar {
+      height: 88px;
+      background: #0b1930;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: white;
+      text-decoration: none;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border: 2px solid #e5bd61;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      color: #142541;
+      color: #e5bd61;
+      font-size: 24px;
+      font-weight: bold;
     }
 
-    .container {
-      width: 100%;
-      max-width: 950px;
-      min-height: 570px;
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 12px 45px rgba(15,31,56,0.10);
-    }
-
-    .welcome-panel {
-      background: #10213f;
+    .menu-button {
+      background: none;
+      border: none;
       color: white;
-      padding: 45px 35px;
+      font-size: 34px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      right: 5%;
+      top: 76px;
+      width: 210px;
+      background: #142746;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 9px;
+      padding: 12px;
+      z-index: 10;
+    }
+
+    .nav-links.show {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
     }
 
-    .coin {
-      width: 105px;
-      height: 105px;
-      border-radius: 50%;
-      border: 5px solid #d9ad4d;
-      background: linear-gradient(145deg,#f5d989,#c99832);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #10213f;
-      font-size: 42px;
-      font-weight: bold;
-      box-shadow: 0 0 0 7px rgba(217,173,77,0.13);
-      margin-bottom: 28px;
-    }
-
-    .welcome-panel h1 {
-      font-size: 31px;
-      line-height: 1.3;
-      margin-bottom: 15px;
-    }
-
-    .welcome-panel h1 span {
-      color: #e5bf68;
-    }
-
-    .welcome-panel p {
-      color: #d7deeb;
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 13px 12px;
       font-size: 14px;
-      line-height: 1.9;
-      max-width: 300px;
-    }
-
-    .welcome-divider {
-      width: 55px;
-      height: 3px;
-      background: #d9ad4d;
-      margin: 27px 0;
       border-radius: 5px;
     }
 
-    .welcome-bottom {
-      color: #e5bf68;
-      font-size: 13px;
-      line-height: 1.7;
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.08);
+      color: #e5bd61;
     }
 
-    .form-panel {
-      padding: 55px 48px;
+    /* MAIN HERO AREA */
+
+    .hero {
+      min-height: calc(100vh - 88px);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 78% 25%,
+          rgba(46,83,124,0.55),
+          transparent 38%
+        ),
+        linear-gradient(115deg, #0b1930, #142d50 65%, #0c1c35);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      padding: 65px 5%;
     }
 
-    .form-panel h2 {
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(225,187,92,0.08);
+      border-radius: 50%;
+      right: -150px;
+      bottom: -170px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.75fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    /* LEFT WELCOME CONTENT */
+
+    .welcome-content {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #e7c66f;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow span {
+      width: 36px;
+      height: 3px;
+      background: #e7c66f;
+      display: inline-block;
+    }
+
+    .welcome-content h1 {
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+      margin-bottom: 27px;
+    }
+
+    .welcome-content h1 span {
+      color: #e7bd5d;
+    }
+
+    .welcome-content p {
+      max-width: 590px;
+      color: #c4cedd;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .gold-line {
+      width: 52px;
+      height: 3px;
+      background: #e7bd5d;
+      margin-top: 35px;
+    }
+
+    .coin-decoration {
+      position: absolute;
+      right: -5px;
+      bottom: -90px;
+      width: 145px;
+      height: 145px;
+      border: 5px solid rgba(224,185,91,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(224,185,91,0.22);
+      font-size: 65px;
+      font-weight: bold;
+      box-shadow: inset 0 0 0 7px rgba(224,185,91,0.06);
+      pointer-events: none;
+    }
+
+    /* LOGIN FORM */
+
+    .login-panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      color: #152642;
+      border-radius: 13px;
+      padding: 37px 34px;
+      box-shadow: 0 20px 65px rgba(0,0,0,0.24);
+      justify-self: end;
+    }
+
+    .login-panel h2 {
       font-size: 28px;
       margin-bottom: 9px;
     }
 
-    .subtitle {
-      color: #818a9a;
+    .login-subtitle {
+      color: #7c8798;
       font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 32px;
+      line-height: 1.6;
+      margin-bottom: 29px;
     }
 
     .field {
       margin-bottom: 21px;
     }
 
-    label {
+    .field label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 9px;
       color: #263751;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 9px;
     }
 
-    input {
+    .field input {
       width: 100%;
       height: 49px;
       border: 1px solid #dce1e9;
@@ -133,9 +251,11 @@
       padding: 0 14px;
       font-size: 14px;
       outline: none;
+      color: #172847;
+      background: white;
     }
 
-    input:focus {
+    .field input:focus {
       border-color: #c69b3c;
       box-shadow: 0 0 0 3px rgba(198,155,60,0.10);
     }
@@ -161,6 +281,7 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     .submit-btn:hover {
@@ -201,46 +322,110 @@
     }
 
     .back-home {
-      display: block;
-      text-align: center;
-      margin-top: 22px;
+      display: inline-block;
+      margin-top: 23px;
       color: #687286;
       font-size: 13px;
       text-decoration: none;
     }
 
-    @media(max-width: 700px) {
-      body {
-        padding: 0;
-        align-items: flex-start;
+    /* MOBILE DESIGN */
+
+    @media(max-width: 850px) {
+      .hero {
+        padding: 55px 6%;
       }
 
-      .container {
+      .hero-content {
         grid-template-columns: 1fr;
-        border-radius: 0;
+        gap: 42px;
       }
 
-      .welcome-panel {
-        padding: 35px 22px;
+      .welcome-content {
+        max-width: 650px;
       }
 
-      .coin {
-        width: 78px;
+      .welcome-content h1 {
+        font-size: clamp(36px, 8vw, 49px);
+      }
+
+      .login-panel {
+        justify-self: start;
+        max-width: 520px;
+      }
+
+      .coin-decoration {
+        right: 0;
+        bottom: auto;
+        top: 180px;
+        width: 100px;
+        height: 100px;
+        font-size: 45px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .navbar {
         height: 78px;
-        font-size: 30px;
+        padding: 0 22px;
+      }
+
+      .brand {
+        font-size: 22px;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 78px);
+        padding: 48px 22px 55px;
+      }
+
+      .hero-content {
+        gap: 35px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        margin-bottom: 25px;
+      }
+
+      .welcome-content h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
         margin-bottom: 19px;
       }
 
-      .welcome-panel h1 {
-        font-size: 26px;
+      .welcome-content p {
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 95%;
       }
 
-      .welcome-divider {
-        margin: 17px 0;
+      .gold-line {
+        margin-top: 24px;
       }
 
-      .form-panel {
-        padding: 38px 24px;
+      .coin-decoration {
+        width: 76px;
+        height: 76px;
+        font-size: 35px;
+        right: -8px;
+        top: 170px;
+      }
+
+      .login-panel {
+        padding: 29px 23px;
+        border-radius: 10px;
+      }
+
+      .login-panel h2 {
+        font-size: 25px;
       }
     }
   </style>
@@ -248,95 +433,135 @@
 
 <body>
 
-  <main class="container">
+  <header class="navbar">
 
-    <section class="welcome-panel">
+    <a href="index.html" class="brand">
+      <span class="brand-logo">A</span>
+      AHRUH
+    </a>
 
-      <div class="coin">A</div>
+    <button
+      class="menu-button"
+      id="menuButton"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
 
-      <h1>Welcome Back to <span>AHRUH</span></h1>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="register.html">Join AHRUH</a>
+      <a href="login.html">Sign In</a>
+    </nav>
 
-      <p>
-        Your AHRUH journey continues here.
-        Sign in to access your account, explore opportunities
-        and stay connected with the community.
-      </p>
+  </header>
 
-      <div class="welcome-divider"></div>
+  <main class="hero">
 
-      <div class="welcome-bottom">
-        Good to have you back.<br>
-        Welcome home.
-      </div>
+    <div class="hero-content">
 
-    </section>
+      <section class="welcome-content">
 
-    <section class="form-panel">
-
-      <h2>Sign In</h2>
-
-      <p class="subtitle">
-        Enter your account details to continue.
-      </p>
-
-      <form id="loginForm">
-
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required
-          >
+        <div class="eyebrow">
+          <span></span>
+          WELCOME BACK TO AHRUH
         </div>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-          >
-        </div>
+        <h1>
+          More Than Just <span>Rewards.</span><br>
+          Your Community.
+        </h1>
 
-        <a href="forgot-password.html" class="forgot">
-          Forgot Password?
+        <p>
+          Your AHRUH journey continues here. Sign in to access
+          your account, discover opportunities, participate in
+          exciting activities and stay connected with the
+          growing AHRUH community.
+        </p>
+
+        <div class="gold-line"></div>
+
+        <div class="coin-decoration">A</div>
+
+      </section>
+
+      <section class="login-panel">
+
+        <h2>Welcome Back</h2>
+
+        <p class="login-subtitle">
+          Sign in to your AHRUH account to continue.
+        </p>
+
+        <form id="loginForm">
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <a href="forgot-password.html" class="forgot">
+            Forgot Password?
+          </a>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            id="submitBtn"
+          >
+            Sign In
+          </button>
+
+          <div id="message" class="message" role="alert"></div>
+
+        </form>
+
+        <p class="register">
+          Don't have an account?
+          <a href="register.html">Create Account</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+          ← Back to Home
         </a>
 
-        <button type="submit" class="submit-btn" id="submitBtn">
-          Sign In
-        </button>
+      </section>
 
-        <div id="message" class="message" role="alert"></div>
-
-      </form>
-
-      <p class="register">
-        Don't have an account?
-        <a href="register.html">Create Account</a>
-      </p>
-
-      <a href="index.html" class="back-home">
-        ← Back to Home
-      </a>
-
-    </section>
+    </div>
 
   </main>
 
   <script>
-    /*
-      Backend endpoint placeholder.
-      The login backend will verify credentials and create
-      a secure authenticated session.
-    */
+    // Navigation menu
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
 
+    menuButton.addEventListener("click", function() {
+      const isOpen = navLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Login backend connection placeholder
     const LOGIN_API = "/api/login";
 
     const form = document.getElementById("loginForm");

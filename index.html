@@ -3,667 +3,856 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1830">
-  <meta name="description" content="AHRUH — Earn, participate and celebrate with the AHRUH community.">
-  <title>AHRUH — Rewards Community</title>
-  <link rel="manifest" href="./manifest.webmanifest">
+
+  <title>AHRUH | A New Way to Participate</title>
+
+  <meta name="description" content="Welcome to AHRUH. Explore G-Coin mining, giveaways, raffle draws and exciting community competitions.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --navy: #0b1830;
-      --gold: #e8b94f;
-      --gold2: #f7d982;
-      --ink: #142033;
-      --muted: #718096;
-      --paper: #f5f7fb;
-      --line: #e7ebf2;
+      --navy-light: #142b4c;
+      --gold: #e6b94f;
+      --gold-light: #f5d98d;
+      --white: #ffffff;
+      --background: #f7f8fb;
+      --text: #17243a;
+      --muted: #758196;
+      --border: #e9edf3;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--background);
+      color: var(--text);
       font-family: "DM Sans", sans-serif;
     }
 
-    button, a { font: inherit; }
-    button { cursor: pointer; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-    .topbar {
-      height: 68px;
+    button {
+      font-family: inherit;
+    }
+
+    /* HEADER */
+
+    .header {
+      width: 100%;
+      height: 78px;
       background: var(--navy);
-      color: white;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 max(20px, calc((100% - 1120px)/2));
+      padding: 0 7%;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 100;
     }
 
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       color: white;
-      text-decoration: none;
-      font: 800 23px Manrope, sans-serif;
-      letter-spacing: 2px;
+      font-family: Manrope, sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 3px;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
+    .logo-symbol {
+      width: 39px;
+      height: 39px;
       border: 2px solid var(--gold);
       border-radius: 50%;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
+
+    .navigation a {
+      color: #d8dfeb;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .navigation a:hover {
       color: var(--gold);
     }
 
-    .top-actions {
+    .header-buttons {
       display: flex;
-      gap: 10px;
       align-items: center;
+      gap: 12px;
     }
 
-    .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 17px;
-      font-weight: 700;
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      border-radius: 9px;
+      padding: 13px 21px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
     }
 
-    .btn-gold {
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-gold {
       background: var(--gold);
       color: var(--navy);
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid #52627a;
-      color: white;
+    .button-gold:hover {
+      background: var(--gold-light);
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: auto;
-      padding: 28px 20px 110px;
+    .button-outline {
+      border: 1px solid #66748a;
+      color: white;
+      background: transparent;
     }
+
+    .menu-button {
+      display: none;
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
 
     .hero {
-      background: linear-gradient(125deg, #0b1830, #17345b);
-      color: white;
-      border-radius: 24px;
-      padding: 34px;
-      display: grid;
-      grid-template-columns: 1.4fr .8fr;
-      gap: 20px;
+      background:
+        radial-gradient(circle at 85% 30%, #29476b 0, transparent 32%),
+        linear-gradient(115deg, #0b1830 0%, #122b4c 100%);
+      min-height: 570px;
+      padding: 95px 8%;
+      display: flex;
       align-items: center;
-      min-height: 250px;
       position: relative;
       overflow: hidden;
     }
 
-    .eyebrow {
-      color: var(--gold2);
-      font-size: 12px;
+    .hero-content {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2px;
+      color: white;
+      max-width: 680px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      max-width: 500px;
+      color: #c5d0df;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-top: 23px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .button {
+      min-width: 155px;
+      min-height: 50px;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 330px;
+      height: 330px;
+      border: 1px solid #ffffff19;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #ffffff12;
+      border-radius: 50%;
+    }
+
+    .hero-decoration::before {
+      width: 260px;
+      height: 260px;
+    }
+
+    .hero-decoration::after {
+      width: 390px;
+      height: 390px;
+    }
+
+    .hero-coin {
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      border: 9px double #a97722;
+      background:
+        radial-gradient(circle at 33% 25%,
+        #fff5c9 0%,
+        #f5d47e 28%,
+        #dca53e 65%,
+        #98651d 100%);
+      box-shadow:
+        0 20px 50px #0006,
+        inset 0 0 0 5px #ffedaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #795015;
+      font-family: Manrope, sans-serif;
+      font-size: 78px;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      max-width: 1100px;
+      margin: auto;
+      padding: 85px 25px 35px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: #a57a29;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .hero h1 {
-      font: 800 clamp(30px, 5vw, 48px)/1.1 Manrope, sans-serif;
-      margin: 12px 0;
-    }
-
-    .hero p {
-      color: #d3dceb;
-      max-width: 520px;
-      line-height: 1.65;
-      margin: 0 0 22px;
-    }
-
-    .hero-art {
-      display: flex;
-      justify-content: center;
-    }
-
-    .coin {
-      width: 154px;
-      height: 154px;
-      border-radius: 50%;
-      border: 8px double #b98527;
-      background: radial-gradient(circle at 35% 28%, #fff1b8, #f4cf70 22%, #d69b2f 63%, #98651c);
-      box-shadow: 0 12px 28px #0005, inset 0 0 0 5px #ffedaa;
-      display: grid;
-      place-items: center;
-      color: #795015;
-      font: 800 60px Manrope;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      margin: 30px 2px 14px;
-    }
-
-    .section-head h2 {
-      font: 800 20px Manrope;
-      margin: 0;
+    .intro h2,
+    .activities-heading h2 {
+      font-family: Manrope, sans-serif;
       color: var(--navy);
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 13px;
     }
 
-    .section-head p {
-      margin: 5px 0 0;
+    .intro p {
+      max-width: 620px;
+      margin: 15px auto 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 15px;
+      line-height: 1.8;
     }
 
-    .stats {
+    /* ACTIVITIES */
+
+    .activities {
+      max-width: 1120px;
+      padding: 35px 25px 90px;
+      margin: auto;
+    }
+
+    .activities-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .activities-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
 
-    .stat, .panel, .feature {
+    .activity-card {
       background: white;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px 21px;
+      min-height: 225px;
+      transition: transform .2s, box-shadow .2s;
     }
 
-    .stat small { color: var(--muted); }
-
-    .stat strong {
-      display: block;
-      font: 800 25px Manrope;
-      color: var(--navy);
-      margin-top: 7px;
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #142b4c10;
     }
 
-    .hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .feature {
-      min-height: 155px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .feature-icon {
-      width: 39px;
-      height: 39px;
-      border-radius: 12px;
-      background: #fff5db;
-      color: #9a6b14;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    .feature h3 {
-      font: 800 16px Manrope;
-      margin: 13px 0 5px;
-      color: var(--navy);
-    }
-
-    .feature p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .notice {
-      background: #fff9e9;
-      border: 1px solid #f0dfb2;
-      color: #6f551b;
-      padding: 14px 16px;
+    .activity-icon {
+      width: 49px;
+      height: 49px;
       border-radius: 13px;
-      font-size: 13px;
-      line-height: 1.55;
+      background: #fff5dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      color: #987020;
+    }
+
+    .activity-card h3 {
+      font-family: Manrope, sans-serif;
+      font-size: 16px;
+      color: var(--navy);
       margin-top: 20px;
     }
 
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .page-title {
-      font: 800 29px Manrope;
-      color: var(--navy);
-      margin: 4px 0 8px;
-    }
-
-    .lead {
+    .activity-card p {
       color: var(--muted);
-      line-height: 1.65;
-      margin: 0 0 22px;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 9px;
     }
 
-    .panel { margin-top: 16px; }
-
-    .panel h3 {
-      font: 800 17px Manrope;
-      color: var(--navy);
-      margin: 0 0 8px;
-    }
-
-    .panel p {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .mining-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .mine-card {
-      background: linear-gradient(150deg, #0b1830, #17345b);
-      color: white;
-      border-radius: 20px;
-      padding: 25px;
-      text-align: center;
-    }
-
-    .mine-card h3 { color: white; }
-    .mine-card p { color: #d1dced; }
-
-    .mine-coin {
-      width: 170px;
-      height: 170px;
-      margin: 20px auto;
-      border-radius: 50%;
-      border: 9px double #ad7b25;
-      background: radial-gradient(circle at 35% 25%, #fff1b8, #f1c65d 35%, #d69b2f 72%, #95621c);
-      box-shadow: 0 10px 28px #0005, inset 0 0 0 5px #ffedaa;
-      color: #765018;
-      font: 800 54px Manrope;
-      display: grid;
-      place-items: center;
-    }
-
-    .mine-coin:disabled {
-      opacity: .65;
-      cursor: not-allowed;
-    }
-
-    .rule {
-      display: flex;
-      justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      gap: 10px;
-    }
-
-    .rule span { color: var(--muted); }
-
-    .pill {
+    .activity-link {
       display: inline-block;
-      background: #eef2f8;
-      color: #4b5b73;
-      border-radius: 99px;
-      padding: 6px 10px;
-      font-size: 11px;
+      color: #987020;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 18px;
+    }
+
+    /* MEMBERSHIP CTA */
+
+    .join-section {
+      max-width: 1060px;
+      margin: 0 auto 85px;
+      padding: 48px;
+      border-radius: 20px;
+      background: linear-gradient(115deg, #112744, #0b1830);
+      text-align: center;
+      color: white;
+    }
+
+    .join-section h2 {
+      font-family: Manrope, sans-serif;
+      font-size: 30px;
       font-weight: 800;
     }
 
-    .bottom-nav { display: none; }
+    .join-section p {
+      max-width: 550px;
+      margin: 13px auto 24px;
+      color: #c4d0df;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
 
     .footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 20px;
-      text-align: center;
-      color: var(--muted);
+      background: #081326;
+      padding: 40px 7% 25px;
+      color: #aeb9ca;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+      padding-bottom: 27px;
+      border-bottom: 1px solid #ffffff17;
+    }
+
+    .footer-brand {
+      color: white;
+      font-family: Manrope, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: #aeb9ca;
       font-size: 12px;
     }
 
-    @media(max-width:700px) {
-      .topbar { height: 60px; padding: 0 16px; }
-      .brand { font-size: 20px; }
-      .top-actions .btn-outline { display: none; }
-      .wrap { padding: 18px 15px 100px; }
-      .hero {
-        padding: 24px 20px;
-        grid-template-columns: 1fr;
-        min-height: 0;
-      }
-      .hero-art { display: none; }
-      .hero h1 { font-size: 32px; }
-      .stats { gap: 9px; }
-      .stat { padding: 14px 11px; }
-      .stat strong { font-size: 20px; }
-      .stat small { font-size: 11px; }
-      .features {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .feature { padding: 14px; min-height: 145px; }
-      .mining-layout { grid-template-columns: 1fr; }
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #8390a3;
+    }
 
-      .bottom-nav {
-        position: fixed;
-        bottom: 0;
+    /* MOBILE */
+
+    @media(max-width: 950px) {
+      .navigation {
+        gap: 15px;
+      }
+
+      .hero-decoration {
+        right: 2%;
+        opacity: .65;
+      }
+
+      .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 700px) {
+      .header {
+        height: 67px;
+        padding: 0 19px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .logo-symbol {
+        width: 34px;
+        height: 34px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .navigation {
+        display: none;
+        position: absolute;
         left: 0;
         right: 0;
-        z-index: 30;
-        background: white;
-        border-top: 1px solid var(--line);
-        display: flex;
-        justify-content: space-around;
-        padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-        box-shadow: 0 -5px 18px #10213a0b;
-      }
-
-      .bottom-nav button {
-        border: 0;
-        background: transparent;
-        color: #758196;
-        font-size: 10px;
-        font-weight: 700;
-        display: flex;
+        top: 67px;
+        padding: 22px;
+        background: var(--navy);
         flex-direction: column;
-        gap: 4px;
-        align-items: center;
-        min-width: 48px;
+        align-items: stretch;
+        gap: 0;
+        border-top: 1px solid #ffffff18;
       }
 
-      .bottom-nav button b {
-        font-size: 19px;
-        font-weight: 500;
+      .navigation.open {
+        display: flex;
       }
 
-      .bottom-nav button.active { color: #9b701d; }
-      .section-head { margin-top: 24px; }
+      .navigation a {
+        padding: 13px 4px;
+        border-bottom: 1px solid #ffffff12;
+      }
+
+      .header-buttons {
+        display: none;
+      }
+
+      .hero {
+        min-height: 525px;
+        padding: 76px 25px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-decoration {
+        width: 210px;
+        height: 210px;
+        right: -75px;
+        top: 77%;
+        opacity: .22;
+      }
+
+      .hero-decoration::before {
+        width: 165px;
+        height: 165px;
+      }
+
+      .hero-decoration::after {
+        width: 250px;
+        height: 250px;
+      }
+
+      .hero-coin {
+        width: 115px;
+        height: 115px;
+        font-size: 50px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero-actions .button {
+        min-width: 140px;
+        padding: 13px;
+      }
+
+      .intro {
+        padding: 65px 22px 25px;
+      }
+
+      .intro h2,
+      .activities-heading h2 {
+        font-size: 25px;
+      }
+
+      .intro p {
+        font-size: 13px;
+      }
+
+      .activities {
+        padding: 30px 16px 65px;
+      }
+
+      .activities-grid {
+        gap: 11px;
+      }
+
+      .activity-card {
+        padding: 17px 14px;
+        min-height: 215px;
+      }
+
+      .activity-card h3 {
+        font-size: 14px;
+      }
+
+      .activity-card p {
+        font-size: 12px;
+      }
+
+      .join-section {
+        margin: 0 15px 65px;
+        padding: 37px 22px;
+      }
+
+      .join-section h2 {
+        font-size: 24px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" onclick="showPage('home');return false">
-      <span class="brand-mark">A</span>AHRUH
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <a href="index.html" class="logo">
+      <span class="logo-symbol">A</span>
+      AHRUH
     </a>
-    <div class="top-actions">
-      <button class="btn btn-outline" onclick="showPage('how')">How it works</button>
-      <button class="btn btn-gold" onclick="showPage('join')">Join AHRUH</button>
+
+    <nav class="navigation" id="navigation">
+      <a href="index.html">Home</a>
+      <a href="mining.html">G-Coin Mining</a>
+      <a href="raffle.html">Raffle Draw</a>
+      <a href="giveaways.html">Giveaways</a>
+      <a href="competitions.html">Competitions</a>
+      <a href="referrals.html">Referrals</a>
+    </nav>
+
+    <div class="header-buttons">
+      <a href="login.html" class="button button-outline">Sign In</a>
+      <a href="register.html" class="button button-gold">Join AHRUH</a>
     </div>
+
+    <button class="menu-button" onclick="toggleMenu()" aria-label="Open navigation">
+      ☰
+    </button>
+
   </header>
 
-  <main class="wrap">
+  <!-- HERO SECTION -->
 
-    <section id="home" class="page active">
-      <div class="hero">
-        <div>
-          <div class="eyebrow">Welcome to the AHRUH community</div>
-          <h1>Participate. Earn. Celebrate.</h1>
-          <p>A community for mining activities, member giveaways, referrals and exciting competitions.</p>
-          <button class="btn btn-gold" onclick="showPage('join')">Become a member</button>
-        </div>
-        <div class="hero-art">
-          <div class="coin">A</div>
-        </div>
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-label">
+        Welcome to AHRUH
       </div>
 
-      <div class="section-head">
-        <div>
-          <h2>Your AHRUH overview</h2>
-          <p>Your member activity will appear here after registration.</p>
-        </div>
-      </div>
+      <h1>
+        More Than Just
+        <span>Rewards.</span>
+        A Community.
+      </h1>
 
-      <div class="stats">
-        <div class="stat">
-          <small>G-Coins earned</small>
-          <strong>—</strong>
-          <div class="hint">Member sign-in required</div>
-        </div>
-        <div class="stat">
-          <small>Total taps</small>
-          <strong>—</strong>
-          <div class="hint">Across your mining cycle</div>
-        </div>
-        <div class="stat">
-          <small>Referral count</small>
-          <strong>—</strong>
-          <div class="hint">Successful referrals</div>
-        </div>
-      </div>
+      <p class="hero-description">
+        Discover a new way to participate, earn G-Coins,
+        enjoy exciting giveaways and become part of the
+        growing AHRUH community.
+      </p>
 
-      <div class="section-head">
-        <div>
-          <h2>Explore AHRUH</h2>
-          <p>Choose an area to learn more.</p>
-        </div>
-      </div>
-
-      <div class="features">
-        <a class="feature" href="#" onclick="showPage('mining');return false">
-          <div class="feature-icon">◉</div>
-          <h3>G-Coin Mining</h3>
-          <p>Learn about the 14-day mining cycle and tap-to-earn rules.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="button button-gold">
+          Join AHRUH
         </a>
 
-        <a class="feature" href="#" onclick="showPage('raffle');return false">
-          <div class="feature-icon">✦</div>
-          <h3>Cycle Raffle</h3>
-          <p>Understand the end-of-cycle entry and winner process.</p>
-        </a>
-
-        <a class="feature" href="#" onclick="showPage('giveaways');return false">
-          <div class="feature-icon">🎁</div>
-          <h3>Giveaways</h3>
-          <p>Discover website giveaways and how to enter.</p>
-        </a>
-
-        <a class="feature" href="#" onclick="showPage('competitions');return false">
-          <div class="feature-icon">★</div>
-          <h3>Competitions</h3>
-          <p>Find AHRUH competition announcements on TikTok.</p>
-        </a>
-
-        <a class="feature" href="#" onclick="showPage('referrals');return false">
-          <div class="feature-icon">↗</div>
-          <h3>Referral Gurus</h3>
-          <p>Invite people and see how the referral programme works.</p>
-        </a>
-
-        <a class="feature" href="#" onclick="showPage('join');return false">
-          <div class="feature-icon">＋</div>
-          <h3>Membership</h3>
-          <p>Learn about joining the AHRUH community.</p>
+        <a href="#activities" class="button button-outline">
+          Explore AHRUH
         </a>
       </div>
 
-      <div class="notice">
-        <strong>Important:</strong> Member balances, payments, mining records, entries and prize withdrawals will only be enabled after the secure account and backend services are connected. This website does not currently accept payments or award prizes.
-      </div>
-    </section>
+    </div>
 
-    <section id="mining" class="page">
-      <div class="eyebrow">AHRUH member activity</div>
-      <h1 class="page-title">G-Coin Mining</h1>
-      <p class="lead">A 14-day mining cycle. New participants can join during the first 7 days; members already in the cycle can continue through day 14.</p>
+    <div class="hero-decoration">
+      <div class="hero-coin">A</div>
+    </div>
 
-      <div class="mining-layout">
-        <div class="mine-card">
-          <span class="pill">MEMBER FEATURE</span>
-          <h3>Tap to mine</h3>
-          <p>The gold coin tap experience will be activated with verified member accounts.</p>
-          <button class="mine-coin" disabled aria-label="Mining tap unavailable">A</button>
-          <p>Sign-in and an active cycle will be required.</p>
-        </div>
+  </section>
 
-        <div class="panel">
-          <h3>Mining rules</h3>
-          <div class="rule"><span>Cycle duration</span><strong>14 days</strong></div>
-          <div class="rule"><span>New member entry</span><strong>Days 1–7</strong></div>
-          <div class="rule"><span>Existing member activity</span><strong>Days 1–14</strong></div>
-          <div class="rule"><span>Tap conversion</span><strong>50 taps = 1 G-Coin</strong></div>
-          <div class="rule"><span>Coin value</span><strong>1,000 = ₦100</strong></div>
-          <div class="rule"><span>Activity counter</span><strong>Total taps</strong></div>
-        </div>
-      </div>
+  <!-- INTRODUCTION -->
 
-      <div class="notice">
-        Mining is not active yet. The live tap counter, server-side tap validation and G-Coin ledger will be connected after account and backend setup.
-      </div>
-    </section>
+  <section class="intro">
 
-    <section id="raffle" class="page">
-      <div class="eyebrow">End-of-cycle process</div>
-      <h1 class="page-title">Cycle Raffle</h1>
-      <p class="lead">At the end of each 14-day mining cycle, the mining period closes and recorded balances are frozen before the entry process begins.</p>
+    <div class="section-label">
+      Discover AHRUH
+    </div>
 
-      <div class="panel">
-        <h3>How the process is planned to work</h3>
-        <div class="rule"><span>1. Cycle closes</span><strong>Day 14</strong></div>
-        <div class="rule"><span>2. Entry window</span><strong>5 minutes</strong></div>
-        <div class="rule"><span>3. Member action</span><strong>Confirm entry</strong></div>
-        <div class="rule"><span>4. Winner selection</span><strong>Random draw</strong></div>
-        <div class="rule"><span>5. Winner access</span><strong>Private claim area</strong></div>
+    <h2>
+      Something Exciting Awaits
+    </h2>
+
+    <p>
+      AHRUH brings together member activities, rewards,
+      community giveaways and competitions in one place.
+      Join the community and discover what you can
+      participate in.
+    </p>
+
+  </section>
+
+  <!-- ACTIVITIES -->
+
+  <section class="activities" id="activities">
+
+    <div class="activities-heading">
+
+      <div class="section-label">
+        Explore Our Platform
       </div>
 
-      <p class="lead">Only members who actively confirm entry during the entry window will be included. Winner claims and withdrawals will be handled through a secure, winner-only area.</p>
+      <h2>
+        Discover What AHRUH Offers
+      </h2>
 
-      <div class="notice">
-        The draw and any paid-entry or prize structure must be reviewed for applicable Nigerian legal requirements and implemented with auditable, secure selection before launch.
-      </div>
-    </section>
+    </div>
 
-    <section id="giveaways" class="page">
-      <div class="eyebrow">Community rewards</div>
-      <h1 class="page-title">Giveaways</h1>
-      <p class="lead">AHRUH giveaways will be listed here with the prize description, closing date, entry rules and number of winners.</p>
+    <div class="activities-grid">
 
-      <div class="panel">
-        <h3>Giveaways are coming</h3>
-        <p>When a giveaway is published, signed-in members will be able to review its details and submit an entry on this website. Entry is planned to be free, with no additional giveaway payment.</p>
-        <span class="pill">NO LIVE GIVEAWAYS YET</span>
-      </div>
-    </section>
+      <a href="mining.html" class="activity-card">
 
-    <section id="competitions" class="page">
-      <div class="eyebrow">Follow the community</div>
-      <h1 class="page-title">Competitions</h1>
-      <p class="lead">AHRUH-sponsored competitions and challenges will be announced on our official TikTok page.</p>
+        <div class="activity-icon">◉</div>
 
-      <div class="panel">
-        <h3>How to qualify</h3>
-        <p>Follow AHRUH on TikTok and check each competition's instructions. Where a competition requires membership, entrants must provide their unique AHRUH membership ID so the team can verify that they are fully registered members.</p>
-        <p>The official TikTok link will be added here once supplied and verified.</p>
-      </div>
-    </section>
+        <h3>G-Coin Mining</h3>
 
-    <section id="referrals" class="page">
-      <div class="eyebrow">Grow together</div>
-      <h1 class="page-title">Referral Gurus</h1>
-      <p class="lead">Invite new members to AHRUH and earn referral rewards when their registration is successfully completed and paid.</p>
+        <p>
+          Participate in AHRUH's G-Coin mining
+          activity and follow your progress.
+        </p>
 
-      <div class="panel">
-        <h3>Referral reward</h3>
-        <div class="rule">
-          <span>Reward per successful paid referral</span>
-          <strong>₦500</strong>
-        </div>
-        <p>Referral credit will be confirmed against completed registrations. A leaderboard of successful referrals will be published when member accounts are live.</p>
-      </div>
-    </section>
+        <span class="activity-link">Explore Mining →</span>
 
-    <section id="join" class="page">
-      <div class="eyebrow">Become a member</div>
-      <h1 class="page-title">Join AHRUH</h1>
-      <p class="lead">Membership registration is the first step to accessing AHRUH member activities.</p>
+      </a>
 
-      <div class="panel">
-        <h3>Registration information</h3>
-        <div class="rule"><span>One-time registration fee</span><strong>₦1,500</strong></div>
-        <div class="rule"><span>First mining cycle</span><strong>Included</strong></div>
-        <p>Account creation, identity details, secure payment confirmation and membership ID generation will be implemented in the next stage.</p>
-        <button class="btn btn-gold" disabled>Registration opening soon</button>
-      </div>
+      <a href="raffle.html" class="activity-card">
 
-      <div class="notice">
-        Do not send money to any person claiming to register you on AHRUH until the official secure registration and payment page is available.
-      </div>
-    </section>
+        <div class="activity-icon">✦</div>
 
-    <section id="how" class="page">
-      <div class="eyebrow">AHRUH guide</div>
-      <h1 class="page-title">How AHRUH works</h1>
-      <p class="lead">AHRUH brings together membership, G-Coin mining, cycle events, giveaways, referrals and community competitions.</p>
+        <h3>Raffle Draw</h3>
 
-      <div class="panel">
-        <h3>Membership first</h3>
-        <p>Create a verified account and receive a unique member ID.</p>
-        <h3>Participate</h3>
-        <p>Join an eligible mining cycle, take part in website giveaways and follow official competition announcements.</p>
-        <h3>Track your activity</h3>
-        <p>Your member dashboard will show G-Coins earned and total taps for the active cycle.</p>
-        <h3>Claim securely</h3>
-        <p>Any approved winner claim or withdrawal will be handled through the website's secure member area.</p>
-      </div>
-    </section>
+        <p>
+          Discover the AHRUH raffle draw and
+          learn how eligible members participate.
+        </p>
 
-  </main>
+        <span class="activity-link">Explore Raffle Draw →</span>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
-    <button data-page="mining" onclick="showPage('mining')"><b>◉</b>Mining</button>
-    <button data-page="giveaways" onclick="showPage('giveaways')"><b>🎁</b>Giveaways</button>
-    <button data-page="competitions" onclick="showPage('competitions')"><b>★</b>Events</button>
-    <button data-page="join" onclick="showPage('join')"><b>＋</b>Join</button>
-  </nav>
+      </a>
+
+      <a href="giveaways.html" class="activity-card">
+
+        <div class="activity-icon">🎁</div>
+
+        <h3>Giveaways</h3>
+
+        <p>
+          Explore available giveaways and
+          participate in community rewards.
+        </p>
+
+        <span class="activity-link">View Giveaways →</span>
+
+      </a>
+
+      <a href="competitions.html" class="activity-card">
+
+        <div class="activity-icon">★</div>
+
+        <h3>Competitions</h3>
+
+        <p>
+          Stay connected with AHRUH competitions
+          and challenges announced on TikTok.
+        </p>
+
+        <span class="activity-link">View Competitions →</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- JOIN SECTION -->
+
+  <section class="join-section">
+
+    <div class="section-label">
+      Become Part of AHRUH
+    </div>
+
+    <h2>Your AHRUH Journey Starts Here</h2>
+
+    <p>
+      Join the community and get access to your
+      own member account, activities and rewards.
+    </p>
+
+    <a href="register.html" class="button button-gold">
+      Create Your Account
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
 
   <footer class="footer">
-    © <span id="year"></span> AHRUH. All rights reserved.
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        AHRUH
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Join</a>
+        <a href="login.html">Sign In</a>
+        <a href="referrals.html">Referrals</a>
+        <a href="competitions.html">Competitions</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> AHRUH. All rights reserved.
+    </div>
+
   </footer>
 
   <script>
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(page => {
-        page.classList.toggle('active', page.id === id);
-      });
-
-      document.querySelectorAll('.bottom-nav button').forEach(button => {
-        button.classList.toggle('active', button.dataset.page === id);
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function toggleMenu() {
+      document.getElementById("navigation").classList.toggle("open");
     }
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>

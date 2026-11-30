@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1830">
+
+  <title>Join AHRUH | Create Your Account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b1830;
+      --navy-light: #142b4c;
+      --gold: #e6b94f;
+      --gold-light: #f5d98d;
+      --white: #ffffff;
+      --background: #f5f7fb;
+      --text: #17243a;
+      --muted: #778397;
+      --border: #e4e9f1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .header {
+      height: 72px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navy);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-family: Manrope, sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo-mark {
+      width: 35px;
+      height: 35px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .home-link {
+      color: #dce4ef;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .main {
+      max-width: 1050px;
+      margin: 48px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .welcome-panel {
+      background:
+        radial-gradient(circle at 85% 15%, #29476b 0, transparent 35%),
+        linear-gradient(145deg, var(--navy), var(--navy-light));
+      border-radius: 20px;
+      padding: 42px 32px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .welcome-label {
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .welcome-panel h1 {
+      font: 800 37px/1.2 Manrope, sans-serif;
+      margin: 22px 0 15px;
+    }
+
+    .welcome-panel h1 span {
+      color: var(--gold);
+    }
+
+    .welcome-panel p {
+      color: #c9d3e0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .welcome-coin {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      border: 8px double #aa7824;
+      background: radial-gradient(circle at 35% 25%, #fff4c3, #f0c45f 40%, #a76c1d);
+      display: grid;
+      place-items: center;
+      color: #795015;
+      font: 800 55px Manrope;
+      box-shadow: 0 12px 30px #0005, inset 0 0 0 4px #ffedaa;
+      margin: 35px auto 10px;
+    }
+
+    .welcome-bottom {
+      border-top: 1px solid #ffffff24;
+      padding-top: 20px;
+      margin-top: 30px;
+      color: #c4d0df;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 12px 35px #122b4c08;
+    }
+
+    .form-label {
+      color: #a17a2c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .form-panel h2 {
+      font: 800 29px Manrope, sans-serif;
+      color: var(--navy);
+      margin-top: 10px;
+    }
+
+    .form-intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 9px 0 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #344258;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      height: 47px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0 13px;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #e6b94f20;
+    }
+
+    .field input::placeholder {
+      color: #a3adbb;
+    }
+
+    .password-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: -2px;
+    }
+
+    .fee-box {
+      margin-top: 23px;
+      background: #fff9e9;
+      border: 1px solid #f0dfb2;
+      border-radius: 12px;
+      padding: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fee-description strong {
+      display: block;
+      color: #604b22;
+      font-size: 13px;
+    }
+
+    .fee-description span {
+      display: block;
+      color: #927a4c;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .fee-amount {
+      color: var(--navy);
+      font: 800 23px Manrope, sans-serif;
+      white-space: nowrap;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .terms input {
+      margin-top: 3px;
+      accent-color: var(--navy);
+    }
+
+    .terms a {
+      color: #9a7123;
+      font-weight: 700;
+    }
+
+    .submit-button {
+      width: 100%;
+      height: 51px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .submit-button:hover {
+      background: var(--gold-light);
+    }
+
+    .signin {
+      text-align: center;
+      margin-top: 21px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .signin a {
+      color: #9a7123;
+      font-weight: 800;
+    }
+
+    .notice {
+      background: #f4f6fa;
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 18px;
+      color: #6d7a8f;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media(max-width: 800px) {
+      .main {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+        margin: 25px auto;
+      }
+
+      .welcome-panel {
+        min-height: auto;
+        padding: 28px;
+      }
+
+      .welcome-panel h1 {
+        font-size: 29px;
+      }
+
+      .welcome-coin {
+        display: none;
+      }
+
+      .welcome-bottom {
+        margin-top: 20px;
+      }
+
+      .form-panel {
+        padding: 27px 21px;
+      }
+    }
+
+    @media(max-width: 450px) {
+      .header {
+        height: 65px;
+        padding: 0 17px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .main {
+        padding: 0 12px;
+        margin: 17px auto;
+        gap: 13px;
+      }
+
+      .welcome-panel {
+        padding: 24px 21px;
+        border-radius: 15px;
+      }
+
+      .welcome-panel h1 {
+        font-size: 27px;
+        margin: 13px 0 9px;
+      }
+
+      .welcome-panel p {
+        font-size: 12px;
+      }
+
+      .form-panel {
+        padding: 25px 17px;
+        border-radius: 15px;
+      }
+
+      .form-panel h2 {
+        font-size: 25px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .fee-amount {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">A</span>
+      AHRUH
+    </a>
+
+    <a href="index.html" class="home-link">← Back to Home</a>
+  </header>
+
+  <main class="main">
+
+    <section class="welcome-panel">
+
+      <div>
+        <div class="welcome-label">Become a member</div>
+
+        <h1>
+          Your journey with
+          <span>AHRUH</span>
+          begins here.
+        </h1>
+
+        <p>
+          Create your member account and become part of
+          a community built around participation,
+          rewards and exciting opportunities.
+        </p>
+
+        <div class="welcome-coin">A</div>
+      </div>
+
+      <div class="welcome-bottom">
+        Welcome to AHRUH. Please provide accurate
+        information when creating your account.
+      </div>
+
+    </section>
+
+    <section class="form-panel">
+
+      <div class="form-label">AHRUH Membership</div>
+
+      <h2>Create Your Account</h2>
+
+      <p class="form-intro">
+        Fill in your details below to begin your
+        AHRUH membership registration.
+      </p>
+
+      <form id="registrationForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Enter first name"
+              autocomplete="given-name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Enter last name"
+              autocomplete="family-name"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Create Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create password"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            >
+            <span class="password-note">At least 8 characters.</span>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm password"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="referralCode">Referral Code (Optional)</label>
+            <input
+              type="text"
+              id="referralCode"
+              name="referralCode"
+              placeholder="Enter referral code if you have one"
+            >
+          </div>
+
+        </div>
+
+        <div class="fee-box">
+          <div class="fee-description">
+            <strong>One-time Registration Fee</strong>
+            <span>AHRUH membership registration</span>
+          </div>
+
+          <div class="fee-amount">₦1,500</div>
+        </div>
+
+        <label class="terms">
+          <input type="checkbox" id="terms" required>
+          <span>
+            I confirm that the information provided is accurate
+            and agree to the AHRUH membership terms and
+            privacy policy.
+          </span>
+        </label>
+
+        <button type="submit" class="submit-button">
+          Continue Registration
+        </button>
+
+      </form>
+
+      <div class="signin">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+      </div>
+
+      <div class="notice">
+        Your registration will only be confirmed after the
+        secure account creation and payment verification
+        process is connected.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> AHRUH. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    document.getElementById("registrationForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const password =
+          document.getElementById("password").value;
+
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+          alert("Your passwords do not match. Please check them.");
+          return;
+        }
+
+        alert(
+          "The registration form is ready, but account creation and payment verification have not yet been connected. No account or payment has been created."
+        );
+      });
+  </script>
+
+</body>
+</html>

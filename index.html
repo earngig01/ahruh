@@ -2,1165 +2,668 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090b">
-<meta name="description" content="AHRUH — Every story has another life.">
-<title>AHRUH | Stories Beyond the Page</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #09090b;
-  --panel: #17171c;
-  --red: #ff1738;
-  --red-light: #ff526b;
-  --white: #ffffff;
-  --muted: #aaaab3;
-  --line: #303037;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--white);
-  font-family: "Space Grotesk", Arial, sans-serif;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* HEADER */
-
-header {
-  min-height: 78px;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  background: #0b0b0e;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 30;
-}
-
-.logo {
-  color: white;
-  text-decoration: none;
-  font-size: 29px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--red);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-nav a {
-  color: #dedee3;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color .2s;
-}
-
-nav a:hover {
-  color: var(--red);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon-button {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-}
-
-.icon-button:hover {
-  background: #ffffff15;
-}
-
-.icon-button svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.wallet {
-  padding: 10px 12px;
-  border: 1px solid #45454e;
-  border-radius: 8px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.wallet strong {
-  color: #ffd166;
-}
-
-.menu-button {
-  display: none;
-}
-
-/* SEARCH */
-
-.search-panel {
-  display: none;
-  padding: 14px 5%;
-  background: #151519;
-  border-bottom: 1px solid var(--line);
-}
-
-.search-panel.open {
-  display: block;
-}
-
-.search-panel input {
-  width: 100%;
-  padding: 13px 15px;
-  color: white;
-  background: #09090c;
-  border: 1px solid #45454e;
-  border-radius: 7px;
-  outline: none;
-}
-
-.search-panel input:focus {
-  border-color: var(--red);
-}
-
-/* HERO SECTION */
-
-.hero {
-  min-height: 570px;
-  padding: 75px 7%;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 75% 43%,
-      #ff17385c,
-      transparent 44%
-    ),
-    radial-gradient(
-      ellipse at 55% 100%,
-      #90002035,
-      transparent 55%
-    ),
-    linear-gradient(
-      110deg,
-      #09090c 5%,
-      #16080d 60%,
-      #270711
-    );
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  right: 8%;
-  top: 45px;
-  border: 1px solid #ff17383b;
-  border-radius: 50%;
-  box-shadow:
-    0 0 70px #ff173822,
-    inset 0 0 70px #ff173815;
-  pointer-events: none;
-}
-
-.hero-content {
-  max-width: 690px;
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  color: #ff6278;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(48px, 7vw, 82px);
-  font-weight: 700;
-  letter-spacing: -3px;
-  line-height: .99;
-  margin: 22px 0;
-}
-
-.hero h1 span {
-  color: var(--red);
-}
-
-.hero p {
-  max-width: 560px;
-  color: #d0cbd0;
-  font-size: 16px;
-  line-height: 1.85;
-}
-
-/* HERO BUTTONS */
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 14px 24px;
-  border-radius: 7px;
-  font-size: 15px;
-  font-weight: 700;
-  color: white !important;
-  text-decoration: none;
-  transition: background .2s, border-color .2s, transform .2s;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button-primary {
-  background: var(--red);
-  border: 1px solid var(--red);
-  box-shadow: 0 6px 25px #ff17383b;
-}
-
-.button-primary:hover {
-  background: #ff405b;
-}
-
-.button-secondary {
-  background: #ffffff0c;
-  border: 1px solid #77717a;
-  color: #ffffff !important;
-}
-
-.button-secondary:hover {
-  background: #ff17381c;
-  border-color: var(--red);
-}
-
-/* MAIN CONTENT */
-
-main {
-  padding: 0 5% 75px;
-}
-
-.section {
-  padding-top: 48px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: 23px;
-  font-weight: 700;
-}
-
-.section-heading a {
-  color: #ff647a;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-/* EMPTY NOVEL SHELVES */
-
-.shelf {
-  display: flex;
-  gap: 17px;
-  min-height: 155px;
-  overflow-x: auto;
-  padding: 3px 2px 16px;
-  scrollbar-color: #555 transparent;
-}
-
-.empty-shelf {
-  width: 100%;
-  min-height: 145px;
-  border: 1px dashed #45454e;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  text-align: center;
-  color: #85858e;
-  font-size: 14px;
-}
-
-/* FEATURED / COMING SOON BILLBOARD */
-
-.featured-area {
-  padding-top: 45px;
-}
-
-.featured-slider {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 11px;
-  background: #170910;
-}
-
-.featured-empty {
-  min-height: 185px;
-  padding: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 80% 40%, #ff17382c, transparent 45%),
-    linear-gradient(110deg, #10090c, #250b14);
-}
-
-.featured-empty p {
-  color: #aaaab3;
-  line-height: 1.7;
-}
-
-.featured-track {
-  display: flex;
-  transition: transform .6s ease;
-}
-
-.featured-slide {
-  flex: 0 0 100%;
-  min-height: 230px;
-  padding: 28px 7%;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  background:
-    radial-gradient(ellipse at 85% 40%, #ff17383b, transparent 50%),
-    linear-gradient(110deg, #12090d, #250b14);
-}
-
-.featured-slide img {
-  width: 125px;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 7px;
-  border: 1px solid #ffffff25;
-}
-
-.featured-slide h3 {
-  font-size: 25px;
-  margin: 12px 0;
-}
-
-.featured-slide p {
-  color: #c9c0c5;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.featured-label {
-  display: inline-block;
-  color: white;
-  background: var(--red);
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.featured-controls {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px;
-}
-
-.featured-dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  background: #777;
-}
-
-.featured-dot.active {
-  width: 25px;
-  background: var(--red);
-}
-
-/* WRITERS' STUDIO PROMOTION */
-
-.writers {
-  margin-top: 60px;
-  padding: 42px;
-  border: 1px solid #ff17383b;
-  border-radius: 12px;
-  background:
-    radial-gradient(
-      ellipse at 90% 20%,
-      #ff17382c,
-      transparent 50%
-    ),
-    linear-gradient(110deg, #260b13, #151216);
-}
-
-.writers h2 {
-  font-size: 30px;
-  margin: 13px 0;
-}
-
-.writers p {
-  max-width: 590px;
-  color: #d1cbd0;
-  line-height: 1.85;
-  font-size: 15px;
-}
-
-.writers .button {
-  margin-top: 10px;
-}
-
-/* NOVEL DETAILS */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: #000d;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.dialog {
-  width: 100%;
-  max-width: 520px;
-  padding: 30px;
-  position: relative;
-  background: #19191f;
-  border: 1px solid #ff17384a;
-  border-radius: 12px;
-  box-shadow: 0 20px 90px #000;
-}
-
-.close {
-  position: absolute;
-  right: 15px;
-  top: 12px;
-  background: transparent;
-  border: 0;
-  color: white;
-  font-size: 27px;
-}
-
-.dialog h2 {
-  font-size: 29px;
-  margin: 14px 0 8px;
-}
-
-.dialog p {
-  color: #c3c0c8;
-  line-height: 1.7;
-}
-
-.choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-top: 22px;
-}
-
-.choice {
-  padding: 20px;
-  text-align: left;
-  color: white;
-  background: #25252c;
-  border: 1px solid #45454e;
-  border-radius: 8px;
-}
-
-.choice:hover {
-  border-color: var(--red);
-  background: #35101a;
-}
-
-.choice strong {
-  display: block;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.choice span {
-  font-size: 12px;
-  color: #aaaab3;
-  line-height: 1.6;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 25px 5%;
-  border-top: 1px solid var(--line);
-  color: #85858c;
-  font-size: 12px;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media(max-width: 850px) {
-  header {
-    padding: 0 4%;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 77px;
-    left: 0;
-    right: 0;
-    padding: 22px;
-    background: #111115;
-    border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  .menu-button {
-    display: grid;
-  }
-
-  .hero {
-    min-height: 500px;
-    padding: 60px 7%;
-  }
-
-  .hero::before {
-    right: -20%;
-    opacity: .65;
-  }
-
-  .writers {
-    padding: 28px;
-  }
-
-  .featured-slide {
-    padding: 24px 5%;
-  }
-}
-
-@media(max-width: 480px) {
-  .logo {
-    font-size: 23px;
-    letter-spacing: 3px;
-  }
-
-  header {
-    gap: 5px;
-  }
-
-  .header-actions {
-    gap: 2px;
-  }
-
-  .icon-button {
-    width: 34px;
-    height: 36px;
-  }
-
-  .wallet {
-    display: none;
-  }
-
-  .hero {
-    min-height: 490px;
-    padding: 55px 7%;
-  }
-
-  .hero h1 {
-    font-size: 48px;
-    letter-spacing: -2px;
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .hero-buttons {
-    gap: 10px;
-  }
-
-  .button {
-    padding: 13px 16px;
-    font-size: 13px;
-  }
-
-  .section-heading h2 {
-    font-size: 19px;
-  }
-
-  .writers {
-    padding: 25px;
-  }
-
-  .writers h2 {
-    font-size: 25px;
-  }
-
-  .featured-slide {
-    gap: 16px;
-  }
-
-  .featured-slide img {
-    width: 95px;
-    height: 135px;
-  }
-
-  .featured-slide h3 {
-    font-size: 19px;
-  }
-
-  .featured-slide p {
-    font-size: 12px;
-  }
-
-  .choices {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    flex-direction: column;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1830">
+  <meta name="description" content="AHRUH — Earn, participate and celebrate with the AHRUH community.">
+  <title>AHRUH — Rewards Community</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b1830;
+      --gold: #e8b94f;
+      --gold2: #f7d982;
+      --ink: #142033;
+      --muted: #718096;
+      --paper: #f5f7fb;
+      --line: #e7ebf2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      height: 68px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(20px, calc((100% - 1120px)/2));
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font: 800 23px Manrope, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 17px;
+      font-weight: 700;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #52627a;
+      color: white;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 28px 20px 110px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #0b1830, #17345b);
+      color: white;
+      border-radius: 24px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 20px;
+      align-items: center;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      color: var(--gold2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font: 800 clamp(30px, 5vw, 48px)/1.1 Manrope, sans-serif;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      color: #d3dceb;
+      max-width: 520px;
+      line-height: 1.65;
+      margin: 0 0 22px;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+    }
+
+    .coin {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      border: 8px double #b98527;
+      background: radial-gradient(circle at 35% 28%, #fff1b8, #f4cf70 22%, #d69b2f 63%, #98651c);
+      box-shadow: 0 12px 28px #0005, inset 0 0 0 5px #ffedaa;
+      display: grid;
+      place-items: center;
+      color: #795015;
+      font: 800 60px Manrope;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin: 30px 2px 14px;
+    }
+
+    .section-head h2 {
+      font: 800 20px Manrope;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat, .panel, .feature {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 19px;
+    }
+
+    .stat small { color: var(--muted); }
+
+    .stat strong {
+      display: block;
+      font: 800 25px Manrope;
+      color: var(--navy);
+      margin-top: 7px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .feature {
+      min-height: 155px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .feature-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: #fff5db;
+      color: #9a6b14;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .feature h3 {
+      font: 800 16px Manrope;
+      margin: 13px 0 5px;
+      color: var(--navy);
+    }
+
+    .feature p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .notice {
+      background: #fff9e9;
+      border: 1px solid #f0dfb2;
+      color: #6f551b;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-top: 20px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .page-title {
+      font: 800 29px Manrope;
+      color: var(--navy);
+      margin: 4px 0 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 22px;
+    }
+
+    .panel { margin-top: 16px; }
+
+    .panel h3 {
+      font: 800 17px Manrope;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .mining-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mine-card {
+      background: linear-gradient(150deg, #0b1830, #17345b);
+      color: white;
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .mine-card h3 { color: white; }
+    .mine-card p { color: #d1dced; }
+
+    .mine-coin {
+      width: 170px;
+      height: 170px;
+      margin: 20px auto;
+      border-radius: 50%;
+      border: 9px double #ad7b25;
+      background: radial-gradient(circle at 35% 25%, #fff1b8, #f1c65d 35%, #d69b2f 72%, #95621c);
+      box-shadow: 0 10px 28px #0005, inset 0 0 0 5px #ffedaa;
+      color: #765018;
+      font: 800 54px Manrope;
+      display: grid;
+      place-items: center;
+    }
+
+    .mine-coin:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .rule {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .rule span { color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      background: #eef2f8;
+      color: #4b5b73;
+      border-radius: 99px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .bottom-nav { display: none; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media(max-width:700px) {
+      .topbar { height: 60px; padding: 0 16px; }
+      .brand { font-size: 20px; }
+      .top-actions .btn-outline { display: none; }
+      .wrap { padding: 18px 15px 100px; }
+      .hero {
+        padding: 24px 20px;
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+      .hero-art { display: none; }
+      .hero h1 { font-size: 32px; }
+      .stats { gap: 9px; }
+      .stat { padding: 14px 11px; }
+      .stat strong { font-size: 20px; }
+      .stat small { font-size: 11px; }
+      .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .feature { padding: 14px; min-height: 145px; }
+      .mining-layout { grid-template-columns: 1fr; }
+
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        background: white;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        box-shadow: 0 -5px 18px #10213a0b;
+      }
+
+      .bottom-nav button {
+        border: 0;
+        background: transparent;
+        color: #758196;
+        font-size: 10px;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        min-width: 48px;
+      }
+
+      .bottom-nav button b {
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      .bottom-nav button.active { color: #9b701d; }
+      .section-head { margin-top: 24px; }
+    }
+  </style>
 </head>
 
 <body>
-
-<!-- PUBLIC HEADER -->
-
-<header>
-  <a href="#home" class="logo">AHR<span>U</span>H</a>
-
-  <button class="icon-button menu-button"
-    id="menuButton" aria-label="Open menu">
-    <svg viewBox="0 0 24 24">
-      <path d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  </button>
-
-  <nav id="navigation">
-    <a href="#home">Home</a>
-    <a href="#novels">Novels</a>
-    <a href="#writers">Writers' Studio</a>
-  </nav>
-
-  <div class="header-actions">
-
-    <button class="icon-button"
-      id="searchButton" aria-label="Search">
-      <svg viewBox="0 0 24 24">
-        <circle cx="10.8" cy="10.8" r="6.8"/>
-        <path d="m16 16 5 5"/>
-      </svg>
-    </button>
-
-    <button class="icon-button" aria-label="Notifications">
-      <svg viewBox="0 0 24 24">
-        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-        <path d="M10 21h4"/>
-      </svg>
-    </button>
-
-    <button class="icon-button" aria-label="Profile">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21a8 8 0 0 1 16 0"/>
-      </svg>
-    </button>
-
-    <div class="wallet">◈ <strong>0</strong> coins</div>
-
-  </div>
-</header>
-
-<!-- SEARCH -->
-
-<div class="search-panel" id="searchPanel">
-  <input
-    type="search"
-    id="searchInput"
-    placeholder="Search novels and authors..."
-  >
-</div>
-
-<!-- HOMEPAGE -->
-
-<div id="home">
-
-  <!-- ORIGINAL HERO SECTION -->
-
-  <section class="hero" id="homeTop">
-    <div class="hero-content">
-
-      <div class="eyebrow">
-        Stories beyond the page
-      </div>
-
-      <h1>
-        Every story<br>
-        has <span>another life.</span>
-      </h1>
-
-      <p>
-        Discover unforgettable novels. Read every word,
-        or step inside a story through cinematic audio drama,
-        brought to life with character voices, emotion and sound.
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="#novels" class="button button-primary">
-          Explore Novels
-        </a>
-
-        <a href="#writers" class="button button-secondary">
-          Writers' Studio
-        </a>
-
-      </div>
-
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home');return false">
+      <span class="brand-mark">A</span>AHRUH
+    </a>
+    <div class="top-actions">
+      <button class="btn btn-outline" onclick="showPage('how')">How it works</button>
+      <button class="btn btn-gold" onclick="showPage('join')">Join AHRUH</button>
     </div>
-  </section>
+  </header>
 
-  <main>
+  <main class="wrap">
 
-    <!-- ADMIN-SELECTED FEATURED RELEASES -->
-
-    <section class="featured-area">
-      <div class="section-heading">
-        <h2>Coming Soon</h2>
-        <span>FEATURED STORIES</span>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Welcome to the AHRUH community</div>
+          <h1>Participate. Earn. Celebrate.</h1>
+          <p>A community for mining activities, member giveaways, referrals and exciting competitions.</p>
+          <button class="btn btn-gold" onclick="showPage('join')">Become a member</button>
+        </div>
+        <div class="hero-art">
+          <div class="coin">A</div>
+        </div>
       </div>
 
-      <div class="featured-slider" id="featuredSlider">
-
-        <div class="featured-empty" id="featuredEmpty">
-          <div>
-            <div class="eyebrow">Coming soon to AHRUH</div>
-            <p>
-              Upcoming releases and featured stories
-              selected by AHRUH will appear here.
-            </p>
-          </div>
+      <div class="section-head">
+        <div>
+          <h2>Your AHRUH overview</h2>
+          <p>Your member activity will appear here after registration.</p>
         </div>
+      </div>
 
-        <div class="featured-track"
-          id="featuredTrack" style="display:none">
+      <div class="stats">
+        <div class="stat">
+          <small>G-Coins earned</small>
+          <strong>—</strong>
+          <div class="hint">Member sign-in required</div>
         </div>
+        <div class="stat">
+          <small>Total taps</small>
+          <strong>—</strong>
+          <div class="hint">Across your mining cycle</div>
+        </div>
+        <div class="stat">
+          <small>Referral count</small>
+          <strong>—</strong>
+          <div class="hint">Successful referrals</div>
+        </div>
+      </div>
 
-        <div class="featured-controls" id="featuredControls"></div>
+      <div class="section-head">
+        <div>
+          <h2>Explore AHRUH</h2>
+          <p>Choose an area to learn more.</p>
+        </div>
+      </div>
 
+      <div class="features">
+        <a class="feature" href="#" onclick="showPage('mining');return false">
+          <div class="feature-icon">◉</div>
+          <h3>G-Coin Mining</h3>
+          <p>Learn about the 14-day mining cycle and tap-to-earn rules.</p>
+        </a>
+
+        <a class="feature" href="#" onclick="showPage('raffle');return false">
+          <div class="feature-icon">✦</div>
+          <h3>Cycle Raffle</h3>
+          <p>Understand the end-of-cycle entry and winner process.</p>
+        </a>
+
+        <a class="feature" href="#" onclick="showPage('giveaways');return false">
+          <div class="feature-icon">🎁</div>
+          <h3>Giveaways</h3>
+          <p>Discover website giveaways and how to enter.</p>
+        </a>
+
+        <a class="feature" href="#" onclick="showPage('competitions');return false">
+          <div class="feature-icon">★</div>
+          <h3>Competitions</h3>
+          <p>Find AHRUH competition announcements on TikTok.</p>
+        </a>
+
+        <a class="feature" href="#" onclick="showPage('referrals');return false">
+          <div class="feature-icon">↗</div>
+          <h3>Referral Gurus</h3>
+          <p>Invite people and see how the referral programme works.</p>
+        </a>
+
+        <a class="feature" href="#" onclick="showPage('join');return false">
+          <div class="feature-icon">＋</div>
+          <h3>Membership</h3>
+          <p>Learn about joining the AHRUH community.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        <strong>Important:</strong> Member balances, payments, mining records, entries and prize withdrawals will only be enabled after the secure account and backend services are connected. This website does not currently accept payments or award prizes.
       </div>
     </section>
 
-    <!-- TRENDING NOVELS -->
+    <section id="mining" class="page">
+      <div class="eyebrow">AHRUH member activity</div>
+      <h1 class="page-title">G-Coin Mining</h1>
+      <p class="lead">A 14-day mining cycle. New participants can join during the first 7 days; members already in the cycle can continue through day 14.</p>
 
-    <section class="section" id="novels">
-      <div class="section-heading">
-        <h2>Trending Novels</h2>
-        <a href="#novels">View collection →</a>
+      <div class="mining-layout">
+        <div class="mine-card">
+          <span class="pill">MEMBER FEATURE</span>
+          <h3>Tap to mine</h3>
+          <p>The gold coin tap experience will be activated with verified member accounts.</p>
+          <button class="mine-coin" disabled aria-label="Mining tap unavailable">A</button>
+          <p>Sign-in and an active cycle will be required.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Mining rules</h3>
+          <div class="rule"><span>Cycle duration</span><strong>14 days</strong></div>
+          <div class="rule"><span>New member entry</span><strong>Days 1–7</strong></div>
+          <div class="rule"><span>Existing member activity</span><strong>Days 1–14</strong></div>
+          <div class="rule"><span>Tap conversion</span><strong>50 taps = 1 G-Coin</strong></div>
+          <div class="rule"><span>Coin value</span><strong>1,000 = ₦100</strong></div>
+          <div class="rule"><span>Activity counter</span><strong>Total taps</strong></div>
+        </div>
       </div>
 
-      <div class="shelf" id="trendingShelf">
-        <div class="empty-shelf">
-          Trending novels will appear here.
-        </div>
+      <div class="notice">
+        Mining is not active yet. The live tap counter, server-side tap validation and G-Coin ledger will be connected after account and backend setup.
       </div>
     </section>
 
-    <!-- NEW RELEASES -->
+    <section id="raffle" class="page">
+      <div class="eyebrow">End-of-cycle process</div>
+      <h1 class="page-title">Cycle Raffle</h1>
+      <p class="lead">At the end of each 14-day mining cycle, the mining period closes and recorded balances are frozen before the entry process begins.</p>
 
-    <section class="section">
-      <div class="section-heading">
-        <h2>New Releases</h2>
-        <a href="#novels">View collection →</a>
+      <div class="panel">
+        <h3>How the process is planned to work</h3>
+        <div class="rule"><span>1. Cycle closes</span><strong>Day 14</strong></div>
+        <div class="rule"><span>2. Entry window</span><strong>5 minutes</strong></div>
+        <div class="rule"><span>3. Member action</span><strong>Confirm entry</strong></div>
+        <div class="rule"><span>4. Winner selection</span><strong>Random draw</strong></div>
+        <div class="rule"><span>5. Winner access</span><strong>Private claim area</strong></div>
       </div>
 
-      <div class="shelf" id="newShelf">
-        <div class="empty-shelf">
-          New releases will appear here.
-        </div>
-      </div>
-    </section>
+      <p class="lead">Only members who actively confirm entry during the entry window will be included. Winner claims and withdrawals will be handled through a secure, winner-only area.</p>
 
-    <!-- AHRUH ORIGINALS -->
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>AHRUH Originals</h2>
-        <a href="#novels">View collection →</a>
-      </div>
-
-      <div class="shelf" id="originalShelf">
-        <div class="empty-shelf">
-          AHRUH Originals will appear here.
-        </div>
+      <div class="notice">
+        The draw and any paid-entry or prize structure must be reviewed for applicable Nigerian legal requirements and implemented with auditable, secure selection before launch.
       </div>
     </section>
 
-    <!-- POPULAR NOVELS -->
+    <section id="giveaways" class="page">
+      <div class="eyebrow">Community rewards</div>
+      <h1 class="page-title">Giveaways</h1>
+      <p class="lead">AHRUH giveaways will be listed here with the prize description, closing date, entry rules and number of winners.</p>
 
-    <section class="section">
-      <div class="section-heading">
-        <h2>Popular Novels</h2>
-        <a href="#novels">View collection →</a>
-      </div>
-
-      <div class="shelf" id="popularShelf">
-        <div class="empty-shelf">
-          Popular novels will appear here.
-        </div>
+      <div class="panel">
+        <h3>Giveaways are coming</h3>
+        <p>When a giveaway is published, signed-in members will be able to review its details and submit an entry on this website. Entry is planned to be free, with no additional giveaway payment.</p>
+        <span class="pill">NO LIVE GIVEAWAYS YET</span>
       </div>
     </section>
 
-    <!-- WRITERS' STUDIO PROMOTION -->
+    <section id="competitions" class="page">
+      <div class="eyebrow">Follow the community</div>
+      <h1 class="page-title">Competitions</h1>
+      <p class="lead">AHRUH-sponsored competitions and challenges will be announced on our official TikTok page.</p>
 
-    <section class="writers" id="writers">
+      <div class="panel">
+        <h3>How to qualify</h3>
+        <p>Follow AHRUH on TikTok and check each competition's instructions. Where a competition requires membership, entrants must provide their unique AHRUH membership ID so the team can verify that they are fully registered members.</p>
+        <p>The official TikTok link will be added here once supplied and verified.</p>
+      </div>
+    </section>
 
-      <div class="eyebrow">
-        Your story starts here
+    <section id="referrals" class="page">
+      <div class="eyebrow">Grow together</div>
+      <h1 class="page-title">Referral Gurus</h1>
+      <p class="lead">Invite new members to AHRUH and earn referral rewards when their registration is successfully completed and paid.</p>
+
+      <div class="panel">
+        <h3>Referral reward</h3>
+        <div class="rule">
+          <span>Reward per successful paid referral</span>
+          <strong>₦500</strong>
+        </div>
+        <p>Referral credit will be confirmed against completed registrations. A leaderboard of successful referrals will be published when member accounts are live.</p>
+      </div>
+    </section>
+
+    <section id="join" class="page">
+      <div class="eyebrow">Become a member</div>
+      <h1 class="page-title">Join AHRUH</h1>
+      <p class="lead">Membership registration is the first step to accessing AHRUH member activities.</p>
+
+      <div class="panel">
+        <h3>Registration information</h3>
+        <div class="rule"><span>One-time registration fee</span><strong>₦1,500</strong></div>
+        <div class="rule"><span>First mining cycle</span><strong>Included</strong></div>
+        <p>Account creation, identity details, secure payment confirmation and membership ID generation will be implemented in the next stage.</p>
+        <button class="btn btn-gold" disabled>Registration opening soon</button>
       </div>
 
-      <h2>Have a story to tell?</h2>
+      <div class="notice">
+        Do not send money to any person claiming to register you on AHRUH until the official secure registration and payment page is available.
+      </div>
+    </section>
 
-      <p>
-        Bring your imagination to AHRUH.
-        Writers' Studio will be the home for authors
-        who want to prepare, submit and publish their work.
-      </p>
+    <section id="how" class="page">
+      <div class="eyebrow">AHRUH guide</div>
+      <h1 class="page-title">How AHRUH works</h1>
+      <p class="lead">AHRUH brings together membership, G-Coin mining, cycle events, giveaways, referrals and community competitions.</p>
 
-      <a href="#writers" class="button button-primary">
-        Explore Writers' Studio
-      </a>
-
+      <div class="panel">
+        <h3>Membership first</h3>
+        <p>Create a verified account and receive a unique member ID.</p>
+        <h3>Participate</h3>
+        <p>Join an eligible mining cycle, take part in website giveaways and follow official competition announcements.</p>
+        <h3>Track your activity</h3>
+        <p>Your member dashboard will show G-Coins earned and total taps for the active cycle.</p>
+        <h3>Claim securely</h3>
+        <p>Any approved winner claim or withdrawal will be handled through the website's secure member area.</p>
+      </div>
     </section>
 
   </main>
-</div>
 
-<!-- NOVEL DETAILS: READ OR LISTEN -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+    <button data-page="mining" onclick="showPage('mining')"><b>◉</b>Mining</button>
+    <button data-page="giveaways" onclick="showPage('giveaways')"><b>🎁</b>Giveaways</button>
+    <button data-page="competitions" onclick="showPage('competitions')"><b>★</b>Events</button>
+    <button data-page="join" onclick="showPage('join')"><b>＋</b>Join</button>
+  </nav>
 
-<div class="modal" id="novelModal">
-  <div class="dialog">
+  <footer class="footer">
+    © <span id="year"></span> AHRUH. All rights reserved.
+  </footer>
 
-    <button class="close" id="closeModal"
-      aria-label="Close">×</button>
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page.id === id);
+      });
 
-    <div class="eyebrow">AHRUH NOVEL</div>
+      document.querySelectorAll('.bottom-nav button').forEach(button => {
+        button.classList.toggle('active', button.dataset.page === id);
+      });
 
-    <h2 id="detailTitle"></h2>
-
-    <p id="detailDescription"></p>
-
-    <p>How would you like to experience this story?</p>
-
-    <div class="choices">
-
-      <button class="choice" id="readChoice">
-        <strong>▤ Read</strong>
-        <span>
-          Enjoy the written novel chapter by chapter.
-        </span>
-      </button>
-
-      <button class="choice" id="listenChoice">
-        <strong>♫ Listen</strong>
-        <span>
-          Experience the same story as cinematic audio drama.
-        </span>
-      </button>
-
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-
-<footer>
-  <span>© 2026 AHRUH. All rights reserved.</span>
-  <span>Read it. Hear it. Live it.</span>
-</footer>
-
-<script>
-
-/*
-  PUBLIC AHRUH WEBSITE
-
-  This file contains no admin dashboard,
-  no admin login and no visitor upload controls.
-
-  Featured stories will eventually be loaded
-  from the shared AHRUH database.
-*/
-
-/* MOBILE NAVIGATION */
-
-const navigation = document.getElementById("navigation");
-
-document.getElementById("menuButton").onclick = () => {
-  navigation.classList.toggle("open");
-};
-
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-  });
-});
-
-/* SEARCH */
-
-document.getElementById("searchButton").onclick = () => {
-  document.getElementById("searchPanel")
-    .classList.toggle("open");
-};
-
-/* FEATURED BILLBOARD */
-
-let featuredNovels = [];
-let currentFeatured = 0;
-let featuredTimer = null;
-
-const featuredTrack =
-  document.getElementById("featuredTrack");
-
-const featuredEmpty =
-  document.getElementById("featuredEmpty");
-
-const featuredControls =
-  document.getElementById("featuredControls");
-
-function createFeaturedSlide(novel) {
-  const slide = document.createElement("article");
-  slide.className = "featured-slide";
-
-  const image = document.createElement("img");
-  image.src = novel.cover;
-  image.alt = novel.title;
-
-  const content = document.createElement("div");
-
-  const label = document.createElement("div");
-  label.className = "featured-label";
-  label.textContent = novel.announcement || "Coming Soon";
-
-  const title = document.createElement("h3");
-  title.textContent = novel.title;
-
-  const description = document.createElement("p");
-  description.textContent =
-    novel.description || "Coming soon to AHRUH.";
-
-  content.append(label, title, description);
-  slide.append(image, content);
-
-  return slide;
-}
-
-function showFeatured(index) {
-  if (!featuredNovels.length) return;
-
-  currentFeatured =
-    (index + featuredNovels.length) % featuredNovels.length;
-
-  featuredTrack.style.transform =
-    "translateX(-" + currentFeatured * 100 + "%)";
-
-  featuredControls.querySelectorAll(".featured-dot")
-    .forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentFeatured);
-    });
-}
-
-function startFeaturedRotation() {
-  clearInterval(featuredTimer);
-
-  if (featuredNovels.length > 1) {
-    featuredTimer = setInterval(() => {
-      showFeatured(currentFeatured + 1);
-    }, 5000);
-  }
-}
-
-function renderFeatured() {
-  featuredTrack.innerHTML = "";
-  featuredControls.innerHTML = "";
-
-  if (!featuredNovels.length) {
-    featuredEmpty.style.display = "flex";
-    featuredTrack.style.display = "none";
-    clearInterval(featuredTimer);
-    return;
-  }
-
-  featuredEmpty.style.display = "none";
-  featuredTrack.style.display = "flex";
-
-  featuredNovels.slice(0, 5).forEach((novel, index) => {
-    featuredTrack.appendChild(createFeaturedSlide(novel));
-
-    const dot = document.createElement("button");
-    dot.className = "featured-dot";
-    dot.setAttribute("aria-label", "Featured slide " + (index + 1));
-
-    dot.onclick = () => {
-      showFeatured(index);
-      startFeaturedRotation();
-    };
-
-    featuredControls.appendChild(dot);
-  });
-
-  showFeatured(0);
-  startFeaturedRotation();
-}
-
-/* FEATURED BILLBOARD SWIPING */
-
-let featuredTouchStart = 0;
-
-document.getElementById("featuredSlider")
-  .addEventListener("touchstart", event => {
-    featuredTouchStart = event.changedTouches[0].screenX;
-  }, { passive: true });
-
-document.getElementById("featuredSlider")
-  .addEventListener("touchend", event => {
-    const difference =
-      event.changedTouches[0].screenX - featuredTouchStart;
-
-    if (Math.abs(difference) > 45 &&
-        featuredNovels.length > 1) {
-      showFeatured(
-        currentFeatured + (difference < 0 ? 1 : -1)
-      );
-      startFeaturedRotation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, { passive: true });
 
-/* NOVEL DETAILS */
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-const modal = document.getElementById("novelModal");
-
-function openNovel(novel) {
-  document.getElementById("detailTitle").textContent =
-    novel.title;
-
-  document.getElementById("detailDescription").textContent =
-    novel.description || "Discover this story on AHRUH.";
-
-  modal.classList.add("open");
-}
-
-document.getElementById("closeModal").onclick = () => {
-  modal.classList.remove("open");
-};
-
-modal.addEventListener("click", event => {
-  if (event.target === modal) {
-    modal.classList.remove("open");
-  }
-});
-
-document.getElementById("readChoice").onclick = () => {
-  alert("The written novel reader will be connected in the next development stage.");
-};
-
-document.getElementById("listenChoice").onclick = () => {
-  alert("The cinematic audio player will be connected in the next development stage.");
-};
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    modal.classList.remove("open");
-  }
-});
-
-/* INITIAL DISPLAY */
-
-renderFeatured();
-
-</script>
-
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

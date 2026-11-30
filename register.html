@@ -4,24 +4,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account | AHRUH</title>
+  <title>Register | AHRUH</title>
 
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       font-family: Arial, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: #f4f6fa;
-      color: #14233f;
+      background: #f3f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 25px 15px;
+      color: #142541;
     }
 
     .container {
@@ -29,74 +29,92 @@
       max-width: 1050px;
       min-height: 650px;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      background: white;
-      border-radius: 18px;
+      grid-template-columns: 0.85fr 1.15fr;
+      background: #fff;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 15px 50px rgba(15, 35, 65, 0.10);
+      box-shadow: 0 12px 45px rgba(15, 31, 56, 0.10);
     }
 
-    .welcome {
-      background: #101f3c;
+    /* ORIGINAL-STYLE NAVY WELCOME PANEL */
+
+    .welcome-panel {
+      background: #10213f;
       color: white;
-      padding: 55px 40px;
+      padding: 45px 38px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
+      text-align: center;
     }
 
-    .logo {
-      width: 75px;
-      height: 75px;
-      border: 3px solid #d9ad48;
+    .coin {
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
+      border: 5px solid #d9ad4d;
+      background: linear-gradient(145deg, #f5d989, #c99832);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #e9c66e;
-      font-size: 27px;
+      color: #10213f;
+      font-size: 43px;
       font-weight: bold;
+      box-shadow:
+        0 0 0 7px rgba(217, 173, 77, 0.13),
+        inset 0 0 0 3px rgba(255,255,255,0.35);
       margin-bottom: 30px;
     }
 
-    .welcome h1 {
-      font-size: 35px;
-      margin-bottom: 18px;
+    .welcome-panel h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      line-height: 1.3;
     }
 
-    .welcome h1 span {
-      color: #e4bd62;
+    .welcome-panel h1 span {
+      color: #e5bf68;
     }
 
-    .welcome p {
-      color: #d5dbea;
-      line-height: 1.8;
-      font-size: 15px;
-    }
-
-    .welcome-note {
-      margin-top: 35px;
-      border-left: 3px solid #d9ad48;
-      padding-left: 15px;
-      color: #e4bd62;
-      line-height: 1.6;
+    .welcome-panel p {
+      color: #d7deeb;
       font-size: 14px;
+      line-height: 1.9;
+      max-width: 310px;
     }
 
-    .form-section {
-      padding: 45px 45px;
+    .welcome-divider {
+      width: 55px;
+      height: 3px;
+      background: #d9ad4d;
+      margin: 27px 0;
+      border-radius: 5px;
     }
 
-    .form-section h2 {
+    .welcome-bottom {
+      color: #e5bf68;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* REGISTRATION FORM */
+
+    .form-panel {
+      padding: 43px 45px;
+    }
+
+    .form-panel h2 {
       font-size: 27px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      color: #142541;
     }
 
     .subtitle {
-      color: #7a8496;
+      color: #818a9a;
       font-size: 14px;
-      margin-bottom: 28px;
-      line-height: 1.5;
+      line-height: 1.6;
+      margin-bottom: 27px;
     }
 
     .form-grid {
@@ -118,23 +136,23 @@
     label {
       font-size: 13px;
       font-weight: 600;
-      color: #253653;
+      color: #263751;
     }
 
     input {
       width: 100%;
-      height: 47px;
+      height: 46px;
       border: 1px solid #dce1e9;
       border-radius: 7px;
       padding: 0 13px;
-      outline: none;
       font-size: 14px;
-      background: #fff;
+      outline: none;
+      background: white;
     }
 
     input:focus {
       border-color: #c69b3c;
-      box-shadow: 0 0 0 3px rgba(198, 155, 60, 0.10);
+      box-shadow: 0 0 0 3px rgba(198,155,60,0.10);
     }
 
     .optional {
@@ -146,10 +164,10 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin-top: 21px;
-      font-size: 13px;
-      line-height: 1.5;
+      margin-top: 20px;
       color: #697386;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .terms input {
@@ -162,51 +180,49 @@
     .terms a,
     .login a {
       color: #a77b20;
-      text-decoration: none;
       font-weight: bold;
+      text-decoration: none;
     }
 
     .fee {
-      margin-top: 22px;
-      padding: 17px;
+      margin-top: 21px;
+      padding: 16px;
       background: #fbf8ef;
       border: 1px solid #eadbb5;
-      border-radius: 9px;
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
 
     .fee small {
-      color: #687286;
       display: block;
+      color: #687286;
       margin-bottom: 5px;
     }
 
     .fee strong {
+      font-size: 22px;
       color: #172847;
-      font-size: 21px;
     }
 
     .fee-label {
       color: #a77b20;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
     }
 
     .submit-btn {
       width: 100%;
-      height: 51px;
-      margin-top: 20px;
+      height: 50px;
+      margin-top: 19px;
       background: #142746;
-      border: none;
-      border-radius: 8px;
       color: white;
+      border: none;
+      border-radius: 7px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .submit-btn:hover {
@@ -220,7 +236,7 @@
 
     .message {
       display: none;
-      margin-top: 15px;
+      margin-top: 14px;
       padding: 12px;
       border-radius: 7px;
       font-size: 13px;
@@ -235,21 +251,21 @@
 
     .login {
       text-align: center;
-      margin-top: 23px;
+      margin-top: 22px;
       color: #7a8496;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .back-home {
       display: block;
       text-align: center;
-      margin-top: 18px;
+      margin-top: 17px;
       color: #687286;
-      text-decoration: none;
       font-size: 13px;
+      text-decoration: none;
     }
 
-    @media (max-width: 760px) {
+    @media(max-width: 760px) {
       body {
         padding: 0;
         align-items: flex-start;
@@ -258,30 +274,29 @@
       .container {
         grid-template-columns: 1fr;
         border-radius: 0;
-        box-shadow: none;
       }
 
-      .welcome {
-        padding: 35px 25px;
+      .welcome-panel {
+        padding: 35px 24px;
       }
 
-      .logo {
-        width: 58px;
-        height: 58px;
-        font-size: 21px;
-        margin-bottom: 18px;
+      .coin {
+        width: 80px;
+        height: 80px;
+        font-size: 31px;
+        margin-bottom: 20px;
       }
 
-      .welcome h1 {
-        font-size: 28px;
+      .welcome-panel h1 {
+        font-size: 27px;
       }
 
-      .welcome-note {
-        margin-top: 20px;
+      .welcome-divider {
+        margin: 17px 0;
       }
 
-      .form-section {
-        padding: 35px 23px;
+      .form-panel {
+        padding: 32px 22px;
       }
 
       .form-grid {
@@ -299,28 +314,33 @@
 
   <main class="container">
 
-    <section class="welcome">
-      <div class="logo">A</div>
+    <section class="welcome-panel">
+
+      <div class="coin">A</div>
 
       <h1>Welcome to <span>AHRUH</span></h1>
 
       <p>
-        Create your account and become part of a community
-        built around rewards, opportunities and exciting
-        experiences.
+        More than just rewards. A community of opportunities,
+        exciting experiences and possibilities awaits you.
+        Create your account and begin your AHRUH journey.
       </p>
 
-      <div class="welcome-note">
-        Your AHRUH journey begins with registration.
+      <div class="welcome-divider"></div>
+
+      <div class="welcome-bottom">
+        Your journey starts here.<br>
+        Welcome to the AHRUH community.
       </div>
+
     </section>
 
-    <section class="form-section">
+    <section class="form-panel">
 
       <h2>Create Your Account</h2>
 
       <p class="subtitle">
-        Enter your details below to begin your AHRUH registration.
+        Fill in your details below to register with AHRUH.
       </p>
 
       <form id="registerForm">
@@ -329,88 +349,53 @@
 
           <div class="field">
             <label for="firstName">First Name</label>
-            <input
-              type="text"
-              id="firstName"
-              name="firstName"
-              placeholder="Enter first name"
-              autocomplete="given-name"
-              required
-            >
+            <input type="text" id="firstName"
+              name="firstName" placeholder="First name"
+              autocomplete="given-name" required>
           </div>
 
           <div class="field">
             <label for="lastName">Last Name</label>
-            <input
-              type="text"
-              id="lastName"
-              name="lastName"
-              placeholder="Enter last name"
-              autocomplete="family-name"
-              required
-            >
+            <input type="text" id="lastName"
+              name="lastName" placeholder="Last name"
+              autocomplete="family-name" required>
           </div>
 
           <div class="field full">
             <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
+            <input type="email" id="email"
+              name="email" placeholder="Enter email address"
+              autocomplete="email" required>
           </div>
 
           <div class="field full">
             <label for="phone">Phone Number</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="Enter your phone number"
-              autocomplete="tel"
-              required
-            >
+            <input type="tel" id="phone"
+              name="phone" placeholder="Enter phone number"
+              autocomplete="tel" required>
           </div>
 
           <div class="field">
             <label for="password">Create Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Create password"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            >
+            <input type="password" id="password"
+              name="password" placeholder="Create password"
+              minlength="8" autocomplete="new-password" required>
           </div>
 
           <div class="field">
             <label for="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              placeholder="Confirm password"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            >
+            <input type="password" id="confirmPassword"
+              name="confirmPassword" placeholder="Confirm password"
+              minlength="8" autocomplete="new-password" required>
           </div>
 
           <div class="field full">
             <label for="referralCode">
               Referral Code <span class="optional">(Optional)</span>
             </label>
-            <input
-              type="text"
-              id="referralCode"
+            <input type="text" id="referralCode"
               name="referralCode"
-              placeholder="Enter referral code if you have one"
-            >
+              placeholder="Enter your referral code if you have one">
           </div>
 
         </div>
@@ -420,8 +405,7 @@
           <span>
             I agree to the AHRUH
             <a href="terms.html">Terms and Conditions</a>
-            and
-            <a href="privacy.html">Privacy Policy</a>.
+            and <a href="privacy.html">Privacy Policy</a>.
           </span>
         </label>
 
@@ -456,11 +440,12 @@
 
   <script>
     /*
-      IMPORTANT:
-      Replace this placeholder with your real backend endpoint
-      when the AHRUH backend is deployed.
+      Backend endpoint placeholder.
 
-      Do not put your Flutterwave secret key in this file.
+      The backend will securely create the Flutterwave payment
+      and return a checkout_url.
+
+      Never put a Flutterwave secret key in this file.
     */
 
     const REGISTRATION_API = "/api/register";
@@ -475,26 +460,13 @@
       message.className = "message";
       message.textContent = "";
 
-      const firstName =
-        document.getElementById("firstName").value.trim();
-
-      const lastName =
-        document.getElementById("lastName").value.trim();
-
-      const email =
-        document.getElementById("email").value.trim();
-
-      const phone =
-        document.getElementById("phone").value.trim();
-
-      const password =
-        document.getElementById("password").value;
-
-      const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
-      const referralCode =
-        document.getElementById("referralCode").value.trim();
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const referralCode = document.getElementById("referralCode").value.trim();
 
       if (password !== confirmPassword) {
         showError("Your passwords do not match.");
@@ -540,18 +512,14 @@
         }
 
         if (!result.checkout_url) {
-          throw new Error(
-            "The payment service did not return a checkout link."
-          );
+          throw new Error("Payment checkout link was not returned.");
         }
 
-        // Redirect the user to the secure Flutterwave checkout.
         window.location.assign(result.checkout_url);
 
       } catch (error) {
         showError(
-          error.message ||
-          "Something went wrong. Please try again."
+          error.message || "Something went wrong. Please try again."
         );
 
         submitBtn.disabled = false;

@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | AHRUH</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f3f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #142541;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 950px;
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 45px rgba(15,31,56,0.10);
+    }
+
+    .welcome-panel {
+      background: #10213f;
+      color: white;
+      padding: 45px 35px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .coin {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      border: 5px solid #d9ad4d;
+      background: linear-gradient(145deg,#f5d989,#c99832);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10213f;
+      font-size: 42px;
+      font-weight: bold;
+      box-shadow: 0 0 0 7px rgba(217,173,77,0.13);
+      margin-bottom: 28px;
+    }
+
+    .welcome-panel h1 {
+      font-size: 31px;
+      line-height: 1.3;
+      margin-bottom: 15px;
+    }
+
+    .welcome-panel h1 span {
+      color: #e5bf68;
+    }
+
+    .welcome-panel p {
+      color: #d7deeb;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 300px;
+    }
+
+    .welcome-divider {
+      width: 55px;
+      height: 3px;
+      background: #d9ad4d;
+      margin: 27px 0;
+      border-radius: 5px;
+    }
+
+    .welcome-bottom {
+      color: #e5bf68;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      padding: 55px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-panel h2 {
+      font-size: 28px;
+      margin-bottom: 9px;
+    }
+
+    .subtitle {
+      color: #818a9a;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .field {
+      margin-bottom: 21px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 9px;
+      color: #263751;
+    }
+
+    input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid #dce1e9;
+      border-radius: 7px;
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #c69b3c;
+      box-shadow: 0 0 0 3px rgba(198,155,60,0.10);
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      color: #a77b20;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: -7px;
+      margin-bottom: 24px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 51px;
+      background: #142746;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #203b65;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #a52a2a;
+    }
+
+    .register {
+      text-align: center;
+      color: #7a8496;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    .register a {
+      color: #a77b20;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #687286;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    @media(max-width: 700px) {
+      body {
+        padding: 0;
+        align-items: flex-start;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+      }
+
+      .welcome-panel {
+        padding: 35px 22px;
+      }
+
+      .coin {
+        width: 78px;
+        height: 78px;
+        font-size: 30px;
+        margin-bottom: 19px;
+      }
+
+      .welcome-panel h1 {
+        font-size: 26px;
+      }
+
+      .welcome-divider {
+        margin: 17px 0;
+      }
+
+      .form-panel {
+        padding: 38px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <section class="welcome-panel">
+
+      <div class="coin">A</div>
+
+      <h1>Welcome Back to <span>AHRUH</span></h1>
+
+      <p>
+        Your AHRUH journey continues here.
+        Sign in to access your account, explore opportunities
+        and stay connected with the community.
+      </p>
+
+      <div class="welcome-divider"></div>
+
+      <div class="welcome-bottom">
+        Good to have you back.<br>
+        Welcome home.
+      </div>
+
+    </section>
+
+    <section class="form-panel">
+
+      <h2>Sign In</h2>
+
+      <p class="subtitle">
+        Enter your account details to continue.
+      </p>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <a href="forgot-password.html" class="forgot">
+          Forgot Password?
+        </a>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Sign In
+        </button>
+
+        <div id="message" class="message" role="alert"></div>
+
+      </form>
+
+      <p class="register">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+      </p>
+
+      <a href="index.html" class="back-home">
+        ← Back to Home
+      </a>
+
+    </section>
+
+  </main>
+
+  <script>
+    /*
+      Backend endpoint placeholder.
+      The login backend will verify credentials and create
+      a secure authenticated session.
+    */
+
+    const LOGIN_API = "/api/login";
+
+    const form = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      message.className = "message";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing In...";
+
+      try {
+        const response = await fetch(LOGIN_API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "include",
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.message || "Unable to sign in. Check your details."
+          );
+        }
+
+        if (!result.authenticated) {
+          throw new Error("Your account could not be authenticated.");
+        }
+
+        window.location.assign("dashboard.html");
+
+      } catch (error) {
+        message.textContent =
+          error.message || "Something went wrong. Please try again.";
+
+        message.className = "message error";
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    });
+  </script>
+
+</body>
+</html>

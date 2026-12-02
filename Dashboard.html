@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082b49">
+  <title>AHRUH | Dashboard</title>
+
+  <style>
+    :root {
+      --navy: #082b49;
+      --navy-deep: #041d34;
+      --gold: #f2b51b;
+      --gold-dark: #c88708;
+      --ink: #10243a;
+      --muted: #687789;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e3e8ee;
+      --shadow: 0 5px 16px rgba(7,35,59,.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background: #e9eef3;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--paper);
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 0 35px rgba(3,27,48,.12);
+      overflow: hidden;
+    }
+
+    .topbar {
+      min-height: 68px;
+      padding: 13px 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      background: linear-gradient(115deg,var(--navy-deep),var(--navy));
+    }
+
+    .icon-button {
+      border: 0;
+      background: transparent;
+      color: white;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 850;
+      letter-spacing: .5px;
+      font-size: 21px;
+    }
+
+    .brand-mark {
+      color: var(--gold);
+      font-size: 36px;
+      line-height: .8;
+      font-weight: 950;
+      font-style: italic;
+    }
+
+    .hero {
+      color: white;
+      padding: 25px 22px 31px;
+      background:
+        radial-gradient(circle at 88% 40%,rgba(28,100,148,.6),transparent 31%),
+        linear-gradient(135deg,#0b3558,#061f38 75%);
+      border-radius: 0 0 25px 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "A";
+      position: absolute;
+      right: 18px;
+      bottom: -43px;
+      color: rgba(255,255,255,.045);
+      font-size: 190px;
+      line-height: 1;
+      font-weight: 900;
+      font-style: italic;
+      pointer-events: none;
+    }
+
+    .welcome {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: #dce8f2;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px,7vw,34px);
+      line-height: 1.12;
+      letter-spacing: -.7px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .member-line {
+      margin: 9px 0 0;
+      color: #e5edf4;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 13px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      color: #382400;
+      background: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    main {
+      padding: 18px 15px 22px;
+    }
+
+    .section-heading {
+      margin: 2px 3px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.2px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 11px;
+    }
+
+    .tile {
+      min-height: 130px;
+      padding: 16px 10px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid #e8edf2;
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease,border-color .15s ease;
+    }
+
+    .tile:active {
+      transform: scale(.98);
+    }
+
+    .tile:hover {
+      border-color: #e8c46b;
+    }
+
+    .tile-icon {
+      width: 45px;
+      height: 45px;
+      margin-bottom: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--gold-dark);
+      background: #fff6df;
+      border-radius: 14px;
+    }
+
+    .tile-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .tile strong {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .tile small {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .info-strip {
+      margin-top: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid #f0dfb8;
+      border-radius: 15px;
+      background: #fffaf0;
+      color: #5c4821;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .info-strip svg {
+      flex: 0 0 19px;
+      color: var(--gold-dark);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 5;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%,520px);
+      min-height: 73px;
+      padding: 8px 8px max(8px,env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      background: rgba(255,255,255,.97);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -5px 18px rgba(7,35,59,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      color: #344456;
+      font-size: 10px;
+      font-weight: 650;
+      border-radius: 13px;
+      min-width: 0;
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .nav-item.active {
+      color: var(--gold-dark);
+      background: #fff7e4;
+    }
+
+    .nav-item.active svg {
+      stroke-width: 2.5;
+    }
+
+    @media (min-width:600px) {
+      body {
+        padding: 22px 0;
+      }
+
+      .app {
+        min-height: calc(100vh - 44px);
+        border-radius: 24px;
+      }
+
+      .bottom-nav {
+        bottom: 22px;
+        border-radius: 0 0 24px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+
+    <button class="icon-button"
+      type="button"
+      aria-label="Open menu"
+      onclick="openMore()">
+
+      <svg viewBox="0 0 24 24"
+        width="24" height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round">
+
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+
+      </svg>
+    </button>
+
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark">A</span>
+      <span>AHRUH</span>
+    </a>
+
+    <div class="top-actions">
+
+      <a class="icon-button"
+        href="notifications.html"
+        aria-label="Notifications">
+
+        <svg viewBox="0 0 24 24"
+          width="23" height="23"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+
+        </svg>
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- WELCOME SECTION -->
+  <section class="hero">
+
+    <div class="welcome">
+
+      <p class="eyebrow">Welcome back</p>
+
+      <h1>
+        Hello, <span id="member-name">Member</span>
+      </h1>
+
+      <p class="member-line" id="member-id-line">
+        Your AHRUH member dashboard
+      </p>
+
+      <span class="hero-label">MEMBER</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- DASHBOARD MAIN CONTENT -->
+  <main>
+
+    <div class="section-heading">
+
+      <h2>Explore AHRUH</h2>
+
+      <span>Your activities</span>
+
+    </div>
+
+
+    <section class="tiles" aria-label="AHRUH sections">
+
+      <!-- MINING -->
+      <a class="tile" href="mining.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="m14 4 6 6M3 21l8-8M7 17l-3-3M14 4l-3 3 6 6 3-3zM2 22l5-5"/>
+
+          </svg>
+
+        </span>
+
+        <strong>Mining</strong>
+
+        <small>Join a mining session</small>
+
+      </a>
+
+
+      <!-- RAFFLE -->
+      <a class="tile" href="raffle.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M4 7.5A2.5 2.5 0 0 0 6.5 10H8v4H6.5A2.5 2.5 0 0 0 4 16.5V19h16v-2.5a2.5 2.5 0 0 0-2.5-2.5H16v-4h1.5A2.5 2.5 0 0 0 20 7.5V5H4z"/>
+
+            <path d="m12 8 1 2-1 2-1-2z"/>
+
+          </svg>
+
+        </span>
+
+        <strong>Raffle Draw</strong>
+
+        <small>Enter the session raffle</small>
+
+      </a>
+
+
+      <!-- COMPETITIONS -->
+      <a class="tile" href="competitions.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
+
+          </svg>
+
+        </span>
+
+        <strong>Competitions</strong>
+
+        <small>View available competitions</small>
+
+      </a>
+
+
+      <!-- MY REFERRALS -->
+      <a class="tile" href="referrals.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"/>
+
+          </svg>
+
+        </span>
+
+        <strong>My Referrals</strong>
+
+        <small>View your referrals</small>
+
+      </a>
+
+
+      <!-- AGENTS -->
+      <a class="tile" href="agents.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 11l2 2 4-4"/>
+
+          </svg>
+
+        </span>
+
+        <strong>Agents</strong>
+
+        <small>Agent application and account</small>
+
+      </a>
+
+
+      <!-- GIFT DRAW -->
+      <a class="tile" href="gift-draw.html">
+
+        <span class="tile-icon">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7zM12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7z"/>
+
+          </svg>
+
+        </span>
+
+        <strong>Gift Draw</strong>
+
+        <small>Claim available gifts</small>
+
+      </a>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+    <div class="info-strip">
+
+      <svg viewBox="0 0 24 24"
+        width="19" height="19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round">
+
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 11v5M12 7h.01"/>
+
+      </svg>
+
+      <span>
+        Choose a section above to continue.
+        Mining times, session balances, raffle entry
+        and Agent withdrawals will be shown in their
+        respective sections.
+      </span>
+
+    </div>
+
+  </main>
+
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+
+    <a class="nav-item active"
+      href="dashboard.html"
+      aria-current="page">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
+
+      </svg>
+
+      <span>Home</span>
+
+    </a>
+
+
+    <a class="nav-item" href="mining.html">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="m14 4 6 6M3 21l8-8M7 17l-3-3M14 4l-3 3 6 6 3-3z"/>
+
+      </svg>
+
+      <span>Mining</span>
+
+    </a>
+
+
+    <a class="nav-item" href="raffle.html">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M4 7.5A2.5 2.5 0 0 0 6.5 10H8v4H6.5A2.5 2.5 0 0 0 4 16.5V19h16v-2.5a2.5 2.5 0 0 0-2.5-2.5H16v-4h1.5A2.5 2.5 0 0 0 20 7.5V5H4z"/>
+
+      </svg>
+
+      <span>Raffle</span>
+
+    </a>
+
+
+    <a class="nav-item" href="competitions.html">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
+
+      </svg>
+
+      <span>Compete</span>
+
+    </a>
+
+
+    <a class="nav-item" href="more.html">
+
+      <svg viewBox="0 0 24 24"
+        fill="currentColor">
+
+        <circle cx="5" cy="5" r="1.8"/>
+        <circle cx="12" cy="5" r="1.8"/>
+        <circle cx="19" cy="5" r="1.8"/>
+
+        <circle cx="5" cy="12" r="1.8"/>
+        <circle cx="12" cy="12" r="1.8"/>
+        <circle cx="19" cy="12" r="1.8"/>
+
+        <circle cx="5" cy="19" r="1.8"/>
+        <circle cx="12" cy="19" r="1.8"/>
+        <circle cx="19" cy="19" r="1.8"/>
+
+      </svg>
+
+      <span>More</span>
+
+    </a>
+
+  </nav>
+
+</div>
+
+
+<script>
+  // Member details saved by the AHRUH login page.
+
+  const memberId =
+    localStorage.getItem("ahruh_member_id") || "";
+
+  const displayName =
+    localStorage.getItem("ahruh_first_name") || "Member";
+
+  document.getElementById("member-name").textContent =
+    displayName;
+
+  document.getElementById("member-id-line").textContent =
+    memberId
+      ? `Member ID: ${memberId}`
+      : "Your AHRUH member dashboard";
+
+  function openMore() {
+    window.location.href = "more.html";
+  }
+</script>
+
+</body>
+</html>

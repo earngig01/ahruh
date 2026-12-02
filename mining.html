@@ -17,403 +17,118 @@
   --white:#fff;
   --muted:#b5c8dc;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
 body {
-  min-height:100vh;
-  background:var(--navy);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+  min-height:100vh;background:var(--navy);color:var(--white);
+  font-family:Arial,sans-serif;overflow-x:hidden
 }
-
 button {font:inherit;cursor:pointer}
-
 .background {
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:
-    radial-gradient(ellipse at 50% 40%,#245d8d 0%,#102f51 43%,#071326 100%);
-  overflow:hidden;
+  position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 50% 40%,#245d8d 0%,#102f51 43%,#071326 100%);
+  overflow:hidden
 }
-
 .glow {
-  position:absolute;
-  width:220px;
-  height:220px;
-  border-radius:50%;
-  filter:blur(70px);
-  opacity:.28;
-  animation:float 7s ease-in-out infinite alternate;
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  filter:blur(70px);opacity:.28;animation:float 7s ease-in-out infinite alternate
 }
-
-.glow.one {
-  background:#1599ff;
-  left:-100px;
-  top:20%;
-}
-
-.glow.two {
-  background:#ffbd45;
-  right:-100px;
-  bottom:15%;
-}
-
-@keyframes float {
-  to {transform:translate(40px,-35px) scale(1.2)}
-}
-
+.glow.one {background:#1599ff;left:-100px;top:20%}
+.glow.two {background:#ffbd45;right:-100px;bottom:15%}
+@keyframes float {to {transform:translate(40px,-35px) scale(1.2)}}
 header {
-  height:58px;
-  padding:0 17px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:rgba(4,15,29,.65);
-  border-bottom:1px solid #ffffff16;
+  height:58px;padding:0 17px;display:flex;justify-content:space-between;
+  align-items:center;background:rgba(4,15,29,.65);border-bottom:1px solid #ffffff16
 }
-
-.back {
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:29px;
-  width:35px;
-}
-
-.brand {
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:4px;
-}
-
+.back {border:0;background:transparent;color:white;font-size:29px;width:35px}
+.brand {font-size:19px;font-weight:900;letter-spacing:4px}
 .brand span {color:var(--gold)}
-
 .badge {
-  font-size:9px;
-  font-weight:bold;
-  color:var(--gold);
-  border:1px solid #f5c45b77;
-  border-radius:20px;
-  padding:7px 9px;
+  font-size:9px;font-weight:bold;color:var(--gold);
+  border:1px solid #f5c45b77;border-radius:20px;padding:7px 9px
 }
-
-main {
-  max-width:450px;
-  margin:auto;
-  padding:12px 16px 20px;
-}
-
-.heading {
-  text-align:center;
-  margin:9px 0 14px;
-}
-
-.heading small {
-  color:var(--gold);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-
-.heading h1 {
-  font-size:23px;
-  margin-top:5px;
-}
-
-.heading p {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-
-/* Session timer */
-
+main {max-width:450px;margin:auto;padding:12px 16px 20px}
+.heading {text-align:center;margin:9px 0 14px}
+.heading small {color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:3px}
+.heading h1 {font-size:23px;margin-top:5px}
+.heading p {color:var(--muted);font-size:11px;margin-top:5px}
 .timer-card {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 14px;
-  border-radius:13px;
-  background:#06172bd9;
-  border:1px solid #ffffff19;
-  margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border-radius:13px;background:#06172bd9;
+  border:1px solid #ffffff19;margin-bottom:12px
 }
-
-.timer-card small {
-  color:var(--muted);
-  font-size:10px;
-  display:block;
-  margin-bottom:5px;
-}
-
-.timer-card strong {
-  color:var(--gold2);
-  font-size:17px;
-}
-
-.timer-card .timer {
-  font-size:21px;
-  font-weight:bold;
-  font-variant-numeric:tabular-nums;
-}
-
-/* Counters */
-
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.stat {
-  background:#06172bd9;
-  border:1px solid #ffffff19;
-  border-radius:13px;
-  padding:11px 13px;
-}
-
-.stat-label {
-  color:var(--muted);
-  font-size:10px;
-  display:flex;
-  gap:7px;
-  align-items:center;
-}
-
-.stat-label span {
-  color:var(--gold);
-  font-size:17px;
-}
-
-.stat-value {
-  font-size:26px;
-  font-weight:800;
-  margin-top:5px;
-  font-variant-numeric:tabular-nums;
-}
-
-.stat-unit {
-  font-size:9px;
-  color:var(--gold);
-  margin-top:2px;
-}
-
-/* Mining centre */
-
-.mining-area {
-  text-align:center;
-  padding:17px 0 9px;
-}
-
-.instruction {
-  font-size:11px;
-  letter-spacing:2px;
-  color:var(--gold2);
-  font-weight:bold;
-  margin-bottom:12px;
-}
-
+.timer-card small {color:var(--muted);font-size:10px;display:block;margin-bottom:5px}
+.timer-card strong {color:var(--gold2);font-size:17px}
+.timer-card .timer {font-size:21px;font-weight:bold;font-variant-numeric:tabular-nums}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat {background:#06172bd9;border:1px solid #ffffff19;border-radius:13px;padding:11px 13px}
+.stat-label {color:var(--muted);font-size:10px;display:flex;gap:7px;align-items:center}
+.stat-label span {color:var(--gold);font-size:17px}
+.stat-value {font-size:26px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
+.stat-unit {font-size:9px;color:var(--gold);margin-top:2px}
+.mining-area {text-align:center;padding:17px 0 9px}
+.instruction {font-size:11px;letter-spacing:2px;color:var(--gold2);font-weight:bold;margin-bottom:12px}
 .mine-button {
-  width:min(64vw,245px);
-  height:min(64vw,245px);
-  border:0;
-  background:transparent;
-  border-radius:50%;
-  position:relative;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  margin:auto;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+  width:min(64vw,245px);height:min(64vw,245px);border:0;background:transparent;
+  border-radius:50%;position:relative;display:flex;justify-content:center;
+  align-items:center;margin:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent
 }
-
+.mine-button:disabled {cursor:not-allowed}
 .ring {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  border:3px solid var(--gold);
-  box-shadow:0 0 22px #f5c45b66,inset 0 0 20px #f5c45b22;
-  animation:pulse 2s infinite;
+  position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);
+  box-shadow:0 0 22px #f5c45b66,inset 0 0 20px #f5c45b22;animation:pulse 2s infinite
 }
-
-.ring:before {
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid #ffe5a177;
-  border-radius:50%;
-}
-
-@keyframes pulse {
-  50% {transform:scale(1.035);box-shadow:0 0 35px #f5c45b99}
-}
-
+.ring:before {content:"";position:absolute;inset:12px;border:1px solid #ffe5a177;border-radius:50%}
+@keyframes pulse {50% {transform:scale(1.035);box-shadow:0 0 35px #f5c45b99}}
 .machine {
-  position:relative;
-  width:75%;
-  height:75%;
-  border-radius:50%;
+  position:relative;width:75%;height:75%;border-radius:50%;
   background:radial-gradient(circle at 35% 25%,#4385b4,#163c65 65%,#091e38);
-  border:2px solid #ffffff33;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  box-shadow:0 12px 35px #0008;
-  overflow:hidden;
+  border:2px solid #ffffff33;display:flex;justify-content:center;align-items:center;
+  box-shadow:0 12px 35px #0008;overflow:hidden
 }
-
 .coin {
-  width:61%;
-  aspect-ratio:1;
-  border-radius:50%;
+  width:61%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 30% 25%,#fff1c4,#f5c45b 48%,#a96b1b);
-  border:5px solid #ffe5a1;
-  box-shadow:0 0 24px #ffce6b88,inset 0 0 0 4px #9b621b55;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#75420b;
-  font-size:52px;
-  font-weight:900;
-  animation:coinFloat 3s ease-in-out infinite;
+  border:5px solid #ffe5a1;box-shadow:0 0 24px #ffce6b88,inset 0 0 0 4px #9b621b55;
+  display:flex;justify-content:center;align-items:center;color:#75420b;
+  font-size:52px;font-weight:900;animation:coinFloat 3s ease-in-out infinite
 }
-
-@keyframes coinFloat {
-  50% {transform:translateY(-6px) rotate(4deg)}
-}
-
+@keyframes coinFloat {50% {transform:translateY(-6px) rotate(4deg)}}
 .pickaxe {
-  position:absolute;
-  right:8%;
-  top:5%;
-  font-size:55px;
-  z-index:2;
-  filter:drop-shadow(0 5px 5px #0009);
-  animation:strike 1.8s infinite;
-  transform-origin:70% 75%;
+  position:absolute;right:8%;top:5%;font-size:55px;z-index:2;
+  filter:drop-shadow(0 5px 5px #0009);animation:strike 1.8s infinite;
+  transform-origin:70% 75%
 }
-
 @keyframes strike {
   0%,55%,100% {transform:rotate(-25deg)}
   68% {transform:rotate(15deg) translate(-9px,12px)}
   75% {transform:rotate(-35deg)}
 }
-
-.tap-help {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:12px;
-}
-
-/* Conversion */
-
+.mine-button:active .coin {transform:scale(.91)}
+.tap-help {color:var(--muted);font-size:10px;margin-top:12px}
 .conversion {
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-  border:1px solid #f5c45b55;
-  background:#f5c45b15;
-  border-radius:12px;
-  padding:11px 5px;
+  display:flex;align-items:center;justify-content:space-around;
+  border:1px solid #f5c45b55;background:#f5c45b15;border-radius:12px;padding:11px 5px
 }
-
 .conversion div {text-align:center}
-
-.conversion strong {
-  color:var(--gold2);
-  font-size:15px;
-}
-
-.conversion small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  margin-top:3px;
-}
-
-.separator {
-  width:1px;
-  height:30px;
-  background:#ffffff33;
-}
-
-.conversion-note {
-  text-align:center;
-  color:var(--gold2);
-  font-size:10px;
-  margin-top:6px;
-}
-
-/* Schedule compact */
-
-.schedule {
-  margin-top:12px;
-  background:#06172bd9;
-  border:1px solid #ffffff19;
-  border-radius:13px;
-  padding:12px 14px;
-}
-
-.schedule-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:9px;
-}
-
+.conversion strong {color:var(--gold2);font-size:15px}
+.conversion small {display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.separator {width:1px;height:30px;background:#ffffff33}
+.conversion-note {text-align:center;color:var(--gold2);font-size:10px;margin-top:6px}
+.schedule {margin-top:12px;background:#06172bd9;border:1px solid #ffffff19;border-radius:13px;padding:12px 14px}
+.schedule-head {display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
 .schedule-head strong {font-size:12px}
-
-.schedule-head small {
-  font-size:9px;
-  color:var(--muted);
-}
-
-.schedule-row {
-  display:flex;
-  justify-content:space-between;
-  padding:6px 0;
-  font-size:10px;
-}
-
+.schedule-head small {font-size:9px;color:var(--muted)}
+.schedule-row {display:flex;justify-content:space-between;padding:6px 0;font-size:10px}
 .schedule-row span {color:var(--muted)}
 .schedule-row strong {color:var(--gold2)}
-
-.message {
-  text-align:center;
-  margin-top:11px;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.5;
-  min-height:35px;
-}
-
+.message {text-align:center;margin-top:11px;font-size:11px;color:var(--muted);line-height:1.5;min-height:35px}
 .message strong {color:var(--gold2)}
-
 .action {
-  width:100%;
-  padding:13px;
-  margin-top:8px;
-  border:0;
-  border-radius:11px;
+  width:100%;padding:13px;margin-top:8px;border:0;border-radius:11px;
   background:linear-gradient(110deg,#ffe5a1,#eeb33e);
-  color:#1b2a3e;
-  font-weight:bold;
-  font-size:12px;
+  color:#1b2a3e;font-weight:bold;font-size:12px
 }
-
-.action:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
+.action:disabled {opacity:.5;cursor:not-allowed}
 @media(max-height:760px) {
   main {padding-top:8px}
   .heading {margin:5px 0 10px}
@@ -428,7 +143,6 @@ main {
 </head>
 
 <body>
-
 <div class="background">
   <div class="glow one"></div>
   <div class="glow two"></div>
@@ -441,7 +155,6 @@ main {
 </header>
 
 <main>
-
   <section class="heading">
     <small>G-COIN MINING</small>
     <h1 id="pageTitle">Mining</h1>
@@ -462,7 +175,6 @@ main {
       <div class="stat-value" id="tapCount">0</div>
       <div class="stat-unit">This session</div>
     </div>
-
     <div class="stat">
       <div class="stat-label"><span>◉</span> G-COINS</div>
       <div class="stat-value" id="coinCount">0</div>
@@ -472,31 +184,21 @@ main {
 
   <section class="mining-area">
     <div class="instruction" id="instruction">TAP TO MINE</div>
-
-    <button class="mine-button" id="mineButton"
-      onclick="mineTap()" aria-label="Tap to mine">
+    <button class="mine-button" id="mineButton" onclick="mineTap()" aria-label="Tap to mine" disabled>
       <div class="ring"></div>
       <div class="machine">
         <div class="coin">G</div>
       </div>
       <div class="pickaxe">⚒️</div>
     </button>
-
-    <div class="tap-help">Tap the G-Coin to collect</div>
+    <div class="tap-help" id="tapHelp">Connect to your mining session to begin</div>
   </section>
 
   <section class="conversion">
-    <div>
-      <strong>5 TAPS</strong>
-      <small>1 G-COIN</small>
-    </div>
+    <div><strong>5 TAPS</strong><small>1 G-COIN</small></div>
     <div class="separator"></div>
-    <div>
-      <strong>2 G-COINS</strong>
-      <small>₦1</small>
-    </div>
+    <div><strong>2 G-COINS</strong><small>₦1</small></div>
   </section>
-
   <div class="conversion-note">10 TAPS = ₦1</div>
 
   <section class="schedule">
@@ -504,170 +206,144 @@ main {
       <strong>Mining timetable</strong>
       <small>WEST AFRICA TIME</small>
     </div>
-
-    <div class="schedule-row">
-      <span>Morning mining</span>
-      <strong>6 AM – 10 AM</strong>
-    </div>
-
-    <div class="schedule-row">
-      <span>Raffle / Agent withdrawal</span>
-      <strong>10:00 – 10:05 AM</strong>
-    </div>
-
-    <div class="schedule-row">
-      <span>Afternoon mining</span>
-      <strong>2 PM – 6 PM</strong>
-    </div>
-
-    <div class="schedule-row">
-      <span>Raffle / Agent withdrawal</span>
-      <strong>6:00 – 6:05 PM</strong>
-    </div>
+    <div class="schedule-row"><span>Morning mining</span><strong>6 AM – 10 AM</strong></div>
+    <div class="schedule-row"><span>Raffle / Agent withdrawal</span><strong>10:00 – 10:05 AM</strong></div>
+    <div class="schedule-row"><span>Afternoon mining</span><strong>2 PM – 6 PM</strong></div>
+    <div class="schedule-row"><span>Raffle / Agent withdrawal</span><strong>6:00 – 6:05 PM</strong></div>
   </section>
 
-  <div class="message" id="message">
-    Checking mining availability...
-  </div>
-
-  <button class="action" id="actionButton"
-    onclick="handleAction()" disabled>
-    PLEASE WAIT
-  </button>
-
+  <div class="message" id="message">Checking mining availability...</div>
+  <button class="action" id="actionButton" onclick="handleAction()" disabled>PLEASE WAIT</button>
 </main>
 
 <script>
+const API = "https://feihiswrariohtdxmfkl.supabase.co/functions/v1";
 
-/*
-  VISUAL PREVIEW ONLY.
-
-  The launch switch, date, payment verification,
-  real taps and coin balances must be connected
-  to Supabase before production.
-*/
-
-const PREVIEW_MODE = true;
-
-/* Temporary launch settings.
-   These will be controlled from the Admin page. */
-
-const LAUNCH_ENABLED = true;
-const LAUNCH_DATE = "2026-12-02T00:00:00+01:00";
-
-let taps = 0;
-let coins = 0;
+let statusData = null;
+let activeSession = null;
+let participation = null;
+let miningEnabled = false;
+let actionBusy = false;
+let tapRequests = 0;
+let serverTimeOffset = 0;
+let lastStatusCheck = 0;
 
 const $ = id => document.getElementById(id);
+const token = () => localStorage.getItem("ahruh_token");
 
-function nigeriaNow() {
-  return new Date(
-    new Date().toLocaleString("en-US", {
-      timeZone:"Africa/Lagos"
-    })
-  );
+function goBack() {
+  location.href = "dashboard.html";
 }
 
-function getSchedule() {
-  const now = nigeriaNow();
-  const m = now.getHours()*60 + now.getMinutes();
-
-  if (!LAUNCH_ENABLED) {
-    return {type:"disabled"};
-  }
-
-  if (new Date() < new Date(LAUNCH_DATE)) {
-    return {type:"beforeLaunch"};
-  }
-
-  if (m >= 360 && m < 600) {
-    return {
-      type:"mining",
-      name:"Morning session",
-      end:600
-    };
-  }
-
-  if (m >= 600 && m < 605) {
-    return {type:"window",name:"Morning closing window"};
-  }
-
-  if (m >= 840 && m < 1080) {
-    return {
-      type:"mining",
-      name:"Afternoon session",
-      end:1080
-    };
-  }
-
-  if (m >= 1080 && m < 1085) {
-    return {type:"window",name:"Afternoon closing window"};
-  }
-
-  if (m < 360) {
-    return {type:"closed",next:360};
-  }
-
-  if (m < 840) {
-    return {type:"closed",next:840};
-  }
-
-  return {type:"closed",next:1800};
+function setMessage(html) {
+  $("message").innerHTML = html;
 }
 
-function formatRemaining(minutes) {
-  const now = nigeriaNow();
-  const target = new Date(now);
-  target.setHours(0,0,0,0);
-  target.setMinutes(minutes);
+function setButton(text, disabled) {
+  $("actionButton").textContent = text;
+  $("actionButton").disabled = disabled || actionBusy;
+}
 
-  if (minutes >= 1440) {
-    target.setDate(target.getDate()+1);
-    target.setMinutes(minutes-1440);
-  }
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("en-NG");
+}
 
-  let seconds = Math.max(
-    0,
-    Math.floor((target.getTime()-now.getTime())/1000)
-  );
+function serverNow() {
+  return Date.now() + serverTimeOffset;
+}
 
-  const h = String(Math.floor(seconds/3600)).padStart(2,"0");
+function countdownTo(dateValue) {
+  if (!dateValue) return "--:--:--";
+  let seconds = Math.max(0, Math.floor((new Date(dateValue).getTime() - serverNow()) / 1000));
+  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
   seconds %= 3600;
-  const m = String(Math.floor(seconds/60)).padStart(2,"0");
-  const s = String(seconds%60).padStart(2,"0");
-
+  const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const s = String(seconds % 60).padStart(2, "0");
   return `${h}:${m}:${s}`;
 }
 
-function updatePage() {
-  const s = getSchedule();
-  const button = $("actionButton");
-  const mine = $("mineButton");
+async function apiRequest(endpoint, body = {}) {
+  const currentToken = token();
 
-  mine.disabled = s.type !== "mining";
-
-  if (s.type !== "mining") {
-    mine.style.opacity = ".55";
-  } else {
-    mine.style.opacity = "1";
+  if (!currentToken) {
+    location.href = "login.html";
+    throw new Error("Please log in again.");
   }
 
-  if (s.type === "disabled") {
-    $("statusBadge").textContent = "OFFLINE";
-    $("pageTitle").textContent = "Mining Unavailable";
-    $("sessionSubtitle").textContent = "Mining has been disabled";
-    $("timerLabel").textContent = "MINING STATUS";
-    $("timerDescription").textContent = "Unavailable";
-    $("countdown").textContent = "--:--:--";
-    $("instruction").textContent = "MINING IS OFF";
-    $("message").innerHTML =
-      "<strong>Mining is currently unavailable.</strong><br>" +
-      "Please check back later.";
-    button.textContent = "MINING UNAVAILABLE";
-    button.disabled = true;
+  const response = await fetch(`${API}/${endpoint}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${currentToken}`
+    },
+    body: JSON.stringify(body)
+  });
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The server returned an unreadable response.");
   }
 
-  else if (s.type === "beforeLaunch") {
+  if (!response.ok || result.success === false) {
+    throw new Error(result.error || result.message || "The request could not be completed.");
+  }
+
+  return result;
+}
+
+function showError(error) {
+  console.error(error);
+  setMessage(`<strong>Unable to complete that request.</strong><br>${escapeHtml(error.message || "Please try again.")}`);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function renderCounters(data) {
+  const taps = Number(data?.taps ?? data?.total_taps ?? 0);
+  const coins = Number(data?.coins ?? data?.total_coins ?? Math.floor(taps / 5));
+  $("tapCount").textContent = formatNumber(taps);
+  $("coinCount").textContent = formatNumber(coins);
+}
+
+function setMiningAccess(enabled) {
+  miningEnabled = Boolean(enabled);
+  $("mineButton").disabled = !miningEnabled;
+  $("mineButton").style.opacity = miningEnabled ? "1" : ".55";
+  $("tapHelp").textContent = miningEnabled
+    ? "Tap the G-Coin to collect"
+    : "Mining is unavailable until you join an open session";
+}
+
+function renderStatus(data) {
+  statusData = data;
+  activeSession = data.active_session || null;
+  participation = data.participation || null;
+
+  if (data.server_time) {
+    serverTimeOffset = new Date(data.server_time).getTime() - Date.now();
+  }
+
+  const settings = data.settings || data;
+  const launched = settings.launched === true ||
+    (settings.launch_enabled === true && settings.launch_at && serverNow() >= new Date(settings.launch_at).getTime());
+
+  const dailyEnabled = settings.daily_mining_enabled !== false;
+  const sessionIsOpen = Boolean(activeSession);
+  const joined = Boolean(participation);
+  const paymentOkay = joined &&
+    ["paid", "not_required"].includes(participation.payment_status);
+
+  if (participation) renderCounters(participation);
+  else renderCounters(null);
+
+  if (!launched) {
+    setMiningAccess(false);
     $("statusBadge").textContent = "COMING SOON";
     $("pageTitle").textContent = "Mining Coming Soon";
     $("sessionSubtitle").textContent = "AHRUH G-Coin Mining";
@@ -675,137 +351,242 @@ function updatePage() {
     $("timerDescription").textContent = "Not yet launched";
     $("countdown").textContent = "--:--:--";
     $("instruction").textContent = "COMING SOON";
-    $("message").innerHTML =
-      "<strong>Mining has not launched yet.</strong><br>" +
-      "Please return on the official launch date.";
-    button.textContent = "NOT YET AVAILABLE";
-    button.disabled = true;
-  }
-
-  else if (s.type === "mining") {
-    $("statusBadge").textContent = "SESSION OPEN";
-    $("pageTitle").textContent = "Mining is Open";
-    $("sessionSubtitle").textContent = s.name;
-    $("timerLabel").textContent = "TIME REMAINING";
-    $("timerDescription").textContent = s.name;
-    $("countdown").textContent = formatRemaining(s.end);
-    $("instruction").textContent = "TAP TO MINE";
-    $("message").innerHTML =
-      "<strong>Your mining session is open.</strong><br>" +
-      "This screen is still in preview mode.";
-    button.textContent = "PREVIEW ONLY";
-    button.disabled = false;
-  }
-
-  else if (s.type === "window") {
-    $("statusBadge").textContent = "SESSION ENDED";
-    $("pageTitle").textContent = "Mining Completed";
-    $("sessionSubtitle").textContent = s.name;
-    $("timerLabel").textContent = "MINING STATUS";
-    $("timerDescription").textContent = "Closed";
-    $("countdown").textContent = "00:05:00";
-    $("instruction").textContent = "MINING STOPPED";
-    $("message").innerHTML =
-      "<strong>Mining session completed.</strong><br>" +
-      "The five-minute raffle / Agent withdrawal window is active. " +
-      "Automatic redirection will be connected later.";
-    button.textContent = "SESSION CLOSED";
-    button.disabled = true;
-  }
-
-  else {
-    $("statusBadge").textContent = "SESSION CLOSED";
-    $("pageTitle").textContent = "Mining is Closed";
-    $("sessionSubtitle").textContent = "Next session: " +
-      (s.next === 360 ? "6:00 AM" :
-       s.next === 840 ? "2:00 PM" : "6:00 AM tomorrow");
-    $("timerLabel").textContent = "NEXT SESSION IN";
-    $("timerDescription").textContent = "Opens soon";
-    $("countdown").textContent = formatRemaining(s.next);
-    $("instruction").textContent = "COME BACK SOON";
-    $("message").innerHTML =
-      "<strong>Mining is currently closed.</strong><br>" +
-      "Your next session opening time is displayed above.";
-    button.textContent = "MINING UNAVAILABLE";
-    button.disabled = true;
-  }
-}
-
-function mineTap() {
-  const s = getSchedule();
-
-  if (s.type !== "mining") {
-    updatePage();
+    setMessage("<strong>Mining has not officially launched.</strong><br>Please return when the launch is announced.");
+    setButton("NOT YET AVAILABLE", true);
     return;
   }
 
-  if (!PREVIEW_MODE) return;
-
-  taps++;
-
-  // 5 taps = 1 G-Coin.
-  // 2 G-Coins = ₦1.
-  coins = Math.floor(taps / 5);
-
-  if (taps % 5 === 0) {
-    $("coinCount").textContent = coins;
-    particle("+1 G-COIN");
-  } else {
-    particle("+1");
+  if (!dailyEnabled) {
+    setMiningAccess(false);
+    $("statusBadge").textContent = "DAY DISABLED";
+    $("pageTitle").textContent = "Mining Unavailable";
+    $("sessionSubtitle").textContent = "Mining is disabled today";
+    $("timerLabel").textContent = "MINING STATUS";
+    $("timerDescription").textContent = "Unavailable today";
+    $("countdown").textContent = "--:--:--";
+    $("instruction").textContent = "MINING IS OFF";
+    setMessage("<strong>Mining has been disabled for today.</strong><br>Please check again on another day.");
+    setButton("MINING UNAVAILABLE", true);
+    return;
   }
 
-  $("tapCount").textContent = taps;
+  if (sessionIsOpen) {
+    const end = activeSession.ends_at;
+    const sessionNumber = Number(activeSession.session_number);
+    const sessionName = sessionNumber === 1 ? "Morning session" : "Afternoon session";
 
-  $("mineButton").animate(
-    [
-      {transform:"scale(1)"},
-      {transform:"scale(.94)"},
-      {transform:"scale(1)"}
-    ],
-    {duration:140}
-  );
+    $("statusBadge").textContent = joined && paymentOkay ? "SESSION OPEN" : "JOIN REQUIRED";
+    $("pageTitle").textContent = joined && paymentOkay ? "Mining is Open" : "Join Mining";
+    $("sessionSubtitle").textContent = sessionName;
+    $("timerLabel").textContent = "TIME REMAINING";
+    $("timerDescription").textContent = sessionName;
+    $("countdown").textContent = countdownTo(end);
+
+    if (joined && paymentOkay) {
+      setMiningAccess(true);
+      $("instruction").textContent = "TAP TO MINE";
+      setMessage("<strong>Your mining session is active.</strong><br>Every tap is sent to the server and added to your session total.");
+      setButton("MINING IN PROGRESS", true);
+    } else {
+      setMiningAccess(false);
+      $("instruction").textContent = "JOIN SESSION";
+      setMessage("<strong>This mining session is open.</strong><br>Join the session to start collecting G-Coins.");
+      setButton("JOIN MINING SESSION", false);
+    }
+    return;
+  }
+
+  setMiningAccess(false);
+
+  const next = data.next_session || null;
+  if (next && next.starts_at) {
+    $("statusBadge").textContent = "SESSION CLOSED";
+    $("pageTitle").textContent = "Mining is Closed";
+    $("sessionSubtitle").textContent = "Your next session is scheduled";
+    $("timerLabel").textContent = "NEXT SESSION IN";
+    $("timerDescription").textContent = "Opens at scheduled time";
+    $("countdown").textContent = countdownTo(next.starts_at);
+    $("instruction").textContent = "COME BACK SOON";
+    setMessage("<strong>There is no active mining session right now.</strong><br>Your next session opening time is shown above.");
+  } else {
+    $("statusBadge").textContent = "SESSION CLOSED";
+    $("pageTitle").textContent = "Mining is Closed";
+    $("sessionSubtitle").textContent = "No active session available";
+    $("timerLabel").textContent = "MINING STATUS";
+    $("timerDescription").textContent = "Waiting for next session";
+    $("countdown").textContent = "--:--:--";
+    $("instruction").textContent = "COME BACK SOON";
+    setMessage("<strong>Mining is currently closed.</strong><br>Please check again during the scheduled mining hours.");
+  }
+  setButton("MINING UNAVAILABLE", true);
+}
+
+async function refreshStatus() {
+  if (!token()) {
+    location.href = "login.html";
+    return;
+  }
+
+  try {
+    const result = await apiRequest("mining-status");
+    if (!result.success) throw new Error(result.error || "Could not load mining status.");
+    renderStatus(result);
+    lastStatusCheck = Date.now();
+  } catch (error) {
+    setMiningAccess(false);
+    $("statusBadge").textContent = "CONNECTION";
+    $("pageTitle").textContent = "Mining";
+    $("sessionSubtitle").textContent = "Unable to confirm session";
+    $("timerDescription").textContent = "Connection problem";
+    $("instruction").textContent = "PLEASE WAIT";
+    setButton("RETRY CONNECTION", false);
+    setMessage("<strong>We could not confirm your mining status.</strong><br>Your mining access is paused until the server responds.");
+    console.error(error);
+  }
+}
+
+async function handleAction() {
+  if (actionBusy) return;
+
+  if (!token()) {
+    location.href = "login.html";
+    return;
+  }
+
+  if (!activeSession) {
+    await refreshStatus();
+    return;
+  }
+
+  actionBusy = true;
+  $("actionButton").disabled = true;
+  $("actionButton").textContent = "CONNECTING...";
+
+  try {
+    const result = await apiRequest("mining-checkout", {
+      session_id: activeSession.id
+    });
+
+    if (result.checkout_url) {
+      setMessage("<strong>Continue to secure payment.</strong><br>Complete payment on the Flutterwave page to join this session.");
+      location.assign(result.checkout_url);
+      return;
+    }
+
+    if (result.success) {
+      setMessage("<strong>Your session has been joined.</strong><br>Loading your mining access...");
+      await refreshStatus();
+    } else {
+      throw new Error(result.error || "Could not join this session.");
+    }
+  } catch (error) {
+    showError(error);
+    await refreshStatus();
+  } finally {
+    actionBusy = false;
+    $("actionButton").disabled = !activeSession || Boolean(participation);
+    if (!miningEnabled && activeSession && !participation) {
+      $("actionButton").disabled = false;
+      $("actionButton").textContent = "JOIN MINING SESSION";
+    }
+  }
+}
+
+function createTapId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, char => {
+    const random = Math.random() * 16 | 0;
+    return (char === "x" ? random : (random & 3 | 8)).toString(16);
+  });
 }
 
 function particle(text) {
   const el = document.createElement("div");
   el.textContent = text;
   el.style.cssText =
-    "position:fixed;z-index:20;pointer-events:none;" +
-    "color:#ffe5a1;font-size:17px;font-weight:bold;" +
-    "animation:particleMove .8s forwards;";
-
-  const r = $("mineButton").getBoundingClientRect();
-
-  el.style.left = (r.left+r.width/2)+"px";
-  el.style.top = (r.top+r.height/2)+"px";
-
+    "position:fixed;z-index:20;pointer-events:none;color:#ffe5a1;" +
+    "font-size:17px;font-weight:bold;animation:particleMove .8s forwards;";
+  const rect = $("mineButton").getBoundingClientRect();
+  el.style.left = (rect.left + rect.width / 2) + "px";
+  el.style.top = (rect.top + rect.height / 2) + "px";
   document.body.appendChild(el);
-  setTimeout(()=>el.remove(),850);
+  setTimeout(() => el.remove(), 850);
 }
 
 const particleStyle = document.createElement("style");
 particleStyle.textContent =
-  "@keyframes particleMove {" +
-  "from{opacity:1;transform:translateY(0)}" +
-  "to{opacity:0;transform:translateY(-65px)}" +
-  "}";
+  "@keyframes particleMove{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-65px)}}";
 document.head.appendChild(particleStyle);
 
-function handleAction() {
-  alert(
-    "Preview only. Secure mining access and payment " +
-    "will be connected to Supabase."
+async function mineTap() {
+  if (!miningEnabled || !activeSession || !participation) return;
+
+  const sessionId = activeSession.id;
+  const tapId = createTapId();
+
+  tapRequests++;
+  $("mineButton").animate(
+    [{transform:"scale(1)"},{transform:"scale(.94)"},{transform:"scale(1)"}],
+    {duration:140}
   );
+  particle("+1");
+
+  try {
+    const result = await apiRequest("mining-tap", {
+      session_id: sessionId,
+      tap_id: tapId
+    });
+
+    const data = result.data || result;
+    if (data.success === false) {
+      throw new Error(data.error || "This tap was not recorded.");
+    }
+
+    if (activeSession && activeSession.id === sessionId) {
+      const confirmedTaps = Number(data.total_taps ?? data.taps ?? 0);
+      const confirmedCoins = Number(data.total_coins ?? data.coins ?? Math.floor(confirmedTaps / 5));
+
+      const displayedTaps = Number($("tapCount").textContent.replace(/,/g, "")) || 0;
+      const displayedCoins = Number($("coinCount").textContent.replace(/,/g, "")) || 0;
+
+      $("tapCount").textContent = formatNumber(Math.max(displayedTaps, confirmedTaps));
+      $("coinCount").textContent = formatNumber(Math.max(displayedCoins, confirmedCoins));
+
+      if (confirmedTaps > 0 && confirmedTaps % 5 === 0) {
+        particle("+1 G-COIN");
+      }
+    }
+  } catch (error) {
+    console.error(error);
+    setMessage("<strong>A tap could not be confirmed.</strong><br>Checking your saved session balance. Please keep this page open.");
+    await refreshStatus();
+  } finally {
+    tapRequests = Math.max(0, tapRequests - 1);
+  }
 }
 
-function goBack() {
-  location.href = "dashboard.html";
+function updateCountdown() {
+  if (!statusData) return;
+  if (activeSession?.ends_at) {
+    $("countdown").textContent = countdownTo(activeSession.ends_at);
+    if (serverNow() >= new Date(activeSession.ends_at).getTime()) {
+      setMiningAccess(false);
+      $("instruction").textContent = "SESSION ENDED";
+      setMessage("<strong>Your mining session has ended.</strong><br>Refreshing your session status...");
+      if (Date.now() - lastStatusCheck > 3000) refreshStatus();
+    }
+  } else if (statusData.next_session?.starts_at) {
+    $("countdown").textContent = countdownTo(statusData.next_session.starts_at);
+  }
 }
 
-updatePage();
-setInterval(updatePage,1000);
-
+if (!token()) {
+  location.href = "login.html";
+} else {
+  refreshStatus();
+  setInterval(refreshStatus, 15000);
+  setInterval(updateCountdown, 1000);
+}
 </script>
-
 </body>
 </html>

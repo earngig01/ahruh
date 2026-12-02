@@ -532,7 +532,6 @@
   </main>
 
   <script>
-    // Supabase member login endpoint.
     const LOGIN_API =
       "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-login";
 
@@ -581,9 +580,15 @@
           );
         }
 
-        // Save the authentication token for the member dashboard.
+        // Save the member's login details.
         localStorage.setItem("ahruh_token", result.token);
         localStorage.setItem("ahruh_member_id", result.member_id || "");
+
+        // Save the actual first name returned by Supabase.
+        localStorage.setItem(
+          "ahruh_first_name",
+          result.first_name || ""
+        );
 
         window.location.assign("dashboard.html");
 

@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | My Referrals</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --navy-light:#102b4c;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --green:#40d99a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.22),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+
+button{font:inherit;cursor:pointer}
+
+.app {
+  max-width:520px;
+  min-height:100vh;
+  margin:auto;
+  padding-bottom:30px;
+}
+
+.topbar {
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.back-button {
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  color:white;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:950;
+  letter-spacing:3px;
+}
+
+.brand span{color:var(--gold)}
+
+main{padding:22px 16px}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:27px;
+  margin-top:9px;
+}
+
+.intro {
+  margin-top:9px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.referral-card {
+  position:relative;
+  overflow:hidden;
+  margin-top:23px;
+  padding:22px 18px;
+  border:1px solid rgba(232,184,78,.3);
+  border-radius:19px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(232,184,78,.15),transparent 45%),
+    linear-gradient(145deg,#173657,#091c35);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+.card-label {
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.referral-code {
+  margin-top:15px;
+  font-size:27px;
+  font-weight:950;
+  letter-spacing:3px;
+  overflow-wrap:anywhere;
+}
+
+.card-description {
+  margin-top:8px;
+  color:#b9c9da;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.action-button {
+  width:100%;
+  min-height:45px;
+  margin-top:17px;
+  border:1px solid rgba(232,184,78,.5);
+  border-radius:10px;
+  background:linear-gradient(135deg,#f5d47f,#dba83b);
+  color:#17243a;
+  font-size:11px;
+  font-weight:950;
+}
+
+.action-button.secondary {
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.16);
+  color:white;
+  margin-top:10px;
+}
+
+.link-card {
+  margin-top:15px;
+  padding:17px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(16,43,76,.75);
+}
+
+.link-card h2 {
+  font-size:13px;
+  margin-bottom:9px;
+}
+
+.link-display {
+  padding:12px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  background:rgba(0,0,0,.18);
+  color:#d8e5f2;
+  font-size:10px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  min-height:43px;
+}
+
+.stats-card {
+  margin-top:17px;
+  padding:20px;
+  border:1px solid rgba(232,184,78,.2);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+}
+
+.stats-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.stats-number {
+  margin-top:12px;
+  color:var(--gold-light);
+  font-size:34px;
+  font-weight:950;
+}
+
+.stats-caption {
+  margin-top:7px;
+  color:#b9c9da;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.info-card {
+  margin-top:17px;
+  padding:15px;
+  border:1px solid rgba(232,184,78,.17);
+  border-radius:13px;
+  background:rgba(232,184,78,.055);
+}
+
+.info-card h3 {
+  color:var(--gold-light);
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.info-card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.message {
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  text-align:center;
+}
+
+.message.error {
+  color:#ffb0b0;
+  border:1px solid rgba(255,100,100,.2);
+}
+
+.message.success {
+  color:#8ef0bd;
+  border:1px solid rgba(64,217,154,.2);
+}
+
+.footer {
+  margin-top:25px;
+  text-align:center;
+  color:#7187a2;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <button class="back-button" onclick="goBack()">← Dashboard</button>
+  <div class="brand">AHRU<span>H</span></div>
+  <div style="width:75px"></div>
+</header>
+
+<main>
+
+  <div class="eyebrow">YOUR AHRUH NETWORK</div>
+  <h1>My Referrals</h1>
+  <p class="intro">
+    Share your personal referral link with people you know.
+    Successful paid registrations through your link will count
+    as verified referrals.
+  </p>
+
+  <section class="referral-card">
+
+    <div class="card-label">YOUR PERSONAL REFERRAL CODE</div>
+
+    <div class="referral-code" id="referralCode">Loading...</div>
+
+    <p class="card-description">
+      This unique code belongs to your AHRUH account.
+      Share it with people registering through you.
+    </p>
+
+    <button class="action-button" id="copyCodeButton" onclick="copyCode()" disabled>
+      COPY REFERRAL CODE
+    </button>
+
+  </section>
+
+  <section class="link-card">
+
+    <h2>Your Referral Registration Link</h2>
+
+    <div class="link-display" id="referralLink">
+      Retrieving your personal referral link...
+    </div>
+
+    <button class="action-button" id="copyLinkButton" onclick="copyLink()" disabled>
+      COPY REFERRAL LINK
+    </button>
+
+    <button class="action-button secondary" id="shareButton" onclick="shareLink()" disabled>
+      SHARE ON WHATSAPP
+    </button>
+
+  </section>
+
+  <section class="stats-card">
+
+    <div class="stats-label">TOTAL VERIFIED REFERRALS</div>
+
+    <div class="stats-number" id="verifiedCount">—</div>
+
+    <p class="stats-caption">
+      Members who registered through your referral and successfully
+      completed their registration payment.
+    </p>
+
+  </section>
+
+  <section class="info-card">
+    <h3>How referral counting works</h3>
+    <p>
+      A referral is counted after the referred member successfully
+      completes registration payment. Unpaid registrations are not
+      included in your verified referral total.
+    </p>
+  </section>
+
+  <div class="message" id="pageMessage">
+    Connecting to your referral account...
+  </div>
+
+  <div class="footer">AHRUH · MY REFERRALS</div>
+
+</main>
+</div>
+
+<script>
+const REFERRAL_API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/my-referrals";
+
+const token = localStorage.getItem("ahruh_token");
+
+let personalReferralCode = "";
+let personalReferralLink = "";
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+function setMessage(message,type="") {
+  const element = document.getElementById("pageMessage");
+  element.textContent = message;
+  element.className = "message" + (type ? " " + type : "");
+}
+
+async function loadReferrals() {
+  if (!token) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  try {
+    const response = await fetch(REFERRAL_API,{
+      method:"GET",
+      headers:{
+        "Authorization":"Bearer " + token
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to retrieve your referral information."
+      );
+    }
+
+    personalReferralCode = result.referral_code || "";
+    personalReferralLink = result.referral_link || "";
+
+    document.getElementById("referralCode").textContent =
+      personalReferralCode || "Not available";
+
+    document.getElementById("referralLink").textContent =
+      personalReferralLink || "Referral link unavailable";
+
+    document.getElementById("verifiedCount").textContent =
+      new Intl.NumberFormat("en-NG").format(
+        Number(result.verified_referrals || 0)
+      );
+
+    const hasCode = Boolean(personalReferralCode);
+    const hasLink = Boolean(personalReferralLink);
+
+    document.getElementById("copyCodeButton").disabled = !hasCode;
+    document.getElementById("copyLinkButton").disabled = !hasLink;
+    document.getElementById("shareButton").disabled = !hasLink;
+
+    if (!hasCode || !hasLink) {
+      setMessage(
+        "Your referral details are not available yet. Please contact support.",
+        "error"
+      );
+      return;
+    }
+
+    setMessage("Your referral information is up to date.","success");
+
+  } catch(error) {
+    console.error("Referral loading error:",error);
+    setMessage(error.message || "Unable to connect to your referral account.","error");
+    document.getElementById("referralCode").textContent = "Unavailable";
+    document.getElementById("referralLink").textContent = "Unavailable";
+    document.getElementById("verifiedCount").textContent = "—";
+  }
+}
+
+async function copyText(value,successMessage) {
+  if (!value) return;
+
+  try {
+    await navigator.clipboard.writeText(value);
+    setMessage(successMessage,"success");
+  } catch(error) {
+    setMessage(
+      "Copy was blocked by your browser. Please select and copy the text manually.",
+      "error"
+    );
+  }
+}
+
+function copyCode() {
+  copyText(personalReferralCode,"Referral code copied successfully.");
+}
+
+function copyLink() {
+  copyText(personalReferralLink,"Referral link copied successfully.");
+}
+
+function shareLink() {
+  if (!personalReferralLink) return;
+
+  const message =
+    "Join me on AHRUH using my personal referral link: " +
+    personalReferralLink;
+
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL,"_blank","noopener,noreferrer");
+}
+
+loadReferrals();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Admin Login</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --navy2:#102a4b;
+  --gold:#e8b84e;
+  --gold2:#ffe4a0;
+  --white:#fff;
+  --muted:#aabbd1;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px 15px;
+  overflow-x:hidden;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(37,103,166,.35),transparent 42%),
+    radial-gradient(ellipse at 100% 85%,rgba(177,122,30,.13),transparent 35%),
+    linear-gradient(155deg,#0b1d39,#061329 65%,#030a17);
+}
+
+body:before,
+body:after {
+  content:"";
+  position:fixed;
+  border-radius:50%;
+  filter:blur(65px);
+  pointer-events:none;
+  animation:ambient 12s ease-in-out infinite alternate;
+}
+
+body:before {
+  width:220px;
+  height:220px;
+  background:#1c659d;
+  top:8%;
+  left:-130px;
+  opacity:.2;
+}
+
+body:after {
+  width:200px;
+  height:200px;
+  background:#b47b23;
+  bottom:5%;
+  right:-130px;
+  opacity:.16;
+  animation-direction:alternate-reverse;
+}
+
+@keyframes ambient {
+  to { transform:translate(35px,-25px) scale(1.2); }
+}
+
+.wrapper {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:420px;
+}
+
+.top-brand {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.brand {
+  font-size:34px;
+  font-weight:950;
+  letter-spacing:4px;
+  color:white;
+  text-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+.brand span {
+  color:var(--gold);
+  text-shadow:0 0 18px rgba(232,184,78,.45);
+}
+
+.panel {
+  position:relative;
+  overflow:hidden;
+  padding:28px 22px 25px;
+  border-radius:24px;
+  border:1px solid rgba(232,184,78,.23);
+  background:
+    radial-gradient(circle at 50% 0%,rgba(232,184,78,.09),transparent 40%),
+    linear-gradient(145deg,rgba(20,49,83,.97),rgba(6,21,43,.98));
+  box-shadow:0 20px 55px rgba(0,0,0,.32),
+             inset 0 1px rgba(255,255,255,.05);
+}
+
+.panel:before {
+  content:"";
+  position:absolute;
+  width:210px;
+  height:210px;
+  top:-145px;
+  left:calc(50% - 105px);
+  border-radius:50%;
+  border:1px solid rgba(232,184,78,.12);
+  box-shadow:0 0 0 17px rgba(232,184,78,.025),
+             0 0 0 36px rgba(232,184,78,.018);
+}
+
+.admin-emblem {
+  width:86px;
+  height:86px;
+  margin:0 auto 19px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  position:relative;
+  color:var(--gold2);
+  font-size:38px;
+  background:linear-gradient(145deg,#2b405c,#10213b);
+  border:1px solid rgba(232,184,78,.55);
+  box-shadow:0 0 0 7px rgba(232,184,78,.055),
+             0 0 30px rgba(232,184,78,.2);
+  animation:emblemGlow 3s ease-in-out infinite;
+}
+
+@keyframes emblemGlow {
+  50% {
+    transform:translateY(-5px);
+    box-shadow:0 0 0 10px rgba(232,184,78,.035),
+               0 0 35px rgba(232,184,78,.3);
+  }
+}
+
+.eyebrow {
+  text-align:center;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2.5px;
+  margin-bottom:10px;
+}
+
+h1 {
+  text-align:center;
+  font-size:25px;
+  margin-bottom:9px;
+}
+
+.description {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:27px;
+}
+
+.field {
+  margin-bottom:17px;
+}
+
+.field label {
+  display:block;
+  color:#dbe4ef;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.input-wrap {
+  position:relative;
+}
+
+.input-wrap input {
+  width:100%;
+  height:51px;
+  padding:0 15px;
+  outline:none;
+  color:white;
+  background:rgba(2,12,27,.5);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  font-size:13px;
+  transition:border .2s,box-shadow .2s;
+}
+
+.input-wrap input:focus {
+  border-color:rgba(232,184,78,.65);
+  box-shadow:0 0 0 3px rgba(232,184,78,.08);
+}
+
+.input-wrap input::placeholder {
+  color:#778ba5;
+}
+
+.password-toggle {
+  position:absolute;
+  top:50%;
+  right:13px;
+  transform:translateY(-50%);
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:800;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+
+.password-wrap input {
+  padding-right:65px;
+}
+
+.login-button {
+  width:100%;
+  padding:16px;
+  margin-top:8px;
+  border:1px solid rgba(255,239,190,.5);
+  border-radius:13px;
+  color:#172033;
+  background:linear-gradient(110deg,#bd8121,#f0c65e,#ffe6a5);
+  font-size:12px;
+  font-weight:950;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:0 7px 23px rgba(232,184,78,.17);
+  transition:transform .2s,opacity .2s;
+}
+
+.login-button:active {
+  transform:scale(.98);
+}
+
+.login-button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.security-note {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:20px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.security-icon {
+  color:var(--green,#48dfa0);
+}
+
+.message {
+  display:none;
+  padding:12px;
+  margin-top:15px;
+  border-radius:11px;
+  font-size:11px;
+  line-height:1.6;
+  color:var(--gold2);
+  background:rgba(232,184,78,.08);
+  border:1px solid rgba(232,184,78,.2);
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+  margin-top:22px;
+}
+
+@media(max-width:360px) {
+  .panel { padding:24px 17px; }
+  h1 { font-size:23px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrapper">
+
+  <div class="top-brand">
+    <div class="brand">AHRU<span>H</span></div>
+  </div>
+
+  <section class="panel">
+
+    <div class="admin-emblem">♛</div>
+
+    <div class="eyebrow">RESTRICTED ACCESS</div>
+    <h1>Admin Portal</h1>
+
+    <p class="description">
+      Welcome to the AHRUH administration portal.
+      Sign in with your authorised administrator credentials.
+    </p>
+
+    <form id="adminLoginForm">
+
+      <div class="field">
+        <label for="username">ADMIN USERNAME</label>
+        <div class="input-wrap">
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter admin username"
+            autocomplete="username"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">ADMIN PASSWORD</label>
+        <div class="input-wrap password-wrap">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            class="password-toggle"
+            type="button"
+            id="togglePassword"
+          >SHOW</button>
+        </div>
+      </div>
+
+      <button class="login-button" type="submit" id="loginButton">
+        SIGN IN TO ADMIN PORTAL
+      </button>
+
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <div class="security-note">
+      <span class="security-icon">◆</span>
+      Secure administrator access
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    AHRUH · G-COIN MINING PLATFORM<br>
+    Authorised administration only.
+  </footer>
+
+</main>
+
+<script>
+const form = document.getElementById("adminLoginForm");
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+toggle.addEventListener("click", () => {
+  const showing = password.type === "text";
+
+  password.type = showing ? "password" : "text";
+  toggle.textContent = showing ? "SHOW" : "HIDE";
+});
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  message.style.display = "block";
+  message.textContent =
+    "Admin authentication has not been connected yet. The secure Admin login backend will be configured next.";
+
+  loginButton.disabled = true;
+  loginButton.textContent = "LOGIN NOT CONFIGURED";
+});
+</script>
+
+</body>
+</html>

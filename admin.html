@@ -301,14 +301,30 @@ button{font:inherit;cursor:pointer}
 
   <div class="section-title">
     <h2>Platform Overview</h2>
-    <span>LIVE DATA CONNECTION PENDING</span>
+    <span id="overviewStatus">LOADING LIVE DATA...</span>
   </div>
 
   <section class="overview">
-    <div class="stat"><div class="stat-icon">♙</div><div class="stat-value">—</div><div class="stat-label">Total Members</div></div>
-    <div class="stat"><div class="stat-icon">◈</div><div class="stat-value">—</div><div class="stat-label">Mining Participants</div></div>
-    <div class="stat"><div class="stat-icon">♛</div><div class="stat-value">—</div><div class="stat-label">Approved Agents</div></div>
-    <div class="stat"><div class="stat-icon">₦</div><div class="stat-value">—</div><div class="stat-label">Total Income</div></div>
+    <div class="stat">
+      <div class="stat-icon">♙</div>
+      <div class="stat-value" id="overviewMembers">—</div>
+      <div class="stat-label">Total Members</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">◈</div>
+      <div class="stat-value" id="overviewParticipants">—</div>
+      <div class="stat-label">Mining Participants</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">♛</div>
+      <div class="stat-value" id="overviewAgents">—</div>
+      <div class="stat-label">Approved Agents</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">₦</div>
+      <div class="stat-value" id="overviewIncome">—</div>
+      <div class="stat-label">Total Income</div>
+    </div>
   </section>
 
   <div class="section-title">
@@ -330,7 +346,7 @@ button{font:inherit;cursor:pointer}
 
   <section class="notice">
     <h3>Administrator Control</h3>
-    <p>Management modules will be connected to secure backend operations individually. No member or payment records are changed from this overview screen.</p>
+    <p>Financial summaries are retrieved from the secure payment records service. Payment status changes will require a separate administrator action.</p>
   </section>
 </section>
 
@@ -423,7 +439,7 @@ button{font:inherit;cursor:pointer}
 
   <div class="list-scroll">
     <table class="payment-table">
-      <thead>
+      <thead id="withdrawalHead">
         <tr>
           <th>No.</th>
           <th>Platform ID</th>
@@ -442,7 +458,7 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <p class="status-note" id="detailStatusNote">
-    Payment status is displayed from the saved records. The Paid update control will be added in the next step.
+    Payment status is displayed from the saved records.
   </p>
 </section>
 
@@ -464,6 +480,7 @@ const screens = document.querySelectorAll(".screen");
 
 function showScreen(id) {
   screens.forEach(screen => screen.classList.remove("active"));
+
   const target = document.getElementById(id);
 
   if (target) {
@@ -500,6 +517,10 @@ function money(value) {
   }).format(Number(value || 0));
 }
 
+function number(value) {
+  return new Intl.NumberFormat("en-NG").format(Number(value || 0));
+}
+
 function formatSession(session) {
   const date = session.session_date
     ? new Date(session.session_date + "T12:00:00").toLocaleDateString("en-NG", {
@@ -518,9 +539,11 @@ function formatSession(session) {
 
 function showError(container,error) {
   container.replaceChildren();
+
   const box = document.createElement("div");
   box.className = "empty-state";
   box.textContent = error.message || "Unable to load records.";
+
   container.appendChild(box);
 }
 
@@ -541,7 +564,8 @@ function addSessionRow(container,session,count,amount,type) {
     date.textContent =
       `${session.successful_miners || 0} miners · ${count} selected winners`;
   } else if (type === "agent") {
-    date.textContent = `${count} Agent withdrawal requests`;
+    date.textContent =
+      `${count} Agent withdrawal requests · ${session.paid_agents || 0} paid`;
   } else {
     date.textContent = `${count} successful mining payments`;
   }
@@ -589,9 +613,11 @@ function addSessionRow(container,session,count,amount,type) {
 
     if (type === "raffle") {
       await loadRaffleDetails(selectedId);
+    } else if (type === "agent") {
+      await loadAgentDetails(selectedId);
     } else {
       showDetailMessage(
-        "Individual records for this section will be connected in a later step."
+        "Individual mining payment records will be connected separately."
       );
     }
   });
@@ -605,17 +631,22 @@ function showDetailMessage(message) {
 
   const tr = document.createElement("tr");
   const td = document.createElement("td");
+
   td.colSpan = 8;
   td.textContent = message;
+
   tr.appendChild(td);
   rows.appendChild(tr);
 }
 
 function addCell(row,value) {
   const cell = document.createElement("td");
-  cell.textContent = value === null || value === undefined || value === ""
-    ? "—"
-    : String(value);
+
+  cell.textContent =
+    value === null || value === undefined || value === ""
+      ? "—"
+      : String(value);
+
   row.appendChild(cell);
 }
 
@@ -637,18 +668,34 @@ function addPayoutStatus(row,status) {
   if (paid) row.classList.add("is-paid");
 }
 
+function updateDetailSummary(total,paid,outstanding) {
+  document.getElementById("detailRecipients").textContent = number(total);
+  document.getElementById("detailPaid").textContent = number(paid);
+  document.getElementById("detailOutstanding").textContent = number(outstanding);
+}
+
 async function loadRaffleDetails(drawId) {
   const rows = document.getElementById("withdrawalRows");
 
-  document.getElementById("detailRecipients").textContent = "…";
-  document.getElementById("detailPaid").textContent = "…";
-  document.getElementById("detailOutstanding").textContent = "…";
-
+  updateDetailSummary("…","…","…");
   showDetailMessage("Loading individual raffle winner records...");
+
+  document.getElementById("withdrawalHead").innerHTML = `
+    <tr>
+      <th>No.</th>
+      <th>Platform ID</th>
+      <th>Member name</th>
+      <th>Bank name</th>
+      <th>Account name</th>
+      <th>Account number</th>
+      <th>Amount</th>
+      <th>Status</th>
+    </tr>
+  `;
 
   try {
     if (!drawId) {
-      throw new Error("The selected raffle draw ID is missing. Please return to the session list and select it again.");
+      throw new Error("The selected raffle draw ID is missing.");
     }
 
     const result = await getPaymentData("raffle_details", {
@@ -657,14 +704,11 @@ async function loadRaffleDetails(drawId) {
 
     const winners = result.winners || [];
 
-    document.getElementById("detailRecipients").textContent =
-      result.winner_count ?? winners.length;
-
-    document.getElementById("detailPaid").textContent =
-      result.paid_winners ?? 0;
-
-    document.getElementById("detailOutstanding").textContent =
-      result.pending_winners ?? 0;
+    updateDetailSummary(
+      result.winner_count ?? winners.length,
+      result.paid_winners ?? 0,
+      result.pending_winners ?? 0
+    );
 
     rows.replaceChildren();
 
@@ -689,13 +733,78 @@ async function loadRaffleDetails(drawId) {
     });
 
     document.getElementById("detailStatusNote").textContent =
-      "Paid and Pending statuses are read from the saved raffle payout records. The mark-as-paid control will be connected separately.";
+      "Raffle payout statuses are displayed from saved records. Paid status will only change after an authorized Admin action.";
 
   } catch(error) {
     showDetailMessage(error.message || "Unable to load raffle winner records.");
-    document.getElementById("detailRecipients").textContent = "—";
-    document.getElementById("detailPaid").textContent = "—";
-    document.getElementById("detailOutstanding").textContent = "—";
+    updateDetailSummary("—","—","—");
+  }
+}
+
+async function loadAgentDetails(sessionId) {
+  const rows = document.getElementById("withdrawalRows");
+
+  updateDetailSummary("…","…","…");
+  showDetailMessage("Loading individual Agent withdrawal records...");
+
+  document.getElementById("withdrawalHead").innerHTML = `
+    <tr>
+      <th>No.</th>
+      <th>Platform ID</th>
+      <th>Member name</th>
+      <th>Bank name</th>
+      <th>Account name</th>
+      <th>Account number</th>
+      <th>Amount</th>
+      <th>Status</th>
+    </tr>
+  `;
+
+  try {
+    if (!sessionId) {
+      throw new Error("The selected mining session ID is missing.");
+    }
+
+    const result = await getPaymentData("agent_details", {
+      session_id:sessionId
+    });
+
+    const agents = result.agents || [];
+
+    updateDetailSummary(
+      result.recipient_count ?? agents.length,
+      result.paid_agents ?? 0,
+      result.pending_agents ?? 0
+    );
+
+    rows.replaceChildren();
+
+    if (!agents.length) {
+      showDetailMessage("No Agent withdrawal requests were found for this session.");
+      return;
+    }
+
+    agents.forEach(agent => {
+      const tr = document.createElement("tr");
+
+      addCell(tr,agent.number);
+      addCell(tr,agent.member_id);
+      addCell(tr,agent.full_name);
+      addCell(tr,agent.bank_name);
+      addCell(tr,agent.account_name);
+      addCell(tr,agent.account_number);
+      addCell(tr,money(agent.amount));
+      addPayoutStatus(tr,agent.payout_status);
+
+      rows.appendChild(tr);
+    });
+
+    document.getElementById("detailStatusNote").textContent =
+      `Total requested: ${money(result.total_requested)}. Total paid: ${money(result.total_paid)}. Outstanding: ${money(result.total_outstanding)}. Status is read-only until the secure payment update function is connected.`;
+
+  } catch(error) {
+    showDetailMessage(error.message || "Unable to load Agent withdrawal records.");
+    updateDetailSummary("—","—","—");
   }
 }
 
@@ -707,7 +816,7 @@ async function loadRegistrationSummary() {
     const result = await getPaymentData("registration_summary");
 
     document.getElementById("registrationCount").textContent =
-      result.successful_payments;
+      number(result.successful_payments);
 
     document.getElementById("registrationTotal").textContent =
       money(result.total_received);
@@ -721,25 +830,30 @@ async function loadRegistrationSummary() {
 
 async function loadMiningSessions() {
   const container = document.getElementById("miningSessionList");
-  container.innerHTML = '<div class="empty-state">Loading mining payment sessions...</div>';
+
+  container.innerHTML =
+    '<div class="empty-state">Loading mining payment sessions...</div>';
 
   try {
     const result = await getPaymentData("mining_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML = '<div class="empty-state">No mining payment sessions found yet.</div>';
+      container.innerHTML =
+        '<div class="empty-state">No mining payment sessions found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
       addSessionRow(
-        container,session,
+        container,
+        session,
         session.successful_payments,
         session.total_amount_received,
         "mining"
       );
     });
+
   } catch(error) {
     showError(container,error);
   }
@@ -747,25 +861,30 @@ async function loadMiningSessions() {
 
 async function loadRaffleSessions() {
   const container = document.getElementById("raffleSessionList");
-  container.innerHTML = '<div class="empty-state">Loading raffle withdrawal sessions...</div>';
+
+  container.innerHTML =
+    '<div class="empty-state">Loading raffle withdrawal sessions...</div>';
 
   try {
     const result = await getPaymentData("raffle_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML = '<div class="empty-state">No completed raffle draws found yet.</div>';
+      container.innerHTML =
+        '<div class="empty-state">No completed raffle draws found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
       addSessionRow(
-        container,session,
+        container,
+        session,
         session.winner_records,
         session.total_amount_to_pay,
         "raffle"
       );
     });
+
   } catch(error) {
     showError(container,error);
   }
@@ -773,39 +892,76 @@ async function loadRaffleSessions() {
 
 async function loadAgentSessions() {
   const container = document.getElementById("agentSessionList");
-  container.innerHTML = '<div class="empty-state">Loading Agent withdrawal sessions...</div>';
+
+  container.innerHTML =
+    '<div class="empty-state">Loading Agent withdrawal sessions...</div>';
 
   try {
     const result = await getPaymentData("agent_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML = '<div class="empty-state">No Agent withdrawal requests found yet.</div>';
+      container.innerHTML =
+        '<div class="empty-state">No Agent withdrawal requests found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
       addSessionRow(
-        container,session,
+        container,
+        session,
         session.agent_requests,
         session.total_amount_to_pay,
         "agent"
       );
     });
+
   } catch(error) {
     showError(container,error);
   }
 }
 
-// Back navigation
+// LIVE PLATFORM OVERVIEW
+async function loadPlatformOverview() {
+  const status = document.getElementById("overviewStatus");
+
+  status.textContent = "LOADING LIVE DATA...";
+
+  try {
+    const result = await getPaymentData("platform_overview");
+
+    document.getElementById("overviewMembers").textContent =
+      number(result.total_members);
+
+    document.getElementById("overviewParticipants").textContent =
+      number(result.mining_participants);
+
+    document.getElementById("overviewAgents").textContent =
+      number(result.approved_agents);
+
+    document.getElementById("overviewIncome").textContent =
+      money(result.total_income);
+
+    status.textContent = "LIVE DATA CONNECTED";
+
+  } catch(error) {
+    status.textContent = "DATA CONNECTION ERROR";
+
+    document.getElementById("overviewIncome").textContent = "Unavailable";
+    console.error("Platform overview error:",error);
+  }
+}
+
+// BACK NAVIGATION
 document.querySelectorAll("[data-back]").forEach(button => {
   button.addEventListener("click",() => showScreen(button.dataset.back));
 });
 
-// Payment category navigation
+// PAYMENT CATEGORY NAVIGATION
 document.querySelectorAll("[data-screen]").forEach(button => {
   button.addEventListener("click",async () => {
     const target = button.dataset.screen;
+
     showScreen(target);
 
     if (target === "registrationScreen") await loadRegistrationSummary();
@@ -815,7 +971,7 @@ document.querySelectorAll("[data-screen]").forEach(button => {
   });
 });
 
-// Dashboard modules
+// DASHBOARD MODULES
 document.querySelectorAll(".module").forEach(button => {
   button.addEventListener("click",() => {
     const module = button.dataset.module;
@@ -828,7 +984,7 @@ document.querySelectorAll(".module").forEach(button => {
   });
 });
 
-// Back from individual records
+// BACK FROM INDIVIDUAL RECORDS
 document.getElementById("withdrawalBackButton").addEventListener("click",() => {
   const type = sessionStorage.getItem("ahruh_payment_type");
 
@@ -837,16 +993,17 @@ document.getElementById("withdrawalBackButton").addEventListener("click",() => {
   else showScreen("miningPaymentsScreen");
 });
 
-// Logout
+// LOG OUT
 document.getElementById("logoutButton").addEventListener("click",() => {
   sessionStorage.removeItem("ahruh_admin_token");
   sessionStorage.removeItem("ahruh_admin_username");
   sessionStorage.removeItem("ahruh_selected_payment_session");
   sessionStorage.removeItem("ahruh_payment_type");
+
   window.location.replace("admin-login.html");
 });
 
-// Nigeria clock
+// NIGERIA CLOCK
 function updateClock() {
   document.getElementById("clock").textContent =
     new Intl.DateTimeFormat("en-NG",{
@@ -860,6 +1017,9 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock,1000);
+
+// LOAD LIVE DASHBOARD DATA
+loadPlatformOverview();
 </script>
 
 </body>

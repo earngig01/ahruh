@@ -20,8 +20,6 @@
       color: white;
     }
 
-    /* TOP NAVIGATION */
-
     .navbar {
       height: 88px;
       background: #0b1930;
@@ -96,8 +94,6 @@
       color: #e5bd61;
     }
 
-    /* MAIN HERO AREA */
-
     .hero {
       min-height: calc(100vh - 88px);
       position: relative;
@@ -136,8 +132,6 @@
       align-items: center;
       gap: 75px;
     }
-
-    /* LEFT WELCOME CONTENT */
 
     .welcome-content {
       max-width: 650px;
@@ -203,8 +197,6 @@
       box-shadow: inset 0 0 0 7px rgba(224,185,91,0.06);
       pointer-events: none;
     }
-
-    /* LOGIN FORM */
 
     .login-panel {
       position: relative;
@@ -329,8 +321,6 @@
       text-decoration: none;
     }
 
-    /* MOBILE DESIGN */
-
     @media(max-width: 850px) {
       .hero {
         padding: 55px 6%;
@@ -434,7 +424,6 @@
 <body>
 
   <header class="navbar">
-
     <a href="index.html" class="brand">
       <span class="brand-logo">A</span>
       AHRUH
@@ -454,15 +443,12 @@
       <a href="register.html">Join AHRUH</a>
       <a href="login.html">Sign In</a>
     </nav>
-
   </header>
 
   <main class="hero">
-
     <div class="hero-content">
 
       <section class="welcome-content">
-
         <div class="eyebrow">
           <span></span>
           WELCOME BACK TO AHRUH
@@ -481,13 +467,10 @@
         </p>
 
         <div class="gold-line"></div>
-
         <div class="coin-decoration">A</div>
-
       </section>
 
       <section class="login-panel">
-
         <h2>Welcome Back</h2>
 
         <p class="login-subtitle">
@@ -533,7 +516,6 @@
           </button>
 
           <div id="message" class="message" role="alert"></div>
-
         </form>
 
         <p class="register">
@@ -544,15 +526,16 @@
         <a href="index.html" class="back-home">
           ← Back to Home
         </a>
-
       </section>
 
     </div>
-
   </main>
 
   <script>
-    // Navigation menu
+    // Supabase member login endpoint.
+    const LOGIN_API =
+      "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-login";
+
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
 
@@ -560,9 +543,6 @@
       const isOpen = navLinks.classList.toggle("show");
       menuButton.setAttribute("aria-expanded", isOpen);
     });
-
-    // Login backend connection placeholder
-    const LOGIN_API = "/api/login";
 
     const form = document.getElementById("loginForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -586,21 +566,24 @@
           headers: {
             "Content-Type": "application/json"
           },
-          credentials: "include",
           body: JSON.stringify({ email, password })
         });
 
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
 
-        if (!response.ok) {
+        if (
+          !response.ok ||
+          result.success !== true ||
+          !result.token
+        ) {
           throw new Error(
             result.message || "Unable to sign in. Check your details."
           );
         }
 
-        if (!result.authenticated) {
-          throw new Error("Your account could not be authenticated.");
-        }
+        // Save the authentication token for the member dashboard.
+        localStorage.setItem("ahruh_token", result.token);
+        localStorage.setItem("ahruh_member_id", result.member_id || "");
 
         window.location.assign("dashboard.html");
 

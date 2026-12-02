@@ -385,7 +385,6 @@ main {
     Checking your Agent status...
   </div>
 
-  <!-- MEMBER APPLICATION VIEW -->
   <section id="memberView" class="hidden">
 
     <div class="hero">
@@ -452,27 +451,17 @@ main {
       Your previous application was not approved. You may apply again if you remain eligible.
     </div>
 
-    <button
-      class="button hidden"
-      id="applyButton"
-      onclick="applyForAgent()"
-    >
+    <button class="button hidden" id="applyButton" onclick="applyForAgent()">
       APPLY TO BECOME AN AGENT
     </button>
 
-    <button
-      class="secondary-button hidden"
-      id="refreshMemberButton"
-      onclick="loadAgentStatus()"
-    >
+    <button class="secondary-button hidden" id="refreshMemberButton" onclick="loadAgentStatus()">
       REFRESH APPLICATION STATUS
     </button>
 
     <div class="message" id="memberMessage"></div>
   </section>
 
-
-  <!-- APPROVED AGENT DASHBOARD -->
   <section id="agentView" class="hidden">
 
     <div class="hero">
@@ -536,18 +525,18 @@ main {
         <span>Withdrawal status</span>
         <strong id="withdrawalStatus">Checking</strong>
       </div>
+
+      <div class="info-row">
+        <span>Submitted withdrawal</span>
+        <strong id="withdrawalAmount">--</strong>
+      </div>
     </div>
 
     <div id="withdrawalNotice" class="notice">
       Your session balance and withdrawal eligibility will be checked by the server.
     </div>
 
-    <button
-      class="button"
-      id="withdrawButton"
-      onclick="requestWithdrawal()"
-      disabled
-    >
+    <button class="button" id="withdrawButton" onclick="requestWithdrawal()" disabled>
       CHECKING WITHDRAWAL...
     </button>
 
@@ -586,7 +575,6 @@ let completedParticipation = null;
 let serverTimeOffset = 0;
 let withdrawalBusy = false;
 let refreshing = false;
-let redirectTimer = null;
 
 function goBack() {
   location.href = "dashboard.html";
@@ -615,6 +603,18 @@ function formatCountdown(milliseconds) {
   const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
   const remaining = String(seconds % 60).padStart(2, "0");
   return `${minutes}:${remaining}`;
+}
+
+function readableWithdrawalStatus(status) {
+  const value = String(status || "").toLowerCase();
+
+  if (value === "pending") return "Submitted";
+  if (value === "approved") return "Approved";
+  if (value === "rejected") return "Rejected";
+  if (value === "expired") return "Expired";
+  if (value === "not_requested") return "Not submitted";
+
+  return "Not submitted";
 }
 
 async function request(endpoint, method = "POST", body = null) {
@@ -680,6 +680,7 @@ function showMemberView(data) {
   $("verifiedCount").textContent = formatNumber(count);
   $("progressPercent").textContent = `${Math.floor(progress)}%`;
   $("progressFill").style.width = `${progress}%`;
+
   $("applicationStatus").textContent =
     status === "pending" ? "Awaiting approval" :
     status === "rejected" ? "Not approved" :
@@ -720,14 +721,6 @@ function showMemberView(data) {
   }
 }
 
-function showAgentView() {
-  $("loadingView").classList.add("hidden");
-  $("memberView").classList.add("hidden");
-  $("agentView").classList.remove("hidden");
-
-  $("headerBadge").textContent = "APPROVED";
-}
-
 async function applyForAgent() {
   const button = $("applyButton");
 
@@ -762,6 +755,15 @@ async function loadAgentStatus() {
 
     if (result.is_agent === true) {
       agentApproved = true;
+
+      verifiedReferrals = Number(result.verified_referrals || 0);
+
+      $("agentReferralCount").textContent =
+        formatNumber(verifiedReferrals);
+
+      $("agentVerifiedDetail").textContent =
+        formatNumber(verifiedReferrals);
+
       showAgentView();
       await loadAgentDashboard();
 
@@ -794,13 +796,6 @@ async function loadAgentDashboard() {
         new Date(result.server_time).getTime() - Date.now();
     }
 
-    // Referral totals are supplied by the application endpoint
-    // when it returns approved Agent details.
-    if (Number.isFinite(Number(result.verified_referrals))) {
-      $("agentReferralCount").textContent =
-        formatNumber(result.verified_referrals);
-    }
-
     completedSession = result.last_completed_session || null;
     completedParticipation =
       result.completed_participation || null;
@@ -830,13 +825,15 @@ function updateWithdrawalWindow() {
   if (!completedSession || !completedParticipation) {
     $("agentActiveCount").textContent = "--";
     $("agentActiveDetail").textContent = "--";
-    $("agentVerifiedDetail").textContent = "--";
+    $("agentVerifiedDetail").textContent =
+      formatNumber(verifiedReferrals);
 
     $("withdrawalTimerDescription").textContent =
       "No completed session found";
 
     $("withdrawalCountdown").textContent = "--:--";
     $("withdrawalStatus").textContent = "No session available";
+    $("withdrawalAmount").textContent = "--";
 
     $("withdrawalNotice").textContent =
       "Your completed mining session balance will appear here after you mine.";
@@ -849,7 +846,74 @@ function updateWithdrawalWindow() {
   const taps = Number(completedParticipation.taps || 0);
   const coins = Number(completedParticipation.coins || 0);
 
+  const withdrawalStatus =
+    String(completedParticipation.withdrawal_status || "not_requested")
+      .toLowerCase();
+
+  const withdrawalAmount =
+    Number(completedParticipation.withdrawal_amount || 0);
+
   $("agentCoins").textContent = formatNumber(coins);
+  $("agentVerifiedDetail").textContent =
+    formatNumber(verifiedReferrals);
+
+  $("withdrawalStatus").textContent =
+    readableWithdrawalStatus(withdrawalStatus);
+
+  $("withdrawalAmount").textContent =
+    withdrawalAmount > 0
+      ? `${formatNumber(withdrawalAmount)} G-Coins`
+      : "--";
+
+  // A submitted, approved, rejected or expired request
+  // must never show an active withdrawal button again.
+  if (
+    withdrawalStatus === "pending" ||
+    withdrawalStatus === "approved" ||
+    withdrawalStatus === "rejected" ||
+    withdrawalStatus === "expired"
+  ) {
+    $("withdrawalTimerDescription").textContent =
+      "Withdrawal request recorded";
+
+    const endsAt = new Date(completedSession.ends_at).getTime();
+    const deadline = endsAt + (5 * 60 * 1000);
+    const remaining = deadline - serverNow();
+
+    $("withdrawalCountdown").textContent =
+      remaining > 0 ? formatCountdown(remaining) : "00:00";
+
+    if (withdrawalStatus === "pending") {
+      $("withdrawalNotice").textContent =
+        `Your withdrawal request for ${formatNumber(withdrawalAmount)} G-Coins has been submitted and is awaiting processing.`;
+
+      $("agentMessage").textContent =
+        "Your withdrawal request has already been submitted.";
+
+      button.textContent = "REQUEST ALREADY SUBMITTED";
+
+    } else if (withdrawalStatus === "approved") {
+      $("withdrawalNotice").textContent =
+        "Your withdrawal request has been approved.";
+
+      button.textContent = "WITHDRAWAL APPROVED";
+
+    } else if (withdrawalStatus === "rejected") {
+      $("withdrawalNotice").textContent =
+        "Your withdrawal request was rejected. Please contact the administrator if you need assistance.";
+
+      button.textContent = "WITHDRAWAL REJECTED";
+
+    } else {
+      $("withdrawalNotice").textContent =
+        "This withdrawal request has expired.";
+
+      button.textContent = "WITHDRAWAL EXPIRED";
+    }
+
+    button.disabled = true;
+    return;
+  }
 
   if (taps <= 0 || coins <= 0) {
     $("withdrawalTimerDescription").textContent =
@@ -876,10 +940,11 @@ function updateWithdrawalWindow() {
 
     $("withdrawalCountdown").textContent = "--:--";
     $("withdrawalStatus").textContent = "Not open";
+    $("withdrawalNotice").textContent =
+      "Withdrawal opens after the mining session ends.";
 
     button.disabled = true;
     button.textContent = "WITHDRAWAL NOT OPEN";
-
     return;
   }
 
@@ -904,8 +969,7 @@ function updateWithdrawalWindow() {
   $("withdrawalCountdown").textContent =
     formatCountdown(remaining);
 
-  $("withdrawalStatus").textContent =
-    "Window open";
+  $("withdrawalStatus").textContent = "Window open";
 
   $("withdrawalNotice").textContent =
     "Your withdrawal is available only within this five-minute window and is subject to the 50% active-referral requirement.";
@@ -945,35 +1009,47 @@ async function requestWithdrawal() {
       }
     );
 
-    const data = result.data || {};
+    // Accept either a nested data object or a direct response.
+    const data = result.data || result;
+
+    const amount = Number(
+      data.withdrawal_amount ??
+      data.amount ??
+      completedParticipation.coins ??
+      0
+    );
+
+    completedParticipation.withdrawal_status =
+      data.withdrawal_status || "pending";
+
+    completedParticipation.withdrawal_amount = amount;
+    completedParticipation.withdrawal_requested_at =
+      data.withdrawal_requested_at || new Date().toISOString();
 
     $("withdrawalStatus").textContent =
-      data.withdrawal_status || "Pending";
+      readableWithdrawalStatus(completedParticipation.withdrawal_status);
+
+    $("withdrawalAmount").textContent =
+      `${formatNumber(amount)} G-Coins`;
 
     $("withdrawalNotice").textContent =
-      `Withdrawal request submitted for ${formatNumber(data.withdrawal_amount)} G-Coins.`;
+      `Your withdrawal request for ${formatNumber(amount)} G-Coins has been submitted and is awaiting processing.`;
 
     $("agentMessage").textContent =
       data.message || "Your withdrawal request has been submitted.";
 
-    $("withdrawButton").textContent = "REQUEST SUBMITTED";
+    $("withdrawButton").textContent = "REQUEST ALREADY SUBMITTED";
     $("withdrawButton").disabled = true;
-
-    completedParticipation.withdrawal_status = "pending";
 
   } catch (error) {
     $("agentMessage").textContent = error.message;
     showError(error.message);
-    updateWithdrawalWindow();
+
+    // Reload authoritative server status after a failed request.
+    await loadAgentDashboard();
 
   } finally {
     withdrawalBusy = false;
-  }
-}
-
-function tick() {
-  if (agentApproved) {
-    updateWithdrawalWindow();
   }
 }
 
@@ -986,7 +1062,9 @@ if (!token()) {
     if (!refreshing) loadAgentStatus();
   }, 30000);
 
-  setInterval(tick, 1000);
+  setInterval(() => {
+    if (agentApproved) updateWithdrawalWindow();
+  }, 1000);
 }
 </script>
 

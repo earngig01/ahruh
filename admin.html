@@ -239,11 +239,12 @@ button{font:inherit;cursor:pointer}
 .payment-table tr.is-paid td:first-child{border-left:2px solid var(--green)}
 
 .payment-status {
+  display:inline-block;
   border:1px solid rgba(232,184,78,.4);
   background:rgba(232,184,78,.08);
   color:var(--gold-light);border-radius:6px;
   padding:6px 8px;font-size:9px;font-weight:800;
-  min-width:62px;
+  min-width:62px;text-align:center;
 }
 .payment-status.paid {
   color:#76edb7;border-color:rgba(64,217,154,.4);
@@ -286,8 +287,6 @@ button{font:inherit;cursor:pointer}
   </div>
 </header>
 
-<!-- DASHBOARD HOME -->
-
 <section id="homeScreen" class="screen active">
   <div class="welcome">
     <div class="eyebrow">ADMINISTRATION CENTRE</div>
@@ -306,26 +305,10 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <section class="overview">
-    <div class="stat">
-      <div class="stat-icon">♙</div>
-      <div class="stat-value">—</div>
-      <div class="stat-label">Total Members</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">◈</div>
-      <div class="stat-value">—</div>
-      <div class="stat-label">Mining Participants</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">♛</div>
-      <div class="stat-value">—</div>
-      <div class="stat-label">Approved Agents</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">₦</div>
-      <div class="stat-value">—</div>
-      <div class="stat-label">Total Income</div>
-    </div>
+    <div class="stat"><div class="stat-icon">♙</div><div class="stat-value">—</div><div class="stat-label">Total Members</div></div>
+    <div class="stat"><div class="stat-icon">◈</div><div class="stat-value">—</div><div class="stat-label">Mining Participants</div></div>
+    <div class="stat"><div class="stat-icon">♛</div><div class="stat-value">—</div><div class="stat-label">Approved Agents</div></div>
+    <div class="stat"><div class="stat-icon">₦</div><div class="stat-value">—</div><div class="stat-label">Total Income</div></div>
   </section>
 
   <div class="section-title">
@@ -334,85 +317,25 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <section class="modules">
-    <button class="module" data-module="Members">
-      <div class="module-icon">♙</div>
-      <span class="module-arrow">›</span>
-      <h3>Members</h3>
-      <p>View and manage registered members.</p>
-    </button>
-
-    <button class="module" data-module="Mining Control">
-      <div class="module-icon">◈</div>
-      <span class="module-arrow">›</span>
-      <h3>Mining Control</h3>
-      <p>Manage launch, mining days and sessions.</p>
-    </button>
-
-    <button class="module" data-module="Agents">
-      <div class="module-icon">♛</div>
-      <span class="module-arrow">›</span>
-      <h3>Agents</h3>
-      <p>Review applications and manage Agents.</p>
-    </button>
-
-    <button class="module" data-module="Raffle Draw">
-      <div class="module-icon">🎟</div>
-      <span class="module-arrow">›</span>
-      <h3>Raffle Draw</h3>
-      <p>View raffle entries, draws and winners.</p>
-    </button>
-
-    <button class="module" data-module="Competitions">
-      <div class="module-icon">🏆</div>
-      <span class="module-arrow">›</span>
-      <h3>Competitions</h3>
-      <p>Create and manage competitions.</p>
-    </button>
-
-    <button class="module" data-module="Gift Draw">
-      <div class="module-icon">🎁</div>
-      <span class="module-arrow">›</span>
-      <h3>Gift Draw</h3>
-      <p>Publish gifts and manage member claims.</p>
-    </button>
-
-    <button class="module" data-module="Referrals">
-      <div class="module-icon">♧</div>
-      <span class="module-arrow">›</span>
-      <h3>Referrals</h3>
-      <p>Monitor verified referrals and activity.</p>
-    </button>
-
-    <button class="module" data-module="Payment Management">
-      <div class="module-icon">₦</div>
-      <span class="module-arrow">›</span>
-      <h3>Payment Management</h3>
-      <p>Registration income, mining payments and withdrawals.</p>
-    </button>
-
-    <button class="module" data-module="Platform Settings">
-      <div class="module-icon">⚙</div>
-      <span class="module-arrow">›</span>
-      <h3>Platform Settings</h3>
-      <p>Manage platform-wide settings.</p>
-    </button>
+    <button class="module" data-module="Members"><div class="module-icon">♙</div><span class="module-arrow">›</span><h3>Members</h3><p>View and manage registered members.</p></button>
+    <button class="module" data-module="Mining Control"><div class="module-icon">◈</div><span class="module-arrow">›</span><h3>Mining Control</h3><p>Manage launch, mining days and sessions.</p></button>
+    <button class="module" data-module="Agents"><div class="module-icon">♛</div><span class="module-arrow">›</span><h3>Agents</h3><p>Review applications and manage Agents.</p></button>
+    <button class="module" data-module="Raffle Draw"><div class="module-icon">🎟</div><span class="module-arrow">›</span><h3>Raffle Draw</h3><p>View raffle entries, draws and winners.</p></button>
+    <button class="module" data-module="Competitions"><div class="module-icon">🏆</div><span class="module-arrow">›</span><h3>Competitions</h3><p>Create and manage competitions.</p></button>
+    <button class="module" data-module="Gift Draw"><div class="module-icon">🎁</div><span class="module-arrow">›</span><h3>Gift Draw</h3><p>Publish gifts and manage member claims.</p></button>
+    <button class="module" data-module="Referrals"><div class="module-icon">♧</div><span class="module-arrow">›</span><h3>Referrals</h3><p>Monitor verified referrals and activity.</p></button>
+    <button class="module" data-module="Payment Management"><div class="module-icon">₦</div><span class="module-arrow">›</span><h3>Payment Management</h3><p>Registration income, mining payments and withdrawals.</p></button>
+    <button class="module" data-module="Platform Settings"><div class="module-icon">⚙</div><span class="module-arrow">›</span><h3>Platform Settings</h3><p>Manage platform-wide settings.</p></button>
   </section>
 
   <section class="notice">
     <h3>Administrator Control</h3>
-    <p>
-      Management modules will be connected to secure backend
-      operations individually. No member or payment records
-      are changed from this overview screen.
-    </p>
+    <p>Management modules will be connected to secure backend operations individually. No member or payment records are changed from this overview screen.</p>
   </section>
 </section>
 
-<!-- PAYMENT MANAGEMENT HOME -->
-
 <section id="paymentHomeScreen" class="screen">
   <button class="back-button" data-back="homeScreen">← Back to Dashboard</button>
-
   <div class="screen-heading">
     <div class="eyebrow">FINANCIAL CONTROL</div>
     <h1>Payment Management</h1>
@@ -420,51 +343,17 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <div class="subsection-title">INCOME</div>
-
   <div class="payment-options">
-    <button class="option-card" data-screen="registrationScreen">
-      <div class="option-icon">♙</div>
-      <div>
-        <h3>Registration Payments</h3>
-        <p>Registration payment records and total fees received.</p>
-      </div>
-      <span class="option-arrow">›</span>
-    </button>
-
-    <button class="option-card" data-screen="miningPaymentsScreen">
-      <div class="option-icon">◈</div>
-      <div>
-        <h3>Mining Session Payments</h3>
-        <p>Payments received for each mining session.</p>
-      </div>
-      <span class="option-arrow">›</span>
-    </button>
+    <button class="option-card" data-screen="registrationScreen"><div class="option-icon">♙</div><div><h3>Registration Payments</h3><p>Registration payment records and total fees received.</p></div><span class="option-arrow">›</span></button>
+    <button class="option-card" data-screen="miningPaymentsScreen"><div class="option-icon">◈</div><div><h3>Mining Session Payments</h3><p>Payments received for each mining session.</p></div><span class="option-arrow">›</span></button>
   </div>
 
   <div class="subsection-title">WITHDRAWALS</div>
-
   <div class="payment-options">
-    <button class="option-card" data-screen="raffleSessionsScreen">
-      <div class="option-icon">🎟</div>
-      <div>
-        <h3>Raffle Payments</h3>
-        <p>Raffle winner withdrawal records.</p>
-      </div>
-      <span class="option-arrow">›</span>
-    </button>
-
-    <button class="option-card" data-screen="agentSessionsScreen">
-      <div class="option-icon">♛</div>
-      <div>
-        <h3>Agent Payments</h3>
-        <p>Approved Agent withdrawal records.</p>
-      </div>
-      <span class="option-arrow">›</span>
-    </button>
+    <button class="option-card" data-screen="raffleSessionsScreen"><div class="option-icon">🎟</div><div><h3>Raffle Payments</h3><p>Raffle winner withdrawal records.</p></div><span class="option-arrow">›</span></button>
+    <button class="option-card" data-screen="agentSessionsScreen"><div class="option-icon">♛</div><div><h3>Agent Payments</h3><p>Approved Agent withdrawal records.</p></div><span class="option-arrow">›</span></button>
   </div>
 </section>
-
-<!-- REGISTRATION PAYMENTS -->
 
 <section id="registrationScreen" class="screen">
   <button class="back-button" data-back="paymentHomeScreen">← Back to Payment Management</button>
@@ -473,17 +362,13 @@ button{font:inherit;cursor:pointer}
     <h1>Registration Payments</h1>
     <p>Registration fee collections and successful member payments.</p>
   </div>
-
   <div class="summary-strip">
     <div class="summary-item"><span>Successful payments</span><strong id="registrationCount">—</strong></div>
     <div class="summary-item"><span>Registration fee</span><strong>₦500</strong></div>
     <div class="summary-item"><span>Total received</span><strong id="registrationTotal">—</strong></div>
   </div>
-
   <div id="registrationMessage" class="empty-state">Open this section to retrieve registration payment records.</div>
 </section>
-
-<!-- MINING PAYMENT SESSIONS -->
 
 <section id="miningPaymentsScreen" class="screen">
   <button class="back-button" data-back="paymentHomeScreen">← Back to Payment Management</button>
@@ -497,8 +382,6 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- RAFFLE SESSIONS -->
-
 <section id="raffleSessionsScreen" class="screen">
   <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
   <div class="screen-heading">
@@ -511,10 +394,8 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- AGENT SESSIONS -->
-
 <section id="agentSessionsScreen" class="screen">
-  <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
+  <button class="back-button" data-back="paymentHomeScreen">← Back to Payment Management</button>
   <div class="screen-heading">
     <div class="eyebrow">AGENT PAYOUTS</div>
     <h1>Agent Payments</h1>
@@ -524,8 +405,6 @@ button{font:inherit;cursor:pointer}
     <div class="empty-state">Open this section to retrieve Agent withdrawal sessions.</div>
   </div>
 </section>
-
-<!-- INDIVIDUAL PAYMENT DETAILS -->
 
 <section id="withdrawalDetailsScreen" class="screen">
   <button class="back-button" id="withdrawalBackButton">← Back to Sessions</button>
@@ -550,20 +429,20 @@ button{font:inherit;cursor:pointer}
           <th>Platform ID</th>
           <th>Member name</th>
           <th>Bank name</th>
+          <th>Account name</th>
           <th>Account number</th>
           <th>Amount</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody id="withdrawalRows">
-        <tr><td colspan="7">Individual payment records will be connected next.</td></tr>
+        <tr><td colspan="8">Select a session to load its individual records.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <p class="status-note">
-    Individual payment details and the secure Paid/Pending update function
-    will be connected after the session summaries have been tested.
+  <p class="status-note" id="detailStatusNote">
+    Payment status is displayed from the saved records. The Paid update control will be added in the next step.
   </p>
 </section>
 
@@ -586,15 +465,18 @@ const screens = document.querySelectorAll(".screen");
 function showScreen(id) {
   screens.forEach(screen => screen.classList.remove("active"));
   const target = document.getElementById(id);
+
   if (target) {
     target.classList.add("active");
     window.scrollTo({top:0,behavior:"smooth"});
   }
 }
 
-async function getPaymentData(type) {
+async function getPaymentData(type, parameters = {}) {
+  const query = new URLSearchParams({type, ...parameters});
+
   const response = await fetch(
-    `${ADMIN_API}?type=${encodeURIComponent(type)}`,
+    `${ADMIN_API}?${query.toString()}`,
     {
       method:"GET",
       headers:{"Authorization":`Bearer ${token}`}
@@ -656,7 +538,8 @@ function addSessionRow(container,session,count,amount,type) {
   date.className = "session-date";
 
   if (type === "raffle") {
-    date.textContent = `${count} selected winners`;
+    date.textContent =
+      `${session.successful_miners || 0} miners · ${count} selected winners`;
   } else if (type === "agent") {
     date.textContent = `${count} Agent withdrawal requests`;
   } else {
@@ -684,12 +567,12 @@ function addSessionRow(container,session,count,amount,type) {
 
   button.append(left,right,arrow);
 
-  button.addEventListener("click",() => {
-    sessionStorage.setItem(
-      "ahruh_selected_payment_session",
-      session.session_id || session.draw_id || ""
-    );
+  button.addEventListener("click",async () => {
+    const selectedId = type === "raffle"
+      ? session.draw_id
+      : session.session_id;
 
+    sessionStorage.setItem("ahruh_selected_payment_session", selectedId || "");
     sessionStorage.setItem("ahruh_payment_type",type);
 
     document.getElementById("withdrawalSessionTitle").textContent =
@@ -703,9 +586,117 @@ function addSessionRow(container,session,count,amount,type) {
       "Individual records for " + formatSession(session);
 
     showScreen("withdrawalDetailsScreen");
+
+    if (type === "raffle") {
+      await loadRaffleDetails(selectedId);
+    } else {
+      showDetailMessage(
+        "Individual records for this section will be connected in a later step."
+      );
+    }
   });
 
   container.appendChild(button);
+}
+
+function showDetailMessage(message) {
+  const rows = document.getElementById("withdrawalRows");
+  rows.replaceChildren();
+
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = 8;
+  td.textContent = message;
+  tr.appendChild(td);
+  rows.appendChild(tr);
+}
+
+function addCell(row,value) {
+  const cell = document.createElement("td");
+  cell.textContent = value === null || value === undefined || value === ""
+    ? "—"
+    : String(value);
+  row.appendChild(cell);
+}
+
+function addPayoutStatus(row,status) {
+  const cell = document.createElement("td");
+  const label = document.createElement("span");
+
+  const paid = status === "paid";
+
+  label.className = paid
+    ? "payment-status paid"
+    : "payment-status";
+
+  label.textContent = paid ? "PAID" : "PENDING";
+
+  cell.appendChild(label);
+  row.appendChild(cell);
+
+  if (paid) row.classList.add("is-paid");
+}
+
+async function loadRaffleDetails(drawId) {
+  const rows = document.getElementById("withdrawalRows");
+
+  document.getElementById("detailRecipients").textContent = "…";
+  document.getElementById("detailPaid").textContent = "…";
+  document.getElementById("detailOutstanding").textContent = "…";
+
+  showDetailMessage("Loading individual raffle winner records...");
+
+  try {
+    if (!drawId) {
+      throw new Error("The selected raffle draw ID is missing. Please return to the session list and select it again.");
+    }
+
+    const result = await getPaymentData("raffle_details", {
+      draw_id:drawId
+    });
+
+    const winners = result.winners || [];
+
+    document.getElementById("detailRecipients").textContent =
+      result.winner_count ?? winners.length;
+
+    document.getElementById("detailPaid").textContent =
+      result.paid_winners ?? 0;
+
+    document.getElementById("detailOutstanding").textContent =
+      result.pending_winners ?? 0;
+
+    rows.replaceChildren();
+
+    if (!winners.length) {
+      showDetailMessage("No individual winners were found for this raffle draw.");
+      return;
+    }
+
+    winners.forEach(winner => {
+      const tr = document.createElement("tr");
+
+      addCell(tr,winner.number);
+      addCell(tr,winner.member_id);
+      addCell(tr,winner.full_name);
+      addCell(tr,winner.bank_name);
+      addCell(tr,winner.account_name);
+      addCell(tr,winner.account_number);
+      addCell(tr,money(winner.amount));
+      addPayoutStatus(tr,winner.payout_status);
+
+      rows.appendChild(tr);
+    });
+
+    document.getElementById("detailStatusNote").textContent =
+      "Paid and Pending statuses are read from the saved raffle payout records. The mark-as-paid control will be connected separately.";
+
+  } catch(error) {
+    showDetailMessage(error.message || "Unable to load raffle winner records.");
+    document.getElementById("detailRecipients").textContent = "—";
+    document.getElementById("detailPaid").textContent = "—";
+    document.getElementById("detailOutstanding").textContent = "—";
+  }
 }
 
 async function loadRegistrationSummary() {
@@ -721,8 +712,7 @@ async function loadRegistrationSummary() {
     document.getElementById("registrationTotal").textContent =
       money(result.total_received);
 
-    message.textContent =
-      "Registration payment summary loaded successfully.";
+    message.textContent = "Registration payment summary loaded successfully.";
 
   } catch(error) {
     message.textContent = error.message;
@@ -807,11 +797,12 @@ async function loadAgentSessions() {
   }
 }
 
-// Main navigation
+// Back navigation
 document.querySelectorAll("[data-back]").forEach(button => {
   button.addEventListener("click",() => showScreen(button.dataset.back));
 });
 
+// Payment category navigation
 document.querySelectorAll("[data-screen]").forEach(button => {
   button.addEventListener("click",async () => {
     const target = button.dataset.screen;
@@ -824,7 +815,7 @@ document.querySelectorAll("[data-screen]").forEach(button => {
   });
 });
 
-// Dashboard module navigation
+// Dashboard modules
 document.querySelectorAll(".module").forEach(button => {
   button.addEventListener("click",() => {
     const module = button.dataset.module;
@@ -837,7 +828,7 @@ document.querySelectorAll(".module").forEach(button => {
   });
 });
 
-// Return from individual records
+// Back from individual records
 document.getElementById("withdrawalBackButton").addEventListener("click",() => {
   const type = sessionStorage.getItem("ahruh_payment_type");
 

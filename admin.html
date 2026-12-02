@@ -10,20 +10,17 @@
 <style>
 :root {
   --navy:#07152d;
-  --navy2:#102746;
-  --panel:#102442;
   --gold:#e8b84e;
   --gold-light:#ffe3a0;
   --white:#fff;
   --muted:#9fb1c9;
   --line:rgba(255,255,255,.09);
   --green:#40d99a;
-  --red:#ff8585;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-body{
+body {
   min-height:100vh;
   color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
@@ -32,10 +29,12 @@ body{
     linear-gradient(150deg,#081a34,#061329 70%,#030a17);
 }
 
-button{font:inherit}
+button{font:inherit;cursor:pointer}
 .app{max-width:1150px;margin:auto;padding:17px 16px 40px}
+.screen{display:none}
+.screen.active{display:block}
 
-.topbar{
+.topbar {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -48,7 +47,7 @@ button{font:inherit}
 
 .admin-profile{display:flex;align-items:center;gap:10px}
 
-.admin-avatar{
+.admin-avatar {
   width:39px;height:39px;border-radius:50%;
   display:grid;place-items:center;color:var(--gold-light);
   background:linear-gradient(145deg,#304967,#12243e);
@@ -59,12 +58,12 @@ button{font:inherit}
 .admin-label{font-size:11px;font-weight:800}
 .admin-role{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
 
-.logout{
+.logout {
   border:1px solid rgba(255,255,255,.13);
   background:rgba(255,255,255,.04);
   color:#d9e5f3;border-radius:9px;
   padding:9px 11px;font-size:10px;
-  font-weight:800;cursor:pointer;margin-left:5px;
+  font-weight:800;margin-left:5px;
 }
 
 .welcome{padding:25px 2px 19px}
@@ -72,7 +71,7 @@ button{font:inherit}
 .welcome h1{font-size:25px;margin:9px 0 7px}
 .welcome p{font-size:12px;color:var(--muted);line-height:1.6}
 
-.statusbar{
+.statusbar {
   display:flex;align-items:center;gap:9px;flex-wrap:wrap;
   margin-top:17px;padding:11px 13px;border-radius:11px;
   border:1px solid rgba(232,184,78,.18);
@@ -80,46 +79,46 @@ button{font:inherit}
   color:#e7d5ad;font-size:10px;
 }
 
-.status-dot{
+.status-dot {
   width:7px;height:7px;border-radius:50%;
-  background:#40d99a;box-shadow:0 0 10px rgba(64,217,154,.7);
+  background:var(--green);box-shadow:0 0 10px rgba(64,217,154,.7);
 }
 
-.section-title{
+.section-title {
   display:flex;align-items:center;justify-content:space-between;
   margin:24px 0 13px;
 }
 .section-title h2{font-size:14px}
 .section-title span{font-size:9px;color:var(--muted)}
 
-.overview{
+.overview {
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;
 }
 
-.stat{
+.stat {
   min-height:102px;padding:15px 13px;border-radius:15px;
   background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
-  border:1px solid var(--line);position:relative;overflow:hidden;
+  border:1px solid var(--line);
 }
 
 .stat-icon{font-size:18px;color:var(--gold-light)}
 .stat-value{font-size:23px;font-weight:900;margin-top:12px}
 .stat-label{font-size:9px;color:var(--muted);margin-top:5px}
 
-.modules{
+.modules {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
 
-.module{
+.module {
   min-height:125px;text-align:left;padding:16px;
   border:1px solid var(--line);border-radius:16px;
-  color:white;cursor:pointer;
+  color:white;
   background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
   transition:transform .2s,border-color .2s;
 }
-
 .module:hover{transform:translateY(-3px);border-color:rgba(232,184,78,.45)}
-.module-icon{
+
+.module-icon {
   width:37px;height:37px;border-radius:11px;
   display:grid;place-items:center;font-size:18px;
   color:var(--gold-light);
@@ -131,7 +130,7 @@ button{font:inherit}
 .module p{font-size:9px;color:var(--muted);line-height:1.5}
 .module-arrow{float:right;color:var(--gold);font-size:15px}
 
-.notice{
+.notice {
   margin-top:23px;padding:16px;border-radius:14px;
   background:rgba(232,184,78,.055);
   border:1px solid rgba(232,184,78,.17);
@@ -139,20 +138,13 @@ button{font:inherit}
 .notice h3{font-size:11px;color:var(--gold-light);margin-bottom:7px}
 .notice p{font-size:10px;line-height:1.7;color:var(--muted)}
 
-.footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
-
-/* MANAGEMENT SCREENS */
-
-.screen{display:none}
-.screen.active{display:block}
-
-.back-button{
+.back-button {
   display:inline-flex;align-items:center;gap:8px;
   border:1px solid var(--line);
   background:rgba(255,255,255,.04);
   color:white;border-radius:9px;
   padding:10px 13px;font-size:10px;
-  font-weight:800;cursor:pointer;margin:22px 0 18px;
+  font-weight:800;margin:22px 0 18px;
 }
 
 .screen-heading{margin-bottom:20px}
@@ -160,34 +152,28 @@ button{font:inherit}
 .screen-heading h1{font-size:23px;margin-bottom:7px}
 .screen-heading p{font-size:11px;color:var(--muted);line-height:1.6}
 
-.subsection-title{
-  font-size:12px;
-  color:var(--gold-light);
-  font-weight:900;
-  letter-spacing:.7px;
-  margin:24px 0 12px;
+.subsection-title {
+  font-size:12px;color:var(--gold-light);
+  font-weight:900;letter-spacing:.7px;margin:24px 0 12px;
 }
 
-.payment-options{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.payment-options {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
 
-.option-card{
+.option-card {
   display:flex;align-items:center;gap:13px;
-  width:100%;min-height:84px;
-  text-align:left;padding:15px;
+  width:100%;min-height:84px;text-align:left;padding:15px;
   border:1px solid var(--line);border-radius:14px;
   background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
-  color:white;cursor:pointer;
+  color:white;
 }
-
 .option-card:hover{border-color:rgba(232,184,78,.5)}
-.option-icon{
+
+.option-icon {
   width:39px;height:39px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:11px;background:rgba(232,184,78,.1);
+  display:grid;place-items:center;border-radius:11px;
+  background:rgba(232,184,78,.1);
   color:var(--gold-light);font-size:19px;
 }
 .option-card h3{font-size:12px;margin-bottom:5px}
@@ -196,17 +182,15 @@ button{font:inherit}
 
 .session-list{display:flex;flex-direction:column;gap:9px}
 
-.session-row{
+.session-row {
   width:100%;display:flex;align-items:center;
   justify-content:space-between;gap:12px;
   padding:14px;border-radius:12px;
   border:1px solid var(--line);
   background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.97));
-  color:white;text-align:left;cursor:pointer;
+  color:white;text-align:left;
 }
-
 .session-row:hover{border-color:rgba(232,184,78,.5)}
-
 .session-name{font-size:11px;font-weight:800}
 .session-date{font-size:9px;color:var(--muted);margin-top:5px}
 .session-summary{text-align:right;flex-shrink:0}
@@ -214,19 +198,19 @@ button{font:inherit}
 .session-total{font-size:14px;color:var(--gold-light);font-weight:900;margin-top:5px}
 .session-arrow{color:var(--gold);font-size:19px;margin-left:4px}
 
-.empty-state{
+.empty-state {
   padding:25px 15px;text-align:center;
   border:1px dashed rgba(255,255,255,.15);
   border-radius:12px;color:var(--muted);
   font-size:11px;line-height:1.8;
 }
 
-.summary-strip{
+.summary-strip {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:8px;margin-bottom:16px;
 }
 
-.summary-item{
+.summary-item {
   padding:11px 9px;border-radius:10px;
   background:rgba(232,184,78,.055);
   border:1px solid rgba(232,184,78,.13);
@@ -236,18 +220,17 @@ button{font:inherit}
 
 .list-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 
-.payment-table{
+.payment-table {
   width:100%;min-width:850px;border-collapse:collapse;
-  table-layout:auto;
 }
 
-.payment-table th{
+.payment-table th {
   text-align:left;padding:11px 8px;
   font-size:9px;color:var(--gold-light);
   background:#102746;white-space:nowrap;
 }
 
-.payment-table td{
+.payment-table td {
   padding:10px 8px;border-top:1px solid var(--line);
   font-size:9px;color:#e3eaf3;white-space:nowrap;
 }
@@ -255,35 +238,20 @@ button{font:inherit}
 .payment-table tr.is-paid td{background:rgba(64,217,154,.055)}
 .payment-table tr.is-paid td:first-child{border-left:2px solid var(--green)}
 
-.payment-status{
+.payment-status {
   border:1px solid rgba(232,184,78,.4);
   background:rgba(232,184,78,.08);
   color:var(--gold-light);border-radius:6px;
-  padding:6px 8px;font-size:9px;font-weight:800;cursor:pointer;
+  padding:6px 8px;font-size:9px;font-weight:800;
   min-width:62px;
 }
-
-.payment-status.paid{
+.payment-status.paid {
   color:#76edb7;border-color:rgba(64,217,154,.4);
   background:rgba(64,217,154,.1);
 }
 
-.payment-status:disabled{opacity:.6;cursor:not-allowed}
-
-.status-note{
-  font-size:9px;color:var(--muted);line-height:1.7;
-  margin-top:12px;
-}
-
-.mobile-menu{
-  display:none;position:fixed;inset:0;z-index:5;
-  background:rgba(0,0,0,.65);
-}
-.mobile-menu.open{display:block}
-.drawer{
-  width:min(310px,85%);height:100%;padding:24px;
-  background:#0c203c;border-right:1px solid rgba(232,184,78,.2);
-}
+.status-note{font-size:9px;color:var(--muted);line-height:1.7;margin-top:12px}
+.footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
 
 @media(max-width:700px){
   .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -304,7 +272,6 @@ button{font:inherit}
 </head>
 
 <body>
-
 <div class="app">
 
 <header class="topbar">
@@ -319,10 +286,9 @@ button{font:inherit}
   </div>
 </header>
 
-<!-- MAIN DASHBOARD -->
+<!-- DASHBOARD HOME -->
 
 <section id="homeScreen" class="screen active">
-
   <div class="welcome">
     <div class="eyebrow">ADMINISTRATION CENTRE</div>
     <h1>Welcome, Supervisor</h1>
@@ -442,7 +408,7 @@ button{font:inherit}
   </section>
 </section>
 
-<!-- PAYMENT MANAGEMENT -->
+<!-- PAYMENT MANAGEMENT HOME -->
 
 <section id="paymentHomeScreen" class="screen">
   <button class="back-button" data-back="homeScreen">← Back to Dashboard</button>
@@ -507,12 +473,14 @@ button{font:inherit}
     <h1>Registration Payments</h1>
     <p>Registration fee collections and successful member payments.</p>
   </div>
+
   <div class="summary-strip">
-    <div class="summary-item"><span>Successful payments</span><strong>—</strong></div>
+    <div class="summary-item"><span>Successful payments</span><strong id="registrationCount">—</strong></div>
     <div class="summary-item"><span>Registration fee</span><strong>₦500</strong></div>
-    <div class="summary-item"><span>Total received</span><strong>—</strong></div>
+    <div class="summary-item"><span>Total received</span><strong id="registrationTotal">—</strong></div>
   </div>
-  <div class="empty-state">Registration payment records will appear here when the payment data connection is added.</div>
+
+  <div id="registrationMessage" class="empty-state">Open this section to retrieve registration payment records.</div>
 </section>
 
 <!-- MINING PAYMENT SESSIONS -->
@@ -522,42 +490,42 @@ button{font:inherit}
   <div class="screen-heading">
     <div class="eyebrow">MINING INCOME</div>
     <h1>Mining Session Payments</h1>
-    <p>Each mining session will have its own participant and payment summary.</p>
+    <p>Each mining session has its own participant and payment summary.</p>
   </div>
-  <div class="session-list">
-    <div class="empty-state">Mining session payment records will appear here when connected to the payment database.</div>
+  <div id="miningSessionList" class="session-list">
+    <div class="empty-state">Open this section to retrieve mining payment sessions.</div>
   </div>
 </section>
 
-<!-- RAFFLE SESSION LIST -->
+<!-- RAFFLE SESSIONS -->
 
 <section id="raffleSessionsScreen" class="screen">
   <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
   <div class="screen-heading">
     <div class="eyebrow">RAFFLE PAYOUTS</div>
     <h1>Raffle Payments</h1>
-    <p>Choose a mining session to view its selected winners and payment records.</p>
+    <p>Select a mining session to view its selected winners.</p>
   </div>
   <div id="raffleSessionList" class="session-list">
-    <div class="empty-state">Raffle withdrawal session records will appear here when connected to the raffle winners database.</div>
+    <div class="empty-state">Open this section to retrieve raffle withdrawal sessions.</div>
   </div>
 </section>
 
-<!-- AGENT SESSION LIST -->
+<!-- AGENT SESSIONS -->
 
 <section id="agentSessionsScreen" class="screen">
   <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
   <div class="screen-heading">
     <div class="eyebrow">AGENT PAYOUTS</div>
     <h1>Agent Payments</h1>
-    <p>Choose a mining session to view Agent withdrawal requests and payment records.</p>
+    <p>Select a mining session to view Agent withdrawal requests.</p>
   </div>
   <div id="agentSessionList" class="session-list">
-    <div class="empty-state">Agent withdrawal session records will appear here when connected to the Agent withdrawal database.</div>
+    <div class="empty-state">Open this section to retrieve Agent withdrawal sessions.</div>
   </div>
 </section>
 
-<!-- INDIVIDUAL WITHDRAWAL DETAILS -->
+<!-- INDIVIDUAL PAYMENT DETAILS -->
 
 <section id="withdrawalDetailsScreen" class="screen">
   <button class="back-button" id="withdrawalBackButton">← Back to Sessions</button>
@@ -588,32 +556,23 @@ button{font:inherit}
         </tr>
       </thead>
       <tbody id="withdrawalRows">
-        <tr>
-          <td colspan="7">Payment details will appear here when connected to the database.</td>
-        </tr>
+        <tr><td colspan="7">Individual payment records will be connected next.</td></tr>
       </tbody>
     </table>
   </div>
 
   <p class="status-note">
-    After completing a bank transfer, mark that member's row as Paid.
-    The payment status and administrator action will be saved in the backend
-    when payment management is connected.
+    Individual payment details and the secure Paid/Pending update function
+    will be connected after the session summaries have been tested.
   </p>
 </section>
 
 <div class="footer">AHRUH ADMINISTRATION · SECURE CONTROL CENTRE</div>
-
 </div>
 
 <script>
-/*
-  AHRUH ADMIN DASHBOARD
-
-  Payment records and payment status changes are intentionally
-  not simulated. They will be connected to authenticated
-  Supabase Edge Functions in the next development step.
-*/
+const ADMIN_API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-payment-records";
 
 const token = sessionStorage.getItem("ahruh_admin_token");
 const username = sessionStorage.getItem("ahruh_admin_username");
@@ -624,50 +583,282 @@ if (!token || username !== "supervisor") {
 
 const screens = document.querySelectorAll(".screen");
 
-function showScreen(screenId) {
+function showScreen(id) {
   screens.forEach(screen => screen.classList.remove("active"));
-
-  const target = document.getElementById(screenId);
+  const target = document.getElementById(id);
   if (target) {
     target.classList.add("active");
     window.scrollTo({top:0,behavior:"smooth"});
   }
 }
 
-document.querySelectorAll("[data-back]").forEach(button => {
-  button.addEventListener("click", () => {
-    showScreen(button.dataset.back);
+async function getPaymentData(type) {
+  const response = await fetch(
+    `${ADMIN_API}?type=${encodeURIComponent(type)}`,
+    {
+      method:"GET",
+      headers:{"Authorization":`Bearer ${token}`}
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Unable to retrieve payment records.");
+  }
+
+  return result;
+}
+
+function money(value) {
+  return new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN",
+    maximumFractionDigits:2
+  }).format(Number(value || 0));
+}
+
+function formatSession(session) {
+  const date = session.session_date
+    ? new Date(session.session_date + "T12:00:00").toLocaleDateString("en-NG", {
+        day:"numeric",month:"short",year:"numeric"
+      })
+    : "Date unavailable";
+
+  const name = Number(session.session_number) === 1
+    ? "Morning Mining"
+    : Number(session.session_number) === 2
+      ? "Afternoon Mining"
+      : "Mining Session";
+
+  return `${name} — ${date}`;
+}
+
+function showError(container,error) {
+  container.replaceChildren();
+  const box = document.createElement("div");
+  box.className = "empty-state";
+  box.textContent = error.message || "Unable to load records.";
+  container.appendChild(box);
+}
+
+function addSessionRow(container,session,count,amount,type) {
+  const button = document.createElement("button");
+  button.className = "session-row";
+
+  const left = document.createElement("div");
+
+  const name = document.createElement("div");
+  name.className = "session-name";
+  name.textContent = formatSession(session);
+
+  const date = document.createElement("div");
+  date.className = "session-date";
+
+  if (type === "raffle") {
+    date.textContent = `${count} selected winners`;
+  } else if (type === "agent") {
+    date.textContent = `${count} Agent withdrawal requests`;
+  } else {
+    date.textContent = `${count} successful mining payments`;
+  }
+
+  left.append(name,date);
+
+  const right = document.createElement("div");
+  right.className = "session-summary";
+
+  const countLabel = document.createElement("div");
+  countLabel.className = "session-count";
+  countLabel.textContent = "Total amount";
+
+  const total = document.createElement("div");
+  total.className = "session-total";
+  total.textContent = money(amount);
+
+  right.append(countLabel,total);
+
+  const arrow = document.createElement("span");
+  arrow.className = "session-arrow";
+  arrow.textContent = "›";
+
+  button.append(left,right,arrow);
+
+  button.addEventListener("click",() => {
+    sessionStorage.setItem(
+      "ahruh_selected_payment_session",
+      session.session_id || session.draw_id || ""
+    );
+
+    sessionStorage.setItem("ahruh_payment_type",type);
+
+    document.getElementById("withdrawalSessionTitle").textContent =
+      formatSession(session);
+
+    document.getElementById("withdrawalTypeLabel").textContent =
+      type === "raffle" ? "RAFFLE PAYOUTS" :
+      type === "agent" ? "AGENT PAYOUTS" : "MINING PAYMENTS";
+
+    document.getElementById("withdrawalSessionSubtitle").textContent =
+      "Individual records for " + formatSession(session);
+
+    showScreen("withdrawalDetailsScreen");
   });
+
+  container.appendChild(button);
+}
+
+async function loadRegistrationSummary() {
+  const message = document.getElementById("registrationMessage");
+  message.textContent = "Loading registration payments...";
+
+  try {
+    const result = await getPaymentData("registration_summary");
+
+    document.getElementById("registrationCount").textContent =
+      result.successful_payments;
+
+    document.getElementById("registrationTotal").textContent =
+      money(result.total_received);
+
+    message.textContent =
+      "Registration payment summary loaded successfully.";
+
+  } catch(error) {
+    message.textContent = error.message;
+  }
+}
+
+async function loadMiningSessions() {
+  const container = document.getElementById("miningSessionList");
+  container.innerHTML = '<div class="empty-state">Loading mining payment sessions...</div>';
+
+  try {
+    const result = await getPaymentData("mining_sessions");
+    container.replaceChildren();
+
+    if (!result.sessions || !result.sessions.length) {
+      container.innerHTML = '<div class="empty-state">No mining payment sessions found yet.</div>';
+      return;
+    }
+
+    result.sessions.forEach(session => {
+      addSessionRow(
+        container,session,
+        session.successful_payments,
+        session.total_amount_received,
+        "mining"
+      );
+    });
+  } catch(error) {
+    showError(container,error);
+  }
+}
+
+async function loadRaffleSessions() {
+  const container = document.getElementById("raffleSessionList");
+  container.innerHTML = '<div class="empty-state">Loading raffle withdrawal sessions...</div>';
+
+  try {
+    const result = await getPaymentData("raffle_sessions");
+    container.replaceChildren();
+
+    if (!result.sessions || !result.sessions.length) {
+      container.innerHTML = '<div class="empty-state">No completed raffle draws found yet.</div>';
+      return;
+    }
+
+    result.sessions.forEach(session => {
+      addSessionRow(
+        container,session,
+        session.winner_records,
+        session.total_amount_to_pay,
+        "raffle"
+      );
+    });
+  } catch(error) {
+    showError(container,error);
+  }
+}
+
+async function loadAgentSessions() {
+  const container = document.getElementById("agentSessionList");
+  container.innerHTML = '<div class="empty-state">Loading Agent withdrawal sessions...</div>';
+
+  try {
+    const result = await getPaymentData("agent_sessions");
+    container.replaceChildren();
+
+    if (!result.sessions || !result.sessions.length) {
+      container.innerHTML = '<div class="empty-state">No Agent withdrawal requests found yet.</div>';
+      return;
+    }
+
+    result.sessions.forEach(session => {
+      addSessionRow(
+        container,session,
+        session.agent_requests,
+        session.total_amount_to_pay,
+        "agent"
+      );
+    });
+  } catch(error) {
+    showError(container,error);
+  }
+}
+
+// Main navigation
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click",() => showScreen(button.dataset.back));
 });
 
 document.querySelectorAll("[data-screen]").forEach(button => {
-  button.addEventListener("click", () => {
-    showScreen(button.dataset.screen);
+  button.addEventListener("click",async () => {
+    const target = button.dataset.screen;
+    showScreen(target);
+
+    if (target === "registrationScreen") await loadRegistrationSummary();
+    if (target === "miningPaymentsScreen") await loadMiningSessions();
+    if (target === "raffleSessionsScreen") await loadRaffleSessions();
+    if (target === "agentSessionsScreen") await loadAgentSessions();
   });
 });
 
+// Dashboard module navigation
 document.querySelectorAll(".module").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     const module = button.dataset.module;
 
     if (module === "Payment Management") {
       showScreen("paymentHomeScreen");
-      return;
+    } else {
+      alert(module + " management will be connected in its own development step.");
     }
-
-    alert(module + " management will be built and connected in its own development step.");
   });
 });
 
-document.getElementById("logoutButton").addEventListener("click", () => {
+// Return from individual records
+document.getElementById("withdrawalBackButton").addEventListener("click",() => {
+  const type = sessionStorage.getItem("ahruh_payment_type");
+
+  if (type === "raffle") showScreen("raffleSessionsScreen");
+  else if (type === "agent") showScreen("agentSessionsScreen");
+  else showScreen("miningPaymentsScreen");
+});
+
+// Logout
+document.getElementById("logoutButton").addEventListener("click",() => {
   sessionStorage.removeItem("ahruh_admin_token");
   sessionStorage.removeItem("ahruh_admin_username");
+  sessionStorage.removeItem("ahruh_selected_payment_session");
+  sessionStorage.removeItem("ahruh_payment_type");
   window.location.replace("admin-login.html");
 });
 
+// Nigeria clock
 function updateClock() {
   document.getElementById("clock").textContent =
-    new Intl.DateTimeFormat("en-NG", {
+    new Intl.DateTimeFormat("en-NG",{
       timeZone:"Africa/Lagos",
       hour:"2-digit",
       minute:"2-digit",
@@ -678,15 +869,6 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock,1000);
-
-/*
-  Individual withdrawal rows will be rendered from real
-  database records after the secure payout endpoints are ready.
-
-  The payment status control must never be treated as proof
-  that a bank transfer occurred. Admin confirms the transfer
-  before marking the record as paid.
-*/
 </script>
 
 </body>

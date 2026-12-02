@@ -150,7 +150,9 @@
   </main>
 
   <script>
-    const API_URL = "https://ahruh-backend.onrender.com";
+    // AHRUH payment verification now uses Supabase.
+    const API_URL =
+      "https://feihiswrariohtdxmfkl.supabase.co/functions/v1";
 
     const spinner = document.getElementById("spinner");
     const heading = document.getElementById("heading");
@@ -213,7 +215,7 @@
 
       try {
         const response = await fetch(
-          `${API_URL}/api/payments/verify`,
+          `${API_URL}/verify-payment`,
           {
             method: "POST",
             headers: {
@@ -226,7 +228,7 @@
           }
         );
 
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
 
         if (
           !response.ok ||
@@ -245,6 +247,7 @@
         console.error("Payment verification error:", error);
 
         showFailure(
+          error.message ||
           "We could not complete payment verification. Please do not pay again until your transaction has been checked."
         );
       }

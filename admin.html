@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Admin Dashboard</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --navy2:#102746;
+  --panel:#102442;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+button{font:inherit}
+.app{max-width:1150px;margin:auto;padding:17px 16px 40px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 2px 20px;border-bottom:1px solid var(--line);
+}
+.brand{font-size:27px;font-weight:950;letter-spacing:3px}
+.brand span{color:var(--gold)}
+.admin-profile{display:flex;align-items:center;gap:10px}
+.admin-avatar{
+  width:39px;height:39px;border-radius:50%;
+  display:grid;place-items:center;color:var(--gold-light);
+  background:linear-gradient(145deg,#304967,#12243e);
+  border:1px solid rgba(232,184,78,.5);font-size:19px;
+}
+.admin-label{font-size:11px;font-weight:800}
+.admin-role{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
+.logout{
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);
+  color:#d9e5f3;border-radius:9px;padding:9px 11px;font-size:10px;
+  font-weight:800;cursor:pointer;margin-left:5px;
+}
+.welcome{padding:25px 2px 19px}
+.eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
+.welcome h1{font-size:25px;margin:9px 0 7px}
+.welcome p{font-size:12px;color:var(--muted);line-height:1.6}
+.statusbar{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:17px;padding:11px 13px;border-radius:11px;
+  border:1px solid rgba(232,184,78,.18);
+  background:rgba(232,184,78,.055);
+  color:#e7d5ad;font-size:10px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:#e5ad43;
+  box-shadow:0 0 10px rgba(232,184,78,.7);
+}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:24px 0 13px;
+}
+.section-title h2{font-size:14px}
+.section-title span{font-size:9px;color:var(--muted)}
+.overview{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;
+}
+.stat{
+  min-height:102px;padding:15px 13px;border-radius:15px;
+  background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
+  border:1px solid var(--line);position:relative;overflow:hidden;
+}
+.stat:after{
+  content:"";position:absolute;width:75px;height:75px;border-radius:50%;
+  right:-32px;bottom:-40px;border:1px solid rgba(232,184,78,.12);
+  box-shadow:0 0 0 10px rgba(232,184,78,.025);
+}
+.stat-icon{font-size:18px;color:var(--gold-light)}
+.stat-value{font-size:23px;font-weight:900;margin-top:12px}
+.stat-label{font-size:9px;color:var(--muted);margin-top:5px}
+.modules{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.module{
+  min-height:125px;text-align:left;padding:16px;
+  border:1px solid var(--line);border-radius:16px;
+  color:white;cursor:pointer;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.module:hover{transform:translateY(-3px);border-color:rgba(232,184,78,.45)}
+.module:active{transform:scale(.98)}
+.module-icon{
+  width:37px;height:37px;border-radius:11px;
+  display:grid;place-items:center;font-size:18px;
+  color:var(--gold-light);
+  background:rgba(232,184,78,.09);
+  border:1px solid rgba(232,184,78,.17);
+  margin-bottom:13px;
+}
+.module h3{font-size:12px;margin-bottom:5px}
+.module p{font-size:9px;color:var(--muted);line-height:1.5}
+.module-arrow{float:right;color:var(--gold);font-size:15px}
+.notice{
+  margin-top:23px;padding:16px;border-radius:14px;
+  background:rgba(232,184,78,.055);
+  border:1px solid rgba(232,184,78,.17);
+}
+.notice h3{font-size:11px;color:var(--gold-light);margin-bottom:7px}
+.notice p{font-size:10px;line-height:1.7;color:var(--muted)}
+.footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:5;
+  background:rgba(0,0,0,.65);
+}
+.mobile-menu.open{display:block}
+.drawer{
+  width:min(310px,85%);height:100%;padding:24px;
+  background:#0c203c;border-right:1px solid rgba(232,184,78,.2);
+}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawer button{
+  display:block;width:100%;padding:14px 12px;margin:6px 0;
+  text-align:left;border:1px solid var(--line);border-radius:10px;
+  background:rgba(255,255,255,.035);color:white;font-size:11px;
+}
+.close-drawer{width:auto!important;padding:8px 12px!important}
+@media(max-width:700px){
+  .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .app{padding:12px}
+  .modules{gap:8px}
+  .module{padding:12px;min-height:120px}
+  .welcome h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">AHRU<span>H</span></div>
+
+    <div class="admin-profile">
+      <div class="admin-avatar">♛</div>
+      <div>
+        <div class="admin-label">SUPERVISOR</div>
+        <div class="admin-role">SYSTEM ADMIN</div>
+      </div>
+      <button class="logout" id="logoutButton">LOG OUT</button>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <div class="eyebrow">ADMINISTRATION CENTRE</div>
+    <h1>Welcome, Supervisor</h1>
+    <p>Manage and monitor the AHRUH platform from one control centre.</p>
+
+    <div class="statusbar">
+      <span class="status-dot"></span>
+      <span>Admin session active</span>
+      <span id="clock" style="margin-left:auto">Loading time...</span>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>Platform Overview</h2>
+    <span>LIVE DATA CONNECTION PENDING</span>
+  </div>
+
+  <section class="overview">
+    <div class="stat">
+      <div class="stat-icon">♙</div>
+      <div class="stat-value">—</div>
+      <div class="stat-label">Total Members</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">◈</div>
+      <div class="stat-value">—</div>
+      <div class="stat-label">Mining Participants</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">♛</div>
+      <div class="stat-value">—</div>
+      <div class="stat-label">Approved Agents</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">₦</div>
+      <div class="stat-value">—</div>
+      <div class="stat-label">Payments Received</div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>Platform Management</h2>
+    <span>ADMIN CONTROL MODULES</span>
+  </div>
+
+  <section class="modules">
+
+    <button class="module" data-module="members">
+      <div class="module-icon">♙</div>
+      <span class="module-arrow">›</span>
+      <h3>Members</h3>
+      <p>View and manage registered members.</p>
+    </button>
+
+    <button class="module" data-module="mining">
+      <div class="module-icon">◈</div>
+      <span class="module-arrow">›</span>
+      <h3>Mining Control</h3>
+      <p>Manage launch, mining days and sessions.</p>
+    </button>
+
+    <button class="module" data-module="agents">
+      <div class="module-icon">♛</div>
+      <span class="module-arrow">›</span>
+      <h3>Agents</h3>
+      <p>Review applications and manage Agents.</p>
+    </button>
+
+    <button class="module" data-module="raffle">
+      <div class="module-icon">🎟</div>
+      <span class="module-arrow">›</span>
+      <h3>Raffle Draw</h3>
+      <p>View entries, draws and winners.</p>
+    </button>
+
+    <button class="module" data-module="competitions">
+      <div class="module-icon">🏆</div>
+      <span class="module-arrow">›</span>
+      <h3>Competitions</h3>
+      <p>Create and manage platform competitions.</p>
+    </button>
+
+    <button class="module" data-module="gifts">
+      <div class="module-icon">🎁</div>
+      <span class="module-arrow">›</span>
+      <h3>Gift Draw</h3>
+      <p>Publish gifts and manage member claims.</p>
+    </button>
+
+    <button class="module" data-module="referrals">
+      <div class="module-icon">♧</div>
+      <span class="module-arrow">›</span>
+      <h3>Referrals</h3>
+      <p>Monitor verified referrals and activity.</p>
+    </button>
+
+    <button class="module" data-module="payments">
+      <div class="module-icon">₦</div>
+      <span class="module-arrow">›</span>
+      <h3>Payments</h3>
+      <p>Review registration and mining payments.</p>
+    </button>
+
+    <button class="module" data-module="settings">
+      <div class="module-icon">⚙</div>
+      <span class="module-arrow">›</span>
+      <h3>Platform Settings</h3>
+      <p>Manage platform-wide settings.</p>
+    </button>
+
+  </section>
+
+  <section class="notice">
+    <h3>Administrator Control</h3>
+    <p>
+      This dashboard is the central navigation area for AHRUH.
+      Management modules will be connected to their secure backend
+      operations individually. No member or payment records are
+      changed from this overview screen.
+    </p>
+  </section>
+
+  <footer class="footer">
+    AHRUH ADMINISTRATION · SECURE CONTROL CENTRE
+  </footer>
+
+</div>
+
+<div class="mobile-menu" id="drawer">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div class="brand">AHRU<span>H</span></div>
+      <button class="close-drawer" id="closeDrawer">CLOSE</button>
+    </div>
+    <button data-module="members">Members</button>
+    <button data-module="mining">Mining Control</button>
+    <button data-module="agents">Agents</button>
+    <button data-module="raffle">Raffle Draw</button>
+    <button data-module="competitions">Competitions</button>
+    <button data-module="gifts">Gift Draw</button>
+    <button data-module="referrals">Referrals</button>
+    <button data-module="payments">Payments</button>
+    <button data-module="settings">Platform Settings</button>
+  </div>
+</div>
+
+<script>
+const token = sessionStorage.getItem("ahruh_admin_token");
+const username = sessionStorage.getItem("ahruh_admin_username");
+
+if (!token || username !== "supervisor") {
+  window.location.replace("admin-login.html");
+}
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+  sessionStorage.removeItem("ahruh_admin_token");
+  sessionStorage.removeItem("ahruh_admin_username");
+  window.location.replace("admin-login.html");
+});
+
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Intl.DateTimeFormat("en-NG", {
+      timeZone: "Africa/Lagos",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).format(new Date()) + " WAT";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+const drawer = document.getElementById("drawer");
+
+document.querySelectorAll("[data-module]").forEach(button => {
+  button.addEventListener("click", () => {
+    const module = button.dataset.module;
+    drawer.classList.remove("open");
+
+    alert(
+      module.charAt(0).toUpperCase() + module.slice(1) +
+      " management will be connected in its own development step."
+    );
+  });
+});
+
+document.getElementById("closeDrawer").addEventListener("click", () => {
+  drawer.classList.remove("open");
+});
+</script>
+
+</body>
+</html>

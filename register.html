@@ -386,70 +386,40 @@
 
           <div class="field">
             <label for="firstName">First Name</label>
-            <input
-              type="text"
-              id="firstName"
-              name="firstName"
-              placeholder="Enter first name"
-              autocomplete="given-name"
-              required>
+            <input type="text" id="firstName" name="firstName"
+              placeholder="Enter first name" autocomplete="given-name" required>
           </div>
 
           <div class="field">
             <label for="lastName">Last Name</label>
-            <input
-              type="text"
-              id="lastName"
-              name="lastName"
-              placeholder="Enter last name"
-              autocomplete="family-name"
-              required>
+            <input type="text" id="lastName" name="lastName"
+              placeholder="Enter last name" autocomplete="family-name" required>
           </div>
 
           <div class="field full">
             <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required>
+            <input type="email" id="email" name="email"
+              placeholder="Enter your email address" autocomplete="email" required>
           </div>
 
           <div class="field full">
             <label for="phone">Phone Number</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="Enter your phone number"
-              autocomplete="tel"
-              required>
+            <input type="tel" id="phone" name="phone"
+              placeholder="Enter your phone number" autocomplete="tel" required>
           </div>
 
           <div class="field">
             <label for="password">Create Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Create password"
-              autocomplete="new-password"
-              minlength="8"
-              required>
+            <input type="password" id="password" name="password"
+              placeholder="Create password" autocomplete="new-password"
+              minlength="8" required>
           </div>
 
           <div class="field">
             <label for="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              placeholder="Confirm password"
-              autocomplete="new-password"
-              minlength="8"
-              required>
+            <input type="password" id="confirmPassword" name="confirmPassword"
+              placeholder="Confirm password" autocomplete="new-password"
+              minlength="8" required>
           </div>
 
           <div class="field full">
@@ -457,10 +427,7 @@
               Referral Code <span class="optional">(Optional)</span>
             </label>
 
-            <input
-              type="text"
-              id="referralCode"
-              name="referralCode"
+            <input type="text" id="referralCode" name="referralCode"
               placeholder="Enter referral code if you have one">
 
             <p class="referral-note">
@@ -498,10 +465,7 @@
           </p>
         </div>
 
-        <button
-          type="submit"
-          class="submit-btn"
-          id="submitBtn">
+        <button type="submit" class="submit-btn" id="submitBtn">
           Continue Registration
         </button>
 
@@ -514,24 +478,23 @@
         <a href="login.html">Sign In</a>
       </p>
 
-      <a href="index.html" class="back-home">
-        ← Back to Home
-      </a>
+      <a href="index.html" class="back-home">← Back to Home</a>
 
     </section>
 
   </main>
 
   <script>
+    // AHRUH registration now points to Supabase, not Render.
     const REGISTRATION_API =
-      "https://ahruh-backend.onrender.com/api/register";
+      "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/register";
 
     const form = document.getElementById("registerForm");
     const submitBtn = document.getElementById("submitBtn");
     const message = document.getElementById("message");
     const referralInput = document.getElementById("referralCode");
 
-    // Automatically fill a referral code from ?ref=CODE.
+    // Automatically fill referral code from ?ref=CODE.
     const urlParams = new URLSearchParams(window.location.search);
     const referralFromLink = urlParams.get("ref");
 
@@ -545,26 +508,13 @@
       message.className = "message";
       message.textContent = "";
 
-      const firstName =
-        document.getElementById("firstName").value.trim();
-
-      const lastName =
-        document.getElementById("lastName").value.trim();
-
-      const email =
-        document.getElementById("email").value.trim();
-
-      const phone =
-        document.getElementById("phone").value.trim();
-
-      const password =
-        document.getElementById("password").value;
-
-      const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
-      const referralCode =
-        referralInput.value.trim().toUpperCase();
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const referralCode = referralInput.value.trim().toUpperCase();
 
       if (password !== confirmPassword) {
         showError("Your passwords do not match.");
@@ -595,9 +545,9 @@
           })
         });
 
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
 
-        if (!response.ok) {
+        if (!response.ok || result.success !== true) {
           throw new Error(
             result.message || "Unable to start registration."
           );
@@ -613,8 +563,7 @@
 
       } catch (error) {
         showError(
-          error.message ||
-          "Something went wrong. Please try again."
+          error.message || "Something went wrong. Please try again."
         );
 
         submitBtn.disabled = false;

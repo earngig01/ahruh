@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07182c">
+<title>AHRUH Agents</title>
+
+<style>
+:root {
+  --navy:#07182c;
+  --navy2:#0b2039;
+  --blue:#123b63;
+  --gold:#f5c45b;
+  --gold2:#ffe5a1;
+  --white:#fff;
+  --muted:#b5c8dc;
+  --line:#ffffff19;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  min-height:100vh;
+  background:var(--navy);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 50% 35%,#245d8d 0%,#102f51 43%,#071326 100%);
+  overflow:hidden;
+}
+.glow {
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  filter:blur(75px);
+  opacity:.24;
+}
+.glow.one {background:#1599ff;left:-120px;top:15%}
+.glow.two {background:#ffbd45;right:-120px;bottom:10%}
+
+header {
+  height:60px;
+  padding:0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#040f1dcc;
+  border-bottom:1px solid var(--line);
+}
+.back {
+  width:35px;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:29px;
+}
+.brand {
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:4px;
+}
+.brand span {color:var(--gold)}
+.header-badge {
+  font-size:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+  color:var(--gold);
+  border:1px solid #f5c45b77;
+  border-radius:20px;
+  padding:7px 10px;
+}
+main {
+  width:100%;
+  max-width:450px;
+  margin:auto;
+  padding:15px 16px 35px;
+}
+.hero {
+  text-align:center;
+  padding:19px 10px 17px;
+}
+.hero-icon {
+  width:76px;
+  height:76px;
+  margin:0 auto 13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:radial-gradient(circle at 35% 25%,#4a6380,#102c4a 75%);
+  box-shadow:0 0 25px #f5c45b33,inset 0 0 20px #f5c45b22;
+  color:var(--gold2);
+  font-size:34px;
+}
+.eyebrow {
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+  color:var(--gold);
+}
+.hero h1 {
+  font-size:26px;
+  margin-top:7px;
+}
+.hero p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-top:7px;
+}
+.card {
+  background:#06172bdc;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:0 10px 25px #0002;
+}
+.card-title {
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.progress-top span {
+  color:var(--muted);
+  font-size:11px;
+}
+.progress-top strong {
+  color:var(--gold2);
+  font-size:15px;
+}
+.progress-track {
+  width:100%;
+  height:11px;
+  border-radius:20px;
+  background:#ffffff16;
+  overflow:hidden;
+}
+.progress-fill {
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#b77b22,#ffe5a1,#f5c45b);
+  box-shadow:0 0 12px #f5c45b66;
+  transition:width .7s ease;
+}
+.progress-caption {
+  display:flex;
+  justify-content:space-between;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:10px;
+}
+.progress-caption strong {color:var(--gold2)}
+.referral-number {
+  text-align:center;
+  padding:12px 0 4px;
+}
+.referral-number strong {
+  display:block;
+  color:var(--gold2);
+  font-size:43px;
+  font-weight:900;
+}
+.referral-number span {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #ffffff12;
+  font-size:11px;
+}
+.info-row:last-child {border-bottom:0}
+.info-row span {color:var(--muted)}
+.info-row strong {color:var(--gold2);text-align:right}
+.notice {
+  padding:13px;
+  border-radius:12px;
+  background:#f5c45b12;
+  border:1px solid #f5c45b44;
+  color:var(--gold2);
+  font-size:11px;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.button {
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#ffe5a1,#eeb33e);
+  color:#1b2a3e;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.5px;
+  box-shadow:0 5px 17px #eeb33e22;
+}
+.button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+.secondary-button {
+  width:100%;
+  padding:12px;
+  border:1px solid #f5c45b66;
+  border-radius:11px;
+  background:#f5c45b12;
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:bold;
+}
+.status-pill {
+  display:inline-block;
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+  color:var(--gold2);
+  border:1px solid #f5c45b66;
+  background:#f5c45b12;
+}
+.status-center {text-align:center;padding:7px 0 14px}
+.stats-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+.stat-card {
+  background:#06172bdc;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+}
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+}
+.stat-value {
+  color:var(--gold2);
+  font-size:25px;
+  font-weight:900;
+  margin-top:7px;
+}
+.stat-sub {
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+.balance-card {
+  text-align:center;
+  padding:21px 15px;
+  border:1px solid #f5c45b66;
+  background:
+    radial-gradient(circle at 50% 0%,#f5c45b18,transparent 65%),
+    #06172be8;
+}
+.balance-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+.balance-number {
+  font-size:43px;
+  color:var(--gold2);
+  font-weight:900;
+  margin:9px 0 3px;
+}
+.balance-unit {
+  color:var(--gold);
+  font-size:10px;
+}
+.timer-box {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  border-radius:12px;
+  background:#ffffff09;
+  border:1px solid var(--line);
+  margin-bottom:12px;
+}
+.timer-box small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
+.timer {
+  color:var(--gold2);
+  font-size:24px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+.message {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:25px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.message strong {color:var(--gold2)}
+.error {
+  display:none;
+  color:#ffd0d0;
+  background:#6b151522;
+  border:1px solid #ff777755;
+  border-radius:10px;
+  padding:11px;
+  font-size:10px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.hidden {display:none!important}
+.footer-note {
+  text-align:center;
+  color:#8ea7c1;
+  font-size:9px;
+  line-height:1.6;
+  margin-top:17px;
+}
+.loading {
+  text-align:center;
+  padding:60px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+.spinner {
+  width:32px;
+  height:32px;
+  border:3px solid #ffffff25;
+  border-top-color:var(--gold);
+  border-radius:50%;
+  margin:0 auto 15px;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin {to {transform:rotate(360deg)}}
+@media(max-width:360px) {
+  .hero h1 {font-size:23px}
+  .balance-number {font-size:36px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+</div>
+
+<header>
+  <button class="back" onclick="goBack()">‹</button>
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="header-badge" id="headerBadge">AGENTS</div>
+</header>
+
+<main>
+
+  <div id="loadingView" class="loading">
+    <div class="spinner"></div>
+    Checking your Agent status...
+  </div>
+
+  <!-- MEMBER APPLICATION VIEW -->
+  <section id="memberView" class="hidden">
+
+    <div class="hero">
+      <div class="hero-icon">♛</div>
+      <div class="eyebrow">AHRUH MEMBERSHIP</div>
+      <h1>Become an Agent</h1>
+      <p>Build your verified referral network and qualify to become an AHRUH Agent.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your Referral Progress</div>
+
+      <div class="referral-number">
+        <strong id="referralCount">0</strong>
+        <span>VERIFIED REFERRALS</span>
+      </div>
+
+      <div class="progress-top">
+        <span>Agent qualification</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-caption">
+        <span>0 referrals</span>
+        <strong>100 required</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Agent Requirements</div>
+
+      <div class="info-row">
+        <span>Required verified referrals</span>
+        <strong>100</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Your verified referrals</span>
+        <strong id="verifiedCount">0</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Application status</span>
+        <strong id="applicationStatus">Not applied</strong>
+      </div>
+    </div>
+
+    <div id="eligibleNotice" class="notice hidden">
+      <strong>You have qualified!</strong><br>
+      You have reached the 100 verified-referral requirement. You can now apply to become an Agent. Your application will be reviewed by the AHRUH administrator.
+    </div>
+
+    <div id="pendingNotice" class="notice hidden">
+      <strong>Application submitted.</strong><br>
+      Your Agent application is awaiting administrator review. Your Agent dashboard will become available after approval.
+    </div>
+
+    <div id="rejectedNotice" class="notice hidden">
+      <strong>Application not approved.</strong><br>
+      Your previous application was not approved. You may apply again if you remain eligible.
+    </div>
+
+    <button
+      class="button hidden"
+      id="applyButton"
+      onclick="applyForAgent()"
+    >
+      APPLY TO BECOME AN AGENT
+    </button>
+
+    <button
+      class="secondary-button hidden"
+      id="refreshMemberButton"
+      onclick="loadAgentStatus()"
+    >
+      REFRESH APPLICATION STATUS
+    </button>
+
+    <div class="message" id="memberMessage"></div>
+  </section>
+
+
+  <!-- APPROVED AGENT DASHBOARD -->
+  <section id="agentView" class="hidden">
+
+    <div class="hero">
+      <div class="hero-icon">♛</div>
+      <div class="eyebrow">AHRUH AGENT NETWORK</div>
+      <h1>Agent Dashboard</h1>
+      <p>Welcome to your approved Agent account. Manage your referrals and session withdrawals here.</p>
+    </div>
+
+    <div class="status-center">
+      <span class="status-pill">✓ APPROVED AGENT</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">VERIFIED REFERRALS</div>
+        <div class="stat-value" id="agentReferralCount">--</div>
+        <div class="stat-sub">Direct paid referrals</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">ACTIVE REFERRALS</div>
+        <div class="stat-value" id="agentActiveCount">--</div>
+        <div class="stat-sub">In this mining session</div>
+      </div>
+    </div>
+
+    <div class="card balance-card">
+      <div class="balance-label">CURRENT SESSION BALANCE</div>
+      <div class="balance-number" id="agentCoins">0</div>
+      <div class="balance-unit">G-COINS</div>
+    </div>
+
+    <div class="timer-box">
+      <div>
+        <small id="withdrawalTimerLabel">WITHDRAWAL WINDOW</small>
+        <strong id="withdrawalTimerDescription">Checking session...</strong>
+      </div>
+      <div class="timer" id="withdrawalCountdown">--:--</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Withdrawal Eligibility</div>
+
+      <div class="info-row">
+        <span>Verified referrals</span>
+        <strong id="agentVerifiedDetail">--</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Active referrals this session</span>
+        <strong id="agentActiveDetail">--</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Required active percentage</span>
+        <strong>50%</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Withdrawal status</span>
+        <strong id="withdrawalStatus">Checking</strong>
+      </div>
+    </div>
+
+    <div id="withdrawalNotice" class="notice">
+      Your session balance and withdrawal eligibility will be checked by the server.
+    </div>
+
+    <button
+      class="button"
+      id="withdrawButton"
+      onclick="requestWithdrawal()"
+      disabled
+    >
+      CHECKING WITHDRAWAL...
+    </button>
+
+    <div class="message" id="agentMessage">
+      Your Agent dashboard is loading.
+    </div>
+
+    <button class="secondary-button" onclick="loadAgentStatus()">
+      REFRESH AGENT DASHBOARD
+    </button>
+
+  </section>
+
+  <div class="error" id="errorBox"></div>
+
+  <div class="footer-note">
+    AHRUH · G-COIN MINING PLATFORM<br>
+    Session balances reset when a new mining session begins.
+  </div>
+
+</main>
+
+<script>
+const API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1";
+
+const $ = id => document.getElementById(id);
+
+const token = () => localStorage.getItem("ahruh_token");
+
+let agentApproved = false;
+let verifiedReferrals = 0;
+let miningStatus = null;
+let completedSession = null;
+let completedParticipation = null;
+let serverTimeOffset = 0;
+let withdrawalBusy = false;
+let refreshing = false;
+let redirectTimer = null;
+
+function goBack() {
+  location.href = "dashboard.html";
+}
+
+function showError(message) {
+  $("errorBox").textContent = message;
+  $("errorBox").style.display = "block";
+}
+
+function clearError() {
+  $("errorBox").textContent = "";
+  $("errorBox").style.display = "none";
+}
+
+function serverNow() {
+  return Date.now() + serverTimeOffset;
+}
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("en-NG");
+}
+
+function formatCountdown(milliseconds) {
+  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const remaining = String(seconds % 60).padStart(2, "0");
+  return `${minutes}:${remaining}`;
+}
+
+async function request(endpoint, method = "POST", body = null) {
+  const currentToken = token();
+
+  if (!currentToken) {
+    location.href = "login.html";
+    throw new Error("Please sign in again.");
+  }
+
+  const options = {
+    method,
+    headers: {
+      "Authorization": `Bearer ${currentToken}`,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (body !== null) {
+    options.body = JSON.stringify(body);
+  }
+
+  let response;
+
+  try {
+    response = await fetch(`${API}/${endpoint}`, options);
+  } catch {
+    throw new Error("Network connection failed. Please check your internet connection.");
+  }
+
+  const text = await response.text();
+  let result;
+
+  try {
+    result = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`Server returned an invalid response (HTTP ${response.status}).`);
+  }
+
+  if (!response.ok || result.success === false) {
+    throw new Error(
+      result.message || result.error || "Your request could not be completed."
+    );
+  }
+
+  return result;
+}
+
+function showMemberView(data) {
+  $("loadingView").classList.add("hidden");
+  $("agentView").classList.add("hidden");
+  $("memberView").classList.remove("hidden");
+
+  $("headerBadge").textContent = "MEMBER";
+
+  const count = Number(data.verified_referrals || 0);
+  verifiedReferrals = count;
+
+  const progress = Math.min(100, (count / 100) * 100);
+  const status = data.application_status || "not_applied";
+
+  $("referralCount").textContent = formatNumber(count);
+  $("verifiedCount").textContent = formatNumber(count);
+  $("progressPercent").textContent = `${Math.floor(progress)}%`;
+  $("progressFill").style.width = `${progress}%`;
+  $("applicationStatus").textContent =
+    status === "pending" ? "Awaiting approval" :
+    status === "rejected" ? "Not approved" :
+    "Not applied";
+
+  $("eligibleNotice").classList.add("hidden");
+  $("pendingNotice").classList.add("hidden");
+  $("rejectedNotice").classList.add("hidden");
+  $("applyButton").classList.add("hidden");
+  $("refreshMemberButton").classList.remove("hidden");
+
+  if (status === "pending") {
+    $("pendingNotice").classList.remove("hidden");
+    $("memberMessage").textContent =
+      "Your application is with the administrator for review.";
+
+  } else if (status === "rejected") {
+    $("rejectedNotice").classList.remove("hidden");
+
+    if (count >= 100) {
+      $("applyButton").classList.remove("hidden");
+      $("applyButton").textContent = "APPLY AGAIN";
+    }
+
+    $("memberMessage").textContent =
+      "You can submit another application if you remain eligible.";
+
+  } else if (count >= 100) {
+    $("eligibleNotice").classList.remove("hidden");
+    $("applyButton").classList.remove("hidden");
+    $("applyButton").textContent = "APPLY TO BECOME AN AGENT";
+    $("memberMessage").textContent =
+      "You have met the referral requirement. Admin approval is still required.";
+
+  } else {
+    $("memberMessage").textContent =
+      `${100 - count} more verified referrals needed to qualify.`;
+  }
+}
+
+function showAgentView() {
+  $("loadingView").classList.add("hidden");
+  $("memberView").classList.add("hidden");
+  $("agentView").classList.remove("hidden");
+
+  $("headerBadge").textContent = "APPROVED";
+}
+
+async function applyForAgent() {
+  const button = $("applyButton");
+
+  if (verifiedReferrals < 100) return;
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  try {
+    const result = await request("agent-application", "POST", {});
+
+    $("memberMessage").textContent =
+      result.message || "Your application has been submitted.";
+
+    await loadAgentStatus();
+
+  } catch (error) {
+    showError(error.message);
+    button.disabled = false;
+    button.textContent = "APPLY TO BECOME AN AGENT";
+  }
+}
+
+async function loadAgentStatus() {
+  if (refreshing) return;
+  refreshing = true;
+
+  clearError();
+
+  try {
+    const result = await request("agent-application", "GET");
+
+    if (result.is_agent === true) {
+      agentApproved = true;
+      showAgentView();
+      await loadAgentDashboard();
+
+    } else {
+      agentApproved = false;
+      showMemberView(result);
+    }
+
+  } catch (error) {
+    showError(error.message);
+    $("loadingView").classList.remove("hidden");
+    $("loadingView").innerHTML =
+      "Unable to load your Agent account.<br>Please try again.";
+
+  } finally {
+    refreshing = false;
+  }
+}
+
+async function loadAgentDashboard() {
+  if (!agentApproved) return;
+
+  try {
+    const result = await request("mining-status", "POST", {});
+
+    miningStatus = result;
+
+    if (result.server_time) {
+      serverTimeOffset =
+        new Date(result.server_time).getTime() - Date.now();
+    }
+
+    // Referral totals are supplied by the application endpoint
+    // when it returns approved Agent details.
+    if (Number.isFinite(Number(result.verified_referrals))) {
+      $("agentReferralCount").textContent =
+        formatNumber(result.verified_referrals);
+    }
+
+    completedSession = result.last_completed_session || null;
+    completedParticipation =
+      result.completed_participation || null;
+
+    if (completedParticipation) {
+      $("agentCoins").textContent =
+        formatNumber(completedParticipation.coins);
+    } else {
+      $("agentCoins").textContent = "0";
+    }
+
+    updateWithdrawalWindow();
+
+  } catch (error) {
+    $("agentMessage").textContent =
+      "Unable to refresh your mining session information.";
+
+    showError(error.message);
+  }
+}
+
+function updateWithdrawalWindow() {
+  if (!agentApproved) return;
+
+  const button = $("withdrawButton");
+
+  if (!completedSession || !completedParticipation) {
+    $("agentActiveCount").textContent = "--";
+    $("agentActiveDetail").textContent = "--";
+    $("agentVerifiedDetail").textContent = "--";
+
+    $("withdrawalTimerDescription").textContent =
+      "No completed session found";
+
+    $("withdrawalCountdown").textContent = "--:--";
+    $("withdrawalStatus").textContent = "No session available";
+
+    $("withdrawalNotice").textContent =
+      "Your completed mining session balance will appear here after you mine.";
+
+    button.disabled = true;
+    button.textContent = "NO WITHDRAWAL AVAILABLE";
+    return;
+  }
+
+  const taps = Number(completedParticipation.taps || 0);
+  const coins = Number(completedParticipation.coins || 0);
+
+  $("agentCoins").textContent = formatNumber(coins);
+
+  if (taps <= 0 || coins <= 0) {
+    $("withdrawalTimerDescription").textContent =
+      "No withdrawable balance";
+
+    $("withdrawalCountdown").textContent = "--:--";
+    $("withdrawalStatus").textContent = "No balance";
+
+    $("withdrawalNotice").textContent =
+      "There are no G-Coins available to withdraw from this session.";
+
+    button.disabled = true;
+    button.textContent = "NO BALANCE AVAILABLE";
+    return;
+  }
+
+  const endsAt = new Date(completedSession.ends_at).getTime();
+  const deadline = endsAt + (5 * 60 * 1000);
+  const remaining = deadline - serverNow();
+
+  if (serverNow() < endsAt) {
+    $("withdrawalTimerDescription").textContent =
+      "Waiting for mining to end";
+
+    $("withdrawalCountdown").textContent = "--:--";
+    $("withdrawalStatus").textContent = "Not open";
+
+    button.disabled = true;
+    button.textContent = "WITHDRAWAL NOT OPEN";
+
+    return;
+  }
+
+  if (remaining <= 0) {
+    $("withdrawalTimerDescription").textContent =
+      "Withdrawal window closed";
+
+    $("withdrawalCountdown").textContent = "00:00";
+    $("withdrawalStatus").textContent = "Expired";
+
+    $("withdrawalNotice").textContent =
+      "The five-minute withdrawal window has ended. This session's unwithdrawn coins cannot be carried forward.";
+
+    button.disabled = true;
+    button.textContent = "WITHDRAWAL CLOSED";
+    return;
+  }
+
+  $("withdrawalTimerDescription").textContent =
+    "Time remaining to withdraw";
+
+  $("withdrawalCountdown").textContent =
+    formatCountdown(remaining);
+
+  $("withdrawalStatus").textContent =
+    "Window open";
+
+  $("withdrawalNotice").textContent =
+    "Your withdrawal is available only within this five-minute window and is subject to the 50% active-referral requirement.";
+
+  button.disabled = withdrawalBusy;
+  button.textContent = withdrawalBusy
+    ? "SUBMITTING..."
+    : "WITHDRAW SESSION G-COINS";
+}
+
+async function requestWithdrawal() {
+  if (
+    !agentApproved ||
+    !completedSession?.id ||
+    !completedParticipation ||
+    withdrawalBusy
+  ) return;
+
+  const endsAt = new Date(completedSession.ends_at).getTime();
+  const deadline = endsAt + (5 * 60 * 1000);
+
+  if (serverNow() < endsAt || serverNow() >= deadline) {
+    updateWithdrawalWindow();
+    return;
+  }
+
+  withdrawalBusy = true;
+  $("withdrawButton").disabled = true;
+  $("withdrawButton").textContent = "SUBMITTING...";
+
+  try {
+    const result = await request(
+      "agent-withdrawal",
+      "POST",
+      {
+        session_id: completedSession.id
+      }
+    );
+
+    const data = result.data || {};
+
+    $("withdrawalStatus").textContent =
+      data.withdrawal_status || "Pending";
+
+    $("withdrawalNotice").textContent =
+      `Withdrawal request submitted for ${formatNumber(data.withdrawal_amount)} G-Coins.`;
+
+    $("agentMessage").textContent =
+      data.message || "Your withdrawal request has been submitted.";
+
+    $("withdrawButton").textContent = "REQUEST SUBMITTED";
+    $("withdrawButton").disabled = true;
+
+    completedParticipation.withdrawal_status = "pending";
+
+  } catch (error) {
+    $("agentMessage").textContent = error.message;
+    showError(error.message);
+    updateWithdrawalWindow();
+
+  } finally {
+    withdrawalBusy = false;
+  }
+}
+
+function tick() {
+  if (agentApproved) {
+    updateWithdrawalWindow();
+  }
+}
+
+if (!token()) {
+  location.href = "login.html";
+} else {
+  loadAgentStatus();
+
+  setInterval(() => {
+    if (!refreshing) loadAgentStatus();
+  }, 30000);
+
+  setInterval(tick, 1000);
+}
+</script>
+
+</body>
+</html>

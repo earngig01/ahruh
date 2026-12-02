@@ -134,6 +134,23 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
   color:#1b2a3e;font-weight:bold;font-size:12px
 }
 .action:disabled {opacity:.5;cursor:not-allowed}
+.redirect-screen {
+  position:fixed;inset:0;z-index:100;
+  background:linear-gradient(145deg,#07182c,#123b63);
+  display:none;align-items:center;justify-content:center;
+  text-align:center;padding:25px
+}
+.redirect-screen.show {display:flex}
+.redirect-content {max-width:340px}
+.redirect-logo {font-size:28px;letter-spacing:5px;font-weight:900;color:var(--gold);margin-bottom:25px}
+.redirect-content h2 {font-size:23px;margin-bottom:12px}
+.redirect-content p {color:var(--muted);font-size:13px;line-height:1.7}
+.redirect-loader {
+  width:38px;height:38px;border:3px solid #ffffff25;
+  border-top-color:var(--gold);border-radius:50%;
+  margin:25px auto 0;animation:spin .8s linear infinite
+}
+@keyframes spin {to {transform:rotate(360deg)}}
 @media(max-height:760px) {
   main {padding-top:8px}
   .heading {margin:5px 0 10px}
@@ -151,6 +168,15 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
 <div class="background">
   <div class="glow one"></div>
   <div class="glow two"></div>
+</div>
+
+<div class="redirect-screen" id="redirectScreen">
+  <div class="redirect-content">
+    <div class="redirect-logo">AHRUH</div>
+    <h2 id="redirectTitle">Mining session completed</h2>
+    <p id="redirectMessage">Taking you to your next activity...</p>
+    <div class="redirect-loader"></div>
+  </div>
 </div>
 
 <header>
@@ -228,8 +254,10 @@ let activeSession = null;
 let participation = null;
 let miningEnabled = false;
 let actionBusy = false;
+let redirecting = false;
 let serverTimeOffset = 0;
 let lastStatusCheck = 0;
+let completedSessionId = null;
 
 const $ = id => document.getElementById(id);
 const token = () => localStorage.getItem("ahruh_token");
@@ -276,6 +304,38 @@ function countdownTo(dateValue) {
   return `${h}:${m}:${s}`;
 }
 
+/* Send members to their correct page at the end of mining. */
+function redirectAfterMining() {
+  if (redirecting) return;
+  redirecting = true;
+
+  setMiningAccess(false);
+  $("actionButton").disabled = true;
+
+  const isAgent = statusData?.is_agent === true ||
+    statusData?.registration?.is_agent === true;
+
+  if (isAgent) {
+    $("redirectTitle").textContent = "Mining session completed";
+    $("redirectMessage").textContent =
+      "Your mining session has ended. Taking you to your Agent withdrawal page.";
+    $("redirectScreen").classList.add("show");
+
+    setTimeout(() => {
+      location.replace("agents.html");
+    }, 1200);
+  } else {
+    $("redirectTitle").textContent = "Mining session completed";
+    $("redirectMessage").textContent =
+      "Your mining session has ended. Taking you to the Raffle Draw.";
+    $("redirectScreen").classList.add("show");
+
+    setTimeout(() => {
+      location.replace("raffle.html");
+    }, 1200);
+  }
+}
+
 async function apiRequest(endpoint, body = {}) {
   const currentToken = token();
 
@@ -300,7 +360,6 @@ async function apiRequest(endpoint, body = {}) {
   }
 
   const rawText = await response.text();
-
   let result;
 
   try {
@@ -455,6 +514,8 @@ async function refreshStatus() {
     return;
   }
 
+  if (redirecting) return;
+
   try {
     clearDiagnostic();
 
@@ -467,9 +528,20 @@ async function refreshStatus() {
     renderStatus(result);
     lastStatusCheck = Date.now();
 
-  } catch (error) {
-    setMiningAccess(false);
+    // If the member's active session has reached its end,
+    // stop mining and redirect according to Agent status.
+    if (
+      activeSession?.ends_at &&
+      serverNow() >= new Date(activeSession.ends_at).getTime()
+    ) {
+      completedSessionId = activeSession.id;
+      redirectAfterMining();
+    }
 
+  } catch (error) {
+    if (redirecting) return;
+
+    setMiningAccess(false);
     $("statusBadge").textContent = "CONNECTION";
     $("pageTitle").textContent = "Mining";
     $("sessionSubtitle").textContent = "Unable to confirm session";
@@ -477,9 +549,7 @@ async function refreshStatus() {
     $("instruction").textContent = "PLEASE WAIT";
 
     setButton("RETRY CONNECTION", false);
-
     setMessage("<strong>We could not confirm your mining status.</strong><br>The exact server error is displayed below.");
-
     showDiagnostic(error.message || "Unknown error");
     console.error("Mining status error:", error);
   }
@@ -565,7 +635,7 @@ particleStyle.textContent =
 document.head.appendChild(particleStyle);
 
 async function mineTap() {
-  if (!miningEnabled || !activeSession || !participation) return;
+  if (!miningEnabled || !activeSession || !participation || redirecting) return;
 
   const sessionId = activeSession.id;
   const tapId = createTapId();
@@ -624,18 +694,20 @@ async function mineTap() {
 }
 
 function updateCountdown() {
-  if (!statusData) return;
+  if (!statusData || redirecting) return;
 
   if (activeSession?.ends_at) {
+    const endTime = new Date(activeSession.ends_at).getTime();
     $("countdown").textContent = countdownTo(activeSession.ends_at);
 
-    if (serverNow() >= new Date(activeSession.ends_at).getTime()) {
+    if (serverNow() >= endTime) {
       setMiningAccess(false);
       $("instruction").textContent = "SESSION ENDED";
+      $("timerDescription").textContent = "Session completed";
 
-      if (Date.now() - lastStatusCheck > 3000) {
-        setMessage("<strong>Your mining session has ended.</strong><br>Refreshing your session status...");
-        refreshStatus();
+      if (!redirecting) {
+        completedSessionId = activeSession.id;
+        redirectAfterMining();
       }
     }
 

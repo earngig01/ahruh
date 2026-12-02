@@ -17,8 +17,12 @@
   --white:#fff;
   --muted:#9fb1c9;
   --line:rgba(255,255,255,.09);
+  --green:#40d99a;
+  --red:#ff8585;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   min-height:100vh;
   color:var(--white);
@@ -27,32 +31,47 @@ body{
     radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
     linear-gradient(150deg,#081a34,#061329 70%,#030a17);
 }
+
 button{font:inherit}
 .app{max-width:1150px;margin:auto;padding:17px 16px 40px}
+
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 2px 20px;border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 2px 20px;
+  border-bottom:1px solid var(--line);
 }
+
 .brand{font-size:27px;font-weight:950;letter-spacing:3px}
 .brand span{color:var(--gold)}
+
 .admin-profile{display:flex;align-items:center;gap:10px}
+
 .admin-avatar{
   width:39px;height:39px;border-radius:50%;
   display:grid;place-items:center;color:var(--gold-light);
   background:linear-gradient(145deg,#304967,#12243e);
-  border:1px solid rgba(232,184,78,.5);font-size:19px;
+  border:1px solid rgba(232,184,78,.5);
+  font-size:19px;
 }
+
 .admin-label{font-size:11px;font-weight:800}
 .admin-role{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
+
 .logout{
-  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);
-  color:#d9e5f3;border-radius:9px;padding:9px 11px;font-size:10px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.04);
+  color:#d9e5f3;border-radius:9px;
+  padding:9px 11px;font-size:10px;
   font-weight:800;cursor:pointer;margin-left:5px;
 }
+
 .welcome{padding:25px 2px 19px}
 .eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
 .welcome h1{font-size:25px;margin:9px 0 7px}
 .welcome p{font-size:12px;color:var(--muted);line-height:1.6}
+
 .statusbar{
   display:flex;align-items:center;gap:9px;flex-wrap:wrap;
   margin-top:17px;padding:11px 13px;border-radius:11px;
@@ -60,44 +79,46 @@ button{font:inherit}
   background:rgba(232,184,78,.055);
   color:#e7d5ad;font-size:10px;
 }
+
 .status-dot{
-  width:7px;height:7px;border-radius:50%;background:#e5ad43;
-  box-shadow:0 0 10px rgba(232,184,78,.7);
+  width:7px;height:7px;border-radius:50%;
+  background:#40d99a;box-shadow:0 0 10px rgba(64,217,154,.7);
 }
+
 .section-title{
   display:flex;align-items:center;justify-content:space-between;
   margin:24px 0 13px;
 }
 .section-title h2{font-size:14px}
 .section-title span{font-size:9px;color:var(--muted)}
+
 .overview{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;
 }
+
 .stat{
   min-height:102px;padding:15px 13px;border-radius:15px;
   background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
   border:1px solid var(--line);position:relative;overflow:hidden;
 }
-.stat:after{
-  content:"";position:absolute;width:75px;height:75px;border-radius:50%;
-  right:-32px;bottom:-40px;border:1px solid rgba(232,184,78,.12);
-  box-shadow:0 0 0 10px rgba(232,184,78,.025);
-}
+
 .stat-icon{font-size:18px;color:var(--gold-light)}
 .stat-value{font-size:23px;font-weight:900;margin-top:12px}
 .stat-label{font-size:9px;color:var(--muted);margin-top:5px}
+
 .modules{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
+
 .module{
   min-height:125px;text-align:left;padding:16px;
   border:1px solid var(--line);border-radius:16px;
   color:white;cursor:pointer;
   background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
-  transition:transform .2s,border-color .2s,background .2s;
+  transition:transform .2s,border-color .2s;
 }
+
 .module:hover{transform:translateY(-3px);border-color:rgba(232,184,78,.45)}
-.module:active{transform:scale(.98)}
 .module-icon{
   width:37px;height:37px;border-radius:11px;
   display:grid;place-items:center;font-size:18px;
@@ -109,6 +130,7 @@ button{font:inherit}
 .module h3{font-size:12px;margin-bottom:5px}
 .module p{font-size:9px;color:var(--muted);line-height:1.5}
 .module-arrow{float:right;color:var(--gold);font-size:15px}
+
 .notice{
   margin-top:23px;padding:16px;border-radius:14px;
   background:rgba(232,184,78,.055);
@@ -116,7 +138,143 @@ button{font:inherit}
 }
 .notice h3{font-size:11px;color:var(--gold-light);margin-bottom:7px}
 .notice p{font-size:10px;line-height:1.7;color:var(--muted)}
+
 .footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
+
+/* MANAGEMENT SCREENS */
+
+.screen{display:none}
+.screen.active{display:block}
+
+.back-button{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:white;border-radius:9px;
+  padding:10px 13px;font-size:10px;
+  font-weight:800;cursor:pointer;margin:22px 0 18px;
+}
+
+.screen-heading{margin-bottom:20px}
+.screen-heading .eyebrow{margin-bottom:8px}
+.screen-heading h1{font-size:23px;margin-bottom:7px}
+.screen-heading p{font-size:11px;color:var(--muted);line-height:1.6}
+
+.subsection-title{
+  font-size:12px;
+  color:var(--gold-light);
+  font-weight:900;
+  letter-spacing:.7px;
+  margin:24px 0 12px;
+}
+
+.payment-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.option-card{
+  display:flex;align-items:center;gap:13px;
+  width:100%;min-height:84px;
+  text-align:left;padding:15px;
+  border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+  color:white;cursor:pointer;
+}
+
+.option-card:hover{border-color:rgba(232,184,78,.5)}
+.option-icon{
+  width:39px;height:39px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:11px;background:rgba(232,184,78,.1);
+  color:var(--gold-light);font-size:19px;
+}
+.option-card h3{font-size:12px;margin-bottom:5px}
+.option-card p{font-size:9px;color:var(--muted);line-height:1.5}
+.option-arrow{margin-left:auto;color:var(--gold);font-size:18px}
+
+.session-list{display:flex;flex-direction:column;gap:9px}
+
+.session-row{
+  width:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  padding:14px;border-radius:12px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.97));
+  color:white;text-align:left;cursor:pointer;
+}
+
+.session-row:hover{border-color:rgba(232,184,78,.5)}
+
+.session-name{font-size:11px;font-weight:800}
+.session-date{font-size:9px;color:var(--muted);margin-top:5px}
+.session-summary{text-align:right;flex-shrink:0}
+.session-count{font-size:10px;color:#d9e5f3}
+.session-total{font-size:14px;color:var(--gold-light);font-weight:900;margin-top:5px}
+.session-arrow{color:var(--gold);font-size:19px;margin-left:4px}
+
+.empty-state{
+  padding:25px 15px;text-align:center;
+  border:1px dashed rgba(255,255,255,.15);
+  border-radius:12px;color:var(--muted);
+  font-size:11px;line-height:1.8;
+}
+
+.summary-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;margin-bottom:16px;
+}
+
+.summary-item{
+  padding:11px 9px;border-radius:10px;
+  background:rgba(232,184,78,.055);
+  border:1px solid rgba(232,184,78,.13);
+}
+.summary-item span{display:block;font-size:8px;color:var(--muted);margin-bottom:7px}
+.summary-item strong{font-size:13px;color:var(--gold-light)}
+
+.list-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+
+.payment-table{
+  width:100%;min-width:850px;border-collapse:collapse;
+  table-layout:auto;
+}
+
+.payment-table th{
+  text-align:left;padding:11px 8px;
+  font-size:9px;color:var(--gold-light);
+  background:#102746;white-space:nowrap;
+}
+
+.payment-table td{
+  padding:10px 8px;border-top:1px solid var(--line);
+  font-size:9px;color:#e3eaf3;white-space:nowrap;
+}
+
+.payment-table tr.is-paid td{background:rgba(64,217,154,.055)}
+.payment-table tr.is-paid td:first-child{border-left:2px solid var(--green)}
+
+.payment-status{
+  border:1px solid rgba(232,184,78,.4);
+  background:rgba(232,184,78,.08);
+  color:var(--gold-light);border-radius:6px;
+  padding:6px 8px;font-size:9px;font-weight:800;cursor:pointer;
+  min-width:62px;
+}
+
+.payment-status.paid{
+  color:#76edb7;border-color:rgba(64,217,154,.4);
+  background:rgba(64,217,154,.1);
+}
+
+.payment-status:disabled{opacity:.6;cursor:not-allowed}
+
+.status-note{
+  font-size:9px;color:var(--muted);line-height:1.7;
+  margin-top:12px;
+}
+
 .mobile-menu{
   display:none;position:fixed;inset:0;z-index:5;
   background:rgba(0,0,0,.65);
@@ -126,22 +284,21 @@ button{font:inherit}
   width:min(310px,85%);height:100%;padding:24px;
   background:#0c203c;border-right:1px solid rgba(232,184,78,.2);
 }
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.drawer button{
-  display:block;width:100%;padding:14px 12px;margin:6px 0;
-  text-align:left;border:1px solid var(--line);border-radius:10px;
-  background:rgba(255,255,255,.035);color:white;font-size:11px;
-}
-.close-drawer{width:auto!important;padding:8px 12px!important}
+
 @media(max-width:700px){
   .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:380px){
+@media(max-width:480px){
   .app{padding:12px}
+  .payment-options{grid-template-columns:1fr}
+  .welcome h1{font-size:22px}
+  .screen-heading h1{font-size:21px}
+  .summary-item strong{font-size:11px}
+}
+@media(max-width:360px){
   .modules{gap:8px}
   .module{padding:12px;min-height:120px}
-  .welcome h1{font-size:22px}
 }
 </style>
 </head>
@@ -150,30 +307,32 @@ button{font:inherit}
 
 <div class="app">
 
-  <header class="topbar">
-    <div class="brand">AHRU<span>H</span></div>
-
-    <div class="admin-profile">
-      <div class="admin-avatar">♛</div>
-      <div>
-        <div class="admin-label">SUPERVISOR</div>
-        <div class="admin-role">SYSTEM ADMIN</div>
-      </div>
-      <button class="logout" id="logoutButton">LOG OUT</button>
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="admin-profile">
+    <div class="admin-avatar">♛</div>
+    <div>
+      <div class="admin-label">SUPERVISOR</div>
+      <div class="admin-role">SYSTEM ADMIN</div>
     </div>
-  </header>
+    <button class="logout" id="logoutButton">LOG OUT</button>
+  </div>
+</header>
 
-  <section class="welcome">
+<!-- MAIN DASHBOARD -->
+
+<section id="homeScreen" class="screen active">
+
+  <div class="welcome">
     <div class="eyebrow">ADMINISTRATION CENTRE</div>
     <h1>Welcome, Supervisor</h1>
     <p>Manage and monitor the AHRUH platform from one control centre.</p>
-
     <div class="statusbar">
       <span class="status-dot"></span>
       <span>Admin session active</span>
       <span id="clock" style="margin-left:auto">Loading time...</span>
     </div>
-  </section>
+  </div>
 
   <div class="section-title">
     <h2>Platform Overview</h2>
@@ -186,23 +345,20 @@ button{font:inherit}
       <div class="stat-value">—</div>
       <div class="stat-label">Total Members</div>
     </div>
-
     <div class="stat">
       <div class="stat-icon">◈</div>
       <div class="stat-value">—</div>
       <div class="stat-label">Mining Participants</div>
     </div>
-
     <div class="stat">
       <div class="stat-icon">♛</div>
       <div class="stat-value">—</div>
       <div class="stat-label">Approved Agents</div>
     </div>
-
     <div class="stat">
       <div class="stat-icon">₦</div>
       <div class="stat-value">—</div>
-      <div class="stat-label">Payments Received</div>
+      <div class="stat-label">Total Income</div>
     </div>
   </section>
 
@@ -212,113 +368,296 @@ button{font:inherit}
   </div>
 
   <section class="modules">
-
-    <button class="module" data-module="members">
+    <button class="module" data-module="Members">
       <div class="module-icon">♙</div>
       <span class="module-arrow">›</span>
       <h3>Members</h3>
       <p>View and manage registered members.</p>
     </button>
 
-    <button class="module" data-module="mining">
+    <button class="module" data-module="Mining Control">
       <div class="module-icon">◈</div>
       <span class="module-arrow">›</span>
       <h3>Mining Control</h3>
       <p>Manage launch, mining days and sessions.</p>
     </button>
 
-    <button class="module" data-module="agents">
+    <button class="module" data-module="Agents">
       <div class="module-icon">♛</div>
       <span class="module-arrow">›</span>
       <h3>Agents</h3>
       <p>Review applications and manage Agents.</p>
     </button>
 
-    <button class="module" data-module="raffle">
+    <button class="module" data-module="Raffle Draw">
       <div class="module-icon">🎟</div>
       <span class="module-arrow">›</span>
       <h3>Raffle Draw</h3>
-      <p>View entries, draws and winners.</p>
+      <p>View raffle entries, draws and winners.</p>
     </button>
 
-    <button class="module" data-module="competitions">
+    <button class="module" data-module="Competitions">
       <div class="module-icon">🏆</div>
       <span class="module-arrow">›</span>
       <h3>Competitions</h3>
-      <p>Create and manage platform competitions.</p>
+      <p>Create and manage competitions.</p>
     </button>
 
-    <button class="module" data-module="gifts">
+    <button class="module" data-module="Gift Draw">
       <div class="module-icon">🎁</div>
       <span class="module-arrow">›</span>
       <h3>Gift Draw</h3>
       <p>Publish gifts and manage member claims.</p>
     </button>
 
-    <button class="module" data-module="referrals">
+    <button class="module" data-module="Referrals">
       <div class="module-icon">♧</div>
       <span class="module-arrow">›</span>
       <h3>Referrals</h3>
       <p>Monitor verified referrals and activity.</p>
     </button>
 
-    <button class="module" data-module="payments">
+    <button class="module" data-module="Payment Management">
       <div class="module-icon">₦</div>
       <span class="module-arrow">›</span>
-      <h3>Payments</h3>
-      <p>Review registration and mining payments.</p>
+      <h3>Payment Management</h3>
+      <p>Registration income, mining payments and withdrawals.</p>
     </button>
 
-    <button class="module" data-module="settings">
+    <button class="module" data-module="Platform Settings">
       <div class="module-icon">⚙</div>
       <span class="module-arrow">›</span>
       <h3>Platform Settings</h3>
       <p>Manage platform-wide settings.</p>
     </button>
-
   </section>
 
   <section class="notice">
     <h3>Administrator Control</h3>
     <p>
-      This dashboard is the central navigation area for AHRUH.
-      Management modules will be connected to their secure backend
-      operations individually. No member or payment records are
-      changed from this overview screen.
+      Management modules will be connected to secure backend
+      operations individually. No member or payment records
+      are changed from this overview screen.
     </p>
   </section>
+</section>
 
-  <footer class="footer">
-    AHRUH ADMINISTRATION · SECURE CONTROL CENTRE
-  </footer>
+<!-- PAYMENT MANAGEMENT -->
 
-</div>
+<section id="paymentHomeScreen" class="screen">
+  <button class="back-button" data-back="homeScreen">← Back to Dashboard</button>
 
-<div class="mobile-menu" id="drawer">
-  <div class="drawer">
-    <div class="drawer-head">
-      <div class="brand">AHRU<span>H</span></div>
-      <button class="close-drawer" id="closeDrawer">CLOSE</button>
-    </div>
-    <button data-module="members">Members</button>
-    <button data-module="mining">Mining Control</button>
-    <button data-module="agents">Agents</button>
-    <button data-module="raffle">Raffle Draw</button>
-    <button data-module="competitions">Competitions</button>
-    <button data-module="gifts">Gift Draw</button>
-    <button data-module="referrals">Referrals</button>
-    <button data-module="payments">Payments</button>
-    <button data-module="settings">Platform Settings</button>
+  <div class="screen-heading">
+    <div class="eyebrow">FINANCIAL CONTROL</div>
+    <h1>Payment Management</h1>
+    <p>Manage registration income, mining session payments and withdrawals separately.</p>
   </div>
+
+  <div class="subsection-title">INCOME</div>
+
+  <div class="payment-options">
+    <button class="option-card" data-screen="registrationScreen">
+      <div class="option-icon">♙</div>
+      <div>
+        <h3>Registration Payments</h3>
+        <p>Registration payment records and total fees received.</p>
+      </div>
+      <span class="option-arrow">›</span>
+    </button>
+
+    <button class="option-card" data-screen="miningPaymentsScreen">
+      <div class="option-icon">◈</div>
+      <div>
+        <h3>Mining Session Payments</h3>
+        <p>Payments received for each mining session.</p>
+      </div>
+      <span class="option-arrow">›</span>
+    </button>
+  </div>
+
+  <div class="subsection-title">WITHDRAWALS</div>
+
+  <div class="payment-options">
+    <button class="option-card" data-screen="raffleSessionsScreen">
+      <div class="option-icon">🎟</div>
+      <div>
+        <h3>Raffle Payments</h3>
+        <p>Raffle winner withdrawal records.</p>
+      </div>
+      <span class="option-arrow">›</span>
+    </button>
+
+    <button class="option-card" data-screen="agentSessionsScreen">
+      <div class="option-icon">♛</div>
+      <div>
+        <h3>Agent Payments</h3>
+        <p>Approved Agent withdrawal records.</p>
+      </div>
+      <span class="option-arrow">›</span>
+    </button>
+  </div>
+</section>
+
+<!-- REGISTRATION PAYMENTS -->
+
+<section id="registrationScreen" class="screen">
+  <button class="back-button" data-back="paymentHomeScreen">← Back to Payment Management</button>
+  <div class="screen-heading">
+    <div class="eyebrow">INCOME RECORDS</div>
+    <h1>Registration Payments</h1>
+    <p>Registration fee collections and successful member payments.</p>
+  </div>
+  <div class="summary-strip">
+    <div class="summary-item"><span>Successful payments</span><strong>—</strong></div>
+    <div class="summary-item"><span>Registration fee</span><strong>₦500</strong></div>
+    <div class="summary-item"><span>Total received</span><strong>—</strong></div>
+  </div>
+  <div class="empty-state">Registration payment records will appear here when the payment data connection is added.</div>
+</section>
+
+<!-- MINING PAYMENT SESSIONS -->
+
+<section id="miningPaymentsScreen" class="screen">
+  <button class="back-button" data-back="paymentHomeScreen">← Back to Payment Management</button>
+  <div class="screen-heading">
+    <div class="eyebrow">MINING INCOME</div>
+    <h1>Mining Session Payments</h1>
+    <p>Each mining session will have its own participant and payment summary.</p>
+  </div>
+  <div class="session-list">
+    <div class="empty-state">Mining session payment records will appear here when connected to the payment database.</div>
+  </div>
+</section>
+
+<!-- RAFFLE SESSION LIST -->
+
+<section id="raffleSessionsScreen" class="screen">
+  <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
+  <div class="screen-heading">
+    <div class="eyebrow">RAFFLE PAYOUTS</div>
+    <h1>Raffle Payments</h1>
+    <p>Choose a mining session to view its selected winners and payment records.</p>
+  </div>
+  <div id="raffleSessionList" class="session-list">
+    <div class="empty-state">Raffle withdrawal session records will appear here when connected to the raffle winners database.</div>
+  </div>
+</section>
+
+<!-- AGENT SESSION LIST -->
+
+<section id="agentSessionsScreen" class="screen">
+  <button class="back-button" data-back="paymentHomeScreen">← Back to Withdrawals</button>
+  <div class="screen-heading">
+    <div class="eyebrow">AGENT PAYOUTS</div>
+    <h1>Agent Payments</h1>
+    <p>Choose a mining session to view Agent withdrawal requests and payment records.</p>
+  </div>
+  <div id="agentSessionList" class="session-list">
+    <div class="empty-state">Agent withdrawal session records will appear here when connected to the Agent withdrawal database.</div>
+  </div>
+</section>
+
+<!-- INDIVIDUAL WITHDRAWAL DETAILS -->
+
+<section id="withdrawalDetailsScreen" class="screen">
+  <button class="back-button" id="withdrawalBackButton">← Back to Sessions</button>
+
+  <div class="screen-heading">
+    <div class="eyebrow" id="withdrawalTypeLabel">WITHDRAWAL RECORDS</div>
+    <h1 id="withdrawalSessionTitle">Session Payments</h1>
+    <p id="withdrawalSessionSubtitle">Individual payment records for this session.</p>
+  </div>
+
+  <div class="summary-strip">
+    <div class="summary-item"><span>Recipients</span><strong id="detailRecipients">—</strong></div>
+    <div class="summary-item"><span>Paid</span><strong id="detailPaid">—</strong></div>
+    <div class="summary-item"><span>Outstanding</span><strong id="detailOutstanding">—</strong></div>
+  </div>
+
+  <div class="list-scroll">
+    <table class="payment-table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Platform ID</th>
+          <th>Member name</th>
+          <th>Bank name</th>
+          <th>Account number</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="withdrawalRows">
+        <tr>
+          <td colspan="7">Payment details will appear here when connected to the database.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="status-note">
+    After completing a bank transfer, mark that member's row as Paid.
+    The payment status and administrator action will be saved in the backend
+    when payment management is connected.
+  </p>
+</section>
+
+<div class="footer">AHRUH ADMINISTRATION · SECURE CONTROL CENTRE</div>
+
 </div>
 
 <script>
+/*
+  AHRUH ADMIN DASHBOARD
+
+  Payment records and payment status changes are intentionally
+  not simulated. They will be connected to authenticated
+  Supabase Edge Functions in the next development step.
+*/
+
 const token = sessionStorage.getItem("ahruh_admin_token");
 const username = sessionStorage.getItem("ahruh_admin_username");
 
 if (!token || username !== "supervisor") {
   window.location.replace("admin-login.html");
 }
+
+const screens = document.querySelectorAll(".screen");
+
+function showScreen(screenId) {
+  screens.forEach(screen => screen.classList.remove("active"));
+
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => {
+    showScreen(button.dataset.back);
+  });
+});
+
+document.querySelectorAll("[data-screen]").forEach(button => {
+  button.addEventListener("click", () => {
+    showScreen(button.dataset.screen);
+  });
+});
+
+document.querySelectorAll(".module").forEach(button => {
+  button.addEventListener("click", () => {
+    const module = button.dataset.module;
+
+    if (module === "Payment Management") {
+      showScreen("paymentHomeScreen");
+      return;
+    }
+
+    alert(module + " management will be built and connected in its own development step.");
+  });
+});
 
 document.getElementById("logoutButton").addEventListener("click", () => {
   sessionStorage.removeItem("ahruh_admin_token");
@@ -329,34 +668,25 @@ document.getElementById("logoutButton").addEventListener("click", () => {
 function updateClock() {
   document.getElementById("clock").textContent =
     new Intl.DateTimeFormat("en-NG", {
-      timeZone: "Africa/Lagos",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
+      timeZone:"Africa/Lagos",
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hour12:true
     }).format(new Date()) + " WAT";
 }
 
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 
-const drawer = document.getElementById("drawer");
+/*
+  Individual withdrawal rows will be rendered from real
+  database records after the secure payout endpoints are ready.
 
-document.querySelectorAll("[data-module]").forEach(button => {
-  button.addEventListener("click", () => {
-    const module = button.dataset.module;
-    drawer.classList.remove("open");
-
-    alert(
-      module.charAt(0).toUpperCase() + module.slice(1) +
-      " management will be connected in its own development step."
-    );
-  });
-});
-
-document.getElementById("closeDrawer").addEventListener("click", () => {
-  drawer.classList.remove("open");
-});
+  The payment status control must never be treated as proof
+  that a bank transfer occurred. Admin confirms the transfer
+  before marking the record as paid.
+*/
 </script>
 
 </body>

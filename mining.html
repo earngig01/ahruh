@@ -103,7 +103,6 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
   68% {transform:rotate(15deg) translate(-9px,12px)}
   75% {transform:rotate(-35deg)}
 }
-.mine-button:active .coin {transform:scale(.91)}
 .tap-help {color:var(--muted);font-size:10px;margin-top:12px}
 .conversion {
   display:flex;align-items:center;justify-content:space-around;
@@ -121,8 +120,14 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
 .schedule-row {display:flex;justify-content:space-between;padding:6px 0;font-size:10px}
 .schedule-row span {color:var(--muted)}
 .schedule-row strong {color:var(--gold2)}
-.message {text-align:center;margin-top:11px;font-size:11px;color:var(--muted);line-height:1.5;min-height:35px}
+.message {text-align:center;margin-top:11px;font-size:11px;color:var(--muted);line-height:1.5;min-height:35px;overflow-wrap:anywhere}
 .message strong {color:var(--gold2)}
+.diagnostic {
+  display:none;text-align:left;margin-top:10px;padding:11px;
+  border:1px solid #ff777755;border-radius:10px;
+  background:#6b151522;color:#ffd0d0;font-size:10px;
+  line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap
+}
 .action {
   width:100%;padding:13px;margin-top:8px;border:0;border-radius:11px;
   background:linear-gradient(110deg,#ffe5a1,#eeb33e);
@@ -186,12 +191,10 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
     <div class="instruction" id="instruction">TAP TO MINE</div>
     <button class="mine-button" id="mineButton" onclick="mineTap()" aria-label="Tap to mine" disabled>
       <div class="ring"></div>
-      <div class="machine">
-        <div class="coin">G</div>
-      </div>
+      <div class="machine"><div class="coin">G</div></div>
       <div class="pickaxe">⚒️</div>
     </button>
-    <div class="tap-help" id="tapHelp">Connect to your mining session to begin</div>
+    <div class="tap-help" id="tapHelp">Connecting to mining server...</div>
   </section>
 
   <section class="conversion">
@@ -213,6 +216,7 @@ main {max-width:450px;margin:auto;padding:12px 16px 20px}
   </section>
 
   <div class="message" id="message">Checking mining availability...</div>
+  <div class="diagnostic" id="diagnostic"></div>
   <button class="action" id="actionButton" onclick="handleAction()" disabled>PLEASE WAIT</button>
 </main>
 
@@ -224,7 +228,6 @@ let activeSession = null;
 let participation = null;
 let miningEnabled = false;
 let actionBusy = false;
-let tapRequests = 0;
 let serverTimeOffset = 0;
 let lastStatusCheck = 0;
 
@@ -237,6 +240,17 @@ function goBack() {
 
 function setMessage(html) {
   $("message").innerHTML = html;
+}
+
+function showDiagnostic(text) {
+  const box = $("diagnostic");
+  box.style.display = "block";
+  box.textContent = text;
+}
+
+function clearDiagnostic() {
+  $("diagnostic").style.display = "none";
+  $("diagnostic").textContent = "";
 }
 
 function setButton(text, disabled) {
@@ -270,38 +284,50 @@ async function apiRequest(endpoint, body = {}) {
     throw new Error("Please log in again.");
   }
 
-  const response = await fetch(`${API}/${endpoint}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${currentToken}`
-    },
-    body: JSON.stringify(body)
-  });
+  let response;
+
+  try {
+    response = await fetch(`${API}/${endpoint}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${currentToken}`
+      },
+      body: JSON.stringify(body)
+    });
+  } catch (error) {
+    throw new Error("Network connection failed: " + (error.message || "Please check your internet connection."));
+  }
+
+  const rawText = await response.text();
 
   let result;
+
   try {
-    result = await response.json();
+    result = rawText ? JSON.parse(rawText) : {};
   } catch {
-    throw new Error("The server returned an unreadable response.");
+    throw new Error(
+      `Server returned HTTP ${response.status} with a non-JSON response: ${rawText.slice(0, 500)}`
+    );
   }
 
   if (!response.ok || result.success === false) {
-    throw new Error(result.error || result.message || "The request could not be completed.");
+    const diagnostic = result.diagnostic
+      ? JSON.stringify(result.diagnostic)
+      : "";
+
+    const details =
+      (result.diagnostic_stage ? " | Stage: " + result.diagnostic_stage : "") +
+      (diagnostic ? " | Details: " + diagnostic : "");
+
+    throw new Error(
+      `HTTP ${response.status}: ` +
+      (result.message || result.error || "The request could not be completed.") +
+      details
+    );
   }
 
   return result;
-}
-
-function showError(error) {
-  console.error(error);
-  setMessage(`<strong>Unable to complete that request.</strong><br>${escapeHtml(error.message || "Please try again.")}`);
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
 }
 
 function renderCounters(data) {
@@ -330,17 +356,18 @@ function renderStatus(data) {
   }
 
   const settings = data.settings || data;
-  const launched = settings.launched === true ||
-    (settings.launch_enabled === true && settings.launch_at && serverNow() >= new Date(settings.launch_at).getTime());
+  const launched = data.launched === true ||
+    (settings.launch_enabled === true &&
+      settings.launch_at &&
+      serverNow() >= new Date(settings.launch_at).getTime());
 
-  const dailyEnabled = settings.daily_mining_enabled !== false;
+  const dailyEnabled = settings.daily_mining_enabled === true;
   const sessionIsOpen = Boolean(activeSession);
   const joined = Boolean(participation);
   const paymentOkay = joined &&
     ["paid", "not_required"].includes(participation.payment_status);
 
-  if (participation) renderCounters(participation);
-  else renderCounters(null);
+  renderCounters(participation);
 
   if (!launched) {
     setMiningAccess(false);
@@ -371,7 +398,6 @@ function renderStatus(data) {
   }
 
   if (sessionIsOpen) {
-    const end = activeSession.ends_at;
     const sessionNumber = Number(activeSession.session_number);
     const sessionName = sessionNumber === 1 ? "Morning session" : "Afternoon session";
 
@@ -380,7 +406,7 @@ function renderStatus(data) {
     $("sessionSubtitle").textContent = sessionName;
     $("timerLabel").textContent = "TIME REMAINING";
     $("timerDescription").textContent = sessionName;
-    $("countdown").textContent = countdownTo(end);
+    $("countdown").textContent = countdownTo(activeSession.ends_at);
 
     if (joined && paymentOkay) {
       setMiningAccess(true);
@@ -399,7 +425,8 @@ function renderStatus(data) {
   setMiningAccess(false);
 
   const next = data.next_session || null;
-  if (next && next.starts_at) {
+
+  if (next?.starts_at) {
     $("statusBadge").textContent = "SESSION CLOSED";
     $("pageTitle").textContent = "Mining is Closed";
     $("sessionSubtitle").textContent = "Your next session is scheduled";
@@ -418,6 +445,7 @@ function renderStatus(data) {
     $("instruction").textContent = "COME BACK SOON";
     setMessage("<strong>Mining is currently closed.</strong><br>Please check again during the scheduled mining hours.");
   }
+
   setButton("MINING UNAVAILABLE", true);
 }
 
@@ -428,20 +456,32 @@ async function refreshStatus() {
   }
 
   try {
+    clearDiagnostic();
+
     const result = await apiRequest("mining-status");
-    if (!result.success) throw new Error(result.error || "Could not load mining status.");
+
+    if (!result.success) {
+      throw new Error(result.message || "Could not load mining status.");
+    }
+
     renderStatus(result);
     lastStatusCheck = Date.now();
+
   } catch (error) {
     setMiningAccess(false);
+
     $("statusBadge").textContent = "CONNECTION";
     $("pageTitle").textContent = "Mining";
     $("sessionSubtitle").textContent = "Unable to confirm session";
     $("timerDescription").textContent = "Connection problem";
     $("instruction").textContent = "PLEASE WAIT";
+
     setButton("RETRY CONNECTION", false);
-    setMessage("<strong>We could not confirm your mining status.</strong><br>Your mining access is paused until the server responds.");
-    console.error(error);
+
+    setMessage("<strong>We could not confirm your mining status.</strong><br>The exact server error is displayed below.");
+
+    showDiagnostic(error.message || "Unknown error");
+    console.error("Mining status error:", error);
   }
 }
 
@@ -468,7 +508,7 @@ async function handleAction() {
     });
 
     if (result.checkout_url) {
-      setMessage("<strong>Continue to secure payment.</strong><br>Complete payment on the Flutterwave page to join this session.");
+      setMessage("<strong>Continue to secure payment.</strong><br>Complete payment on Flutterwave to join this session.");
       location.assign(result.checkout_url);
       return;
     }
@@ -477,14 +517,17 @@ async function handleAction() {
       setMessage("<strong>Your session has been joined.</strong><br>Loading your mining access...");
       await refreshStatus();
     } else {
-      throw new Error(result.error || "Could not join this session.");
+      throw new Error(result.message || "Could not join this session.");
     }
+
   } catch (error) {
-    showError(error);
+    showDiagnostic(error.message);
+    setMessage("<strong>We could not complete your request.</strong><br>See the details below.");
+    console.error("Mining join error:", error);
     await refreshStatus();
+
   } finally {
     actionBusy = false;
-    $("actionButton").disabled = !activeSession || Boolean(participation);
     if (!miningEnabled && activeSession && !participation) {
       $("actionButton").disabled = false;
       $("actionButton").textContent = "JOIN MINING SESSION";
@@ -494,6 +537,7 @@ async function handleAction() {
 
 function createTapId() {
   if (crypto.randomUUID) return crypto.randomUUID();
+
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, char => {
     const random = Math.random() * 16 | 0;
     return (char === "x" ? random : (random & 3 | 8)).toString(16);
@@ -506,9 +550,11 @@ function particle(text) {
   el.style.cssText =
     "position:fixed;z-index:20;pointer-events:none;color:#ffe5a1;" +
     "font-size:17px;font-weight:bold;animation:particleMove .8s forwards;";
+
   const rect = $("mineButton").getBoundingClientRect();
   el.style.left = (rect.left + rect.width / 2) + "px";
   el.style.top = (rect.top + rect.height / 2) + "px";
+
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 850);
 }
@@ -524,11 +570,11 @@ async function mineTap() {
   const sessionId = activeSession.id;
   const tapId = createTapId();
 
-  tapRequests++;
   $("mineButton").animate(
     [{transform:"scale(1)"},{transform:"scale(.94)"},{transform:"scale(1)"}],
     {duration:140}
   );
+
   particle("+1");
 
   try {
@@ -538,43 +584,61 @@ async function mineTap() {
     });
 
     const data = result.data || result;
+
     if (data.success === false) {
-      throw new Error(data.error || "This tap was not recorded.");
+      throw new Error(data.error || data.message || "This tap was not recorded.");
     }
 
-    if (activeSession && activeSession.id === sessionId) {
+    if (activeSession?.id === sessionId) {
       const confirmedTaps = Number(data.total_taps ?? data.taps ?? 0);
-      const confirmedCoins = Number(data.total_coins ?? data.coins ?? Math.floor(confirmedTaps / 5));
+      const confirmedCoins = Number(
+        data.total_coins ?? data.coins ?? Math.floor(confirmedTaps / 5)
+      );
 
-      const displayedTaps = Number($("tapCount").textContent.replace(/,/g, "")) || 0;
-      const displayedCoins = Number($("coinCount").textContent.replace(/,/g, "")) || 0;
+      const displayedTaps =
+        Number($("tapCount").textContent.replace(/,/g, "")) || 0;
 
-      $("tapCount").textContent = formatNumber(Math.max(displayedTaps, confirmedTaps));
-      $("coinCount").textContent = formatNumber(Math.max(displayedCoins, confirmedCoins));
+      const displayedCoins =
+        Number($("coinCount").textContent.replace(/,/g, "")) || 0;
+
+      $("tapCount").textContent =
+        formatNumber(Math.max(displayedTaps, confirmedTaps));
+
+      $("coinCount").textContent =
+        formatNumber(Math.max(displayedCoins, confirmedCoins));
 
       if (confirmedTaps > 0 && confirmedTaps % 5 === 0) {
         particle("+1 G-COIN");
       }
+
+      clearDiagnostic();
     }
+
   } catch (error) {
-    console.error(error);
-    setMessage("<strong>A tap could not be confirmed.</strong><br>Checking your saved session balance. Please keep this page open.");
+    console.error("Mining tap error:", error);
+    setMiningAccess(false);
+    setMessage("<strong>A tap could not be confirmed.</strong><br>Checking your saved session balance.");
+    showDiagnostic(error.message || "Unknown tap error");
     await refreshStatus();
-  } finally {
-    tapRequests = Math.max(0, tapRequests - 1);
   }
 }
 
 function updateCountdown() {
   if (!statusData) return;
+
   if (activeSession?.ends_at) {
     $("countdown").textContent = countdownTo(activeSession.ends_at);
+
     if (serverNow() >= new Date(activeSession.ends_at).getTime()) {
       setMiningAccess(false);
       $("instruction").textContent = "SESSION ENDED";
-      setMessage("<strong>Your mining session has ended.</strong><br>Refreshing your session status...");
-      if (Date.now() - lastStatusCheck > 3000) refreshStatus();
+
+      if (Date.now() - lastStatusCheck > 3000) {
+        setMessage("<strong>Your mining session has ended.</strong><br>Refreshing your session status...");
+        refreshStatus();
+      }
     }
+
   } else if (statusData.next_session?.starts_at) {
     $("countdown").textContent = countdownTo(statusData.next_session.starts_at);
   }

@@ -251,6 +251,26 @@ button{font:inherit;cursor:pointer}
   background:rgba(64,217,154,.1);
 }
 
+.mark-paid-btn {
+  display:inline-block;
+  margin-top:7px;
+  padding:7px 9px;
+  border:1px solid rgba(64,217,154,.45);
+  border-radius:6px;
+  background:rgba(64,217,154,.12);
+  color:#76edb7;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+.mark-paid-btn:hover {
+  background:rgba(64,217,154,.22);
+}
+.mark-paid-btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
 .status-note{font-size:9px;color:var(--muted);line-height:1.7;margin-top:12px}
 .footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
 
@@ -346,7 +366,7 @@ button{font:inherit;cursor:pointer}
 
   <section class="notice">
     <h3>Administrator Control</h3>
-    <p>Financial summaries are retrieved from the secure payment records service. Payment status changes will require a separate administrator action.</p>
+    <p>Financial summaries are retrieved from the secure payment records service. Agent payment status can be updated after the actual bank transfer has been completed.</p>
   </section>
 </section>
 
@@ -448,7 +468,7 @@ button{font:inherit;cursor:pointer}
           <th>Account name</th>
           <th>Account number</th>
           <th>Amount</th>
-          <th>Status</th>
+          <th>Status / Action</th>
         </tr>
       </thead>
       <tbody id="withdrawalRows">
@@ -468,6 +488,9 @@ button{font:inherit;cursor:pointer}
 <script>
 const ADMIN_API =
   "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-payment-records";
+
+const MARK_AGENT_PAID_API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-mark-agent-paid";
 
 const token = sessionStorage.getItem("ahruh_admin_token");
 const username = sessionStorage.getItem("ahruh_admin_username");
@@ -733,11 +756,63 @@ async function loadRaffleDetails(drawId) {
     });
 
     document.getElementById("detailStatusNote").textContent =
-      "Raffle payout statuses are displayed from saved records. Paid status will only change after an authorized Admin action.";
+      "Raffle payout statuses are displayed from saved records. Agent payment confirmation is available separately.";
 
   } catch(error) {
     showDetailMessage(error.message || "Unable to load raffle winner records.");
     updateDetailSummary("—","—","—");
+  }
+}
+
+async function markAgentPaid(participationId,button) {
+  if (!participationId) {
+    alert("This Agent withdrawal record is missing its participation ID.");
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Have you completed the bank transfer to this Agent?\n\n" +
+    "Only confirm if the money has actually been transferred."
+  );
+
+  if (!confirmed) return;
+
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "UPDATING...";
+
+  try {
+    const response = await fetch(MARK_AGENT_PAID_API, {
+      method:"POST",
+      headers:{
+        "Authorization":`Bearer ${token}`,
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        participation_id:participationId
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to update this Agent payment."
+      );
+    }
+
+    alert("Agent payment successfully marked as PAID.");
+
+    const sessionId =
+      sessionStorage.getItem("ahruh_selected_payment_session");
+
+    await loadAgentDetails(sessionId);
+    await loadAgentSessions();
+
+  } catch(error) {
+    alert(error.message || "Payment update failed.");
+    button.disabled = false;
+    button.textContent = originalText;
   }
 }
 
@@ -756,7 +831,7 @@ async function loadAgentDetails(sessionId) {
       <th>Account name</th>
       <th>Account number</th>
       <th>Amount</th>
-      <th>Status</th>
+      <th>Status / Action</th>
     </tr>
   `;
 
@@ -794,13 +869,40 @@ async function loadAgentDetails(sessionId) {
       addCell(tr,agent.account_name);
       addCell(tr,agent.account_number);
       addCell(tr,money(agent.amount));
-      addPayoutStatus(tr,agent.payout_status);
 
+      const statusCell = document.createElement("td");
+      const paid = agent.payout_status === "paid";
+
+      const statusLabel = document.createElement("span");
+      statusLabel.className = paid
+        ? "payment-status paid"
+        : "payment-status";
+
+      statusLabel.textContent = paid ? "PAID" : "PENDING";
+      statusCell.appendChild(statusLabel);
+
+      if (paid) {
+        tr.classList.add("is-paid");
+      } else {
+        const payButton = document.createElement("button");
+        payButton.type = "button";
+        payButton.className = "mark-paid-btn";
+        payButton.textContent = "MARK AS PAID";
+
+        payButton.addEventListener("click",() => {
+          markAgentPaid(agent.participation_id,payButton);
+        });
+
+        statusCell.appendChild(document.createElement("br"));
+        statusCell.appendChild(payButton);
+      }
+
+      tr.appendChild(statusCell);
       rows.appendChild(tr);
     });
 
     document.getElementById("detailStatusNote").textContent =
-      `Total requested: ${money(result.total_requested)}. Total paid: ${money(result.total_paid)}. Outstanding: ${money(result.total_outstanding)}. Status is read-only until the secure payment update function is connected.`;
+      `Total requested: ${money(result.total_requested)}. Total paid: ${money(result.total_paid)}. Outstanding: ${money(result.total_outstanding)}. Use MARK AS PAID only after completing the actual bank transfer.`;
 
   } catch(error) {
     showDetailMessage(error.message || "Unable to load Agent withdrawal records.");

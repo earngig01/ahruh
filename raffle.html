@@ -9,178 +9,308 @@
 
 <style>
 :root {
-  --navy: #071a35;
-  --navy2: #102b50;
-  --gold: #e9b949;
-  --gold2: #ffd978;
-  --white: #ffffff;
-  --muted: #aebbd0;
-  --green: #39d99a;
-  --red: #ff7777;
+  --navy:#071a35;
+  --gold:#e9bd55;
+  --gold-light:#ffe19a;
+  --white:#fff;
+  --muted:#a9bbd0;
+  --green:#43d6a0;
 }
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
+
 body {
-  margin: 0;
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
   background:
-    radial-gradient(circle at 50% 25%, #193b65 0%, transparent 45%),
-    linear-gradient(160deg, #06152c, #102c50 65%, #071a35);
-  color: var(--white);
-  font-family: Arial, sans-serif;
+    radial-gradient(ellipse at 50% 45%,#16416a 0%,transparent 55%),
+    linear-gradient(145deg,#07182f,#10365c 55%,#07182f);
 }
+
 .page {
-  width: 100%;
-  max-width: 480px;
-  margin: auto;
-  min-height: 100vh;
-  padding: 20px 18px 35px;
+  max-width:580px;
+  min-height:100vh;
+  margin:auto;
+  padding:18px 18px 35px;
+  overflow:hidden;
 }
+
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
 }
+
 .logo {
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:4px;
 }
+
 .back {
-  color: white;
-  text-decoration: none;
-  border: 1px solid #ffffff35;
-  padding: 9px 13px;
-  border-radius: 10px;
-  font-size: 13px;
+  color:white;
+  text-decoration:none;
+  border:1px solid #ffffff30;
+  background:#ffffff08;
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:13px;
 }
-.heading { text-align: center; }
-.heading h1 {
-  font-size: 29px;
-  margin: 12px 0 7px;
+
+.intro { text-align:center; }
+
+.eyebrow {
+  color:var(--gold-light);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
-.heading p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0;
+
+h1 {
+  font-size:27px;
+  margin:10px 0 7px;
 }
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 auto;
+  max-width:360px;
+}
+
+.coin-area {
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:5px 0;
+}
+
+.coin-halo {
+  position:absolute;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  border:1px solid #e9bd5540;
+  box-shadow:0 0 35px #e9bd5512;
+}
+
+.coin-halo:before,
+.coin-halo:after {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #e9bd552b;
+  border-radius:50%;
+}
+
+.coin-halo:after { inset:27px; }
+
 .coin {
-  width: 125px;
-  height: 125px;
-  margin: 25px auto 18px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 35% 30%, #fff1ae, #e9b949 48%, #9d6415);
-  border: 6px solid #ffd978;
-  box-shadow: 0 0 25px #e9b94965, inset 0 0 0 5px #b27a22;
-  color: #54350c;
-  font-size: 48px;
-  font-weight: 900;
-  animation: float 3s ease-in-out infinite;
+  position:relative;
+  width:122px;
+  height:122px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#55390c;
+  font-size:49px;
+  font-weight:900;
+  background:radial-gradient(circle at 34% 25%,#fff5c8,#f5d77c 25%,#dca83e 65%,#a66d20);
+  border:5px solid #f9d77e;
+  box-shadow:0 0 0 5px #d7a53b35,0 0 32px #edc35b65,inset 0 0 0 4px #b77e28;
+  animation:coinFloat 3.5s ease-in-out infinite;
 }
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+@keyframes coinFloat {
+  0%,100% { transform:translateY(0) rotate(-3deg); }
+  50% { transform:translateY(-7px) rotate(3deg); }
 }
+
+.status-card {
+  background:linear-gradient(120deg,#06172d,#0b2340);
+  border:1px solid #ffffff20;
+  border-radius:16px;
+  padding:17px;
+  margin-bottom:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.status-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.2px;
+  margin-bottom:6px;
+}
+
+.status-value {
+  font-size:17px;
+  font-weight:bold;
+  color:var(--gold-light);
+}
+
+.status-icon {
+  color:var(--gold);
+  font-size:26px;
+}
+
 .panel {
-  background: #ffffff0b;
-  border: 1px solid #ffffff20;
-  border-radius: 18px;
-  padding: 19px;
-  margin-top: 17px;
-  text-align: center;
+  background:linear-gradient(145deg,#102e50e8,#071c36ed);
+  border:1px solid #ffffff20;
+  border-radius:17px;
+  padding:19px;
+  margin-top:13px;
+  box-shadow:0 10px 30px #00000017;
 }
-.status {
-  color: var(--gold2);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-weight: bold;
+
+.panel-heading {
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+  text-align:center;
 }
-.timer {
-  font-size: 42px;
-  font-weight: 900;
-  color: var(--gold);
-  margin: 12px 0;
-  font-variant-numeric: tabular-nums;
+
+.countdown {
+  text-align:center;
+  font-size:48px;
+  font-weight:900;
+  color:var(--gold);
+  margin:13px 0 7px;
+  letter-spacing:2px;
+  text-shadow:0 0 20px #e9bd5530;
+  font-variant-numeric:tabular-nums;
 }
+
 .description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  line-height:1.65;
 }
+
 button {
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-  padding: 16px;
-  background: linear-gradient(135deg, #ffd978, #d99b25);
-  color: #30200a;
-  font-size: 15px;
-  font-weight: 900;
-  cursor: pointer;
-  margin-top: 17px;
+  width:100%;
+  border:0;
+  padding:16px;
+  margin-top:17px;
+  border-radius:11px;
+  color:#382609;
+  background:linear-gradient(110deg,#f9dc91,#d9a63d);
+  font-weight:900;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
 }
+
 button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
+  opacity:.45;
+  cursor:not-allowed;
 }
+
 .secondary {
-  background: #ffffff12;
-  border: 1px solid #ffffff35;
-  color: white;
+  color:white;
+  background:#ffffff0b;
+  border:1px solid #ffffff35;
 }
-.message {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:13px;
 }
-.success { color: var(--green); }
-.error { color: var(--red); }
+
+.stat {
+  background:#061a32;
+  border:1px solid #ffffff15;
+  border-radius:13px;
+  padding:14px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.stat-value {
+  color:var(--gold-light);
+  font-size:21px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
 .winner-number {
-  font-size: 76px;
-  font-weight: 900;
-  color: var(--gold);
-  margin: 12px 0;
-  text-shadow: 0 0 25px #e9b94970;
+  color:var(--gold);
+  font-size:86px;
+  line-height:1.1;
+  text-align:center;
+  font-weight:900;
+  margin:14px 0;
+  text-shadow:0 0 28px #e9bd5570;
+  animation:pop .65s ease-out;
 }
-.amount {
-  font-size: 28px;
-  color: var(--gold2);
-  font-weight: 900;
-  margin: 9px 0;
+
+@keyframes pop {
+  0% { transform:scale(.35); opacity:0; }
+  75% { transform:scale(1.12); opacity:1; }
+  100% { transform:scale(1); }
 }
-.field {
-  text-align: left;
-  margin-top: 14px;
-}
+
+.field { margin-top:15px; }
+
 .field label {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 7px;
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:7px;
 }
+
 .field input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #ffffff35;
-  background: #06152c;
-  color: white;
-  outline: none;
-  font-size: 15px;
+  width:100%;
+  padding:14px;
+  background:#06172d;
+  color:white;
+  border:1px solid #ffffff28;
+  border-radius:10px;
+  outline:none;
+  font-size:15px;
 }
-.field input:focus { border-color: var(--gold); }
-.hidden { display: none !important; }
+
+.field input:focus { border-color:var(--gold); }
+
+.message {
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.success { color:var(--green); }
+.hidden { display:none !important; }
+
 footer {
-  text-align: center;
-  color: #8193ad;
-  font-size: 11px;
-  margin-top: 27px;
+  text-align:center;
+  color:#8299b4;
+  font-size:11px;
+  margin-top:24px;
+  letter-spacing:1px;
+}
+
+@media(max-width:370px) {
+  h1 { font-size:24px; }
+  .coin-area { height:190px; }
+  .countdown { font-size:41px; }
 }
 </style>
 </head>
@@ -193,45 +323,59 @@ footer {
   <a class="back" href="dashboard.html">← Dashboard</a>
 </header>
 
-<div class="heading">
-  <div class="status">Member Raffle Draw</div>
-  <h1>Your Mining Raffle</h1>
-  <p>Enter after completing your mining session for a chance to be selected.</p>
+<div class="intro">
+  <div class="eyebrow">MEMBER RAFFLE DRAW</div>
+  <h1>Your Chance to Win</h1>
+  <p class="subtitle">
+    Complete your mining session and enter the raffle within the
+    five-minute entry period.
+  </p>
 </div>
 
-<div class="coin">G</div>
+<div class="coin-area">
+  <div class="coin-halo"></div>
+  <div class="coin">G</div>
+</div>
+
+<div class="status-card">
+  <div>
+    <div class="status-label">RAFFLE STATUS</div>
+    <div class="status-value" id="statusValue">Checking session...</div>
+  </div>
+  <div class="status-icon">✦</div>
+</div>
 
 <section id="loading" class="panel">
-  <div class="status">Checking your raffle</div>
-  <p class="message">Please wait while we check your mining session.</p>
+  <div class="panel-heading">PLEASE WAIT</div>
+  <p class="message">Checking your mining participation and raffle status.</p>
 </section>
 
 <section id="entryPanel" class="panel hidden">
-  <div class="status">Raffle entry is open</div>
-  <div id="entryTimer" class="timer">05:00</div>
+  <div class="panel-heading">ENTRY WINDOW OPEN</div>
+  <div id="entryTimer" class="countdown">05:00</div>
   <p class="description">
-    You have five minutes to enter this session's raffle.
-    Your entry time does not affect your chance of winning.
+    Enter now. All valid entries have an equal chance of being selected,
+    regardless of when they entered.
   </p>
   <button id="enterButton" onclick="enterRaffle()">ENTER RAFFLE</button>
   <p id="entryMessage" class="message"></p>
 </section>
 
 <section id="enteredPanel" class="panel hidden">
-  <div class="status success">Entry received</div>
-  <h2>You are in the raffle!</h2>
-  <p class="message">
-    Your entry has been recorded. The system will randomly select winners
-    after the five-minute entry period closes.
+  <div class="panel-heading">ENTRY SUCCESSFUL</div>
+  <h2 style="text-align:center">You're in the draw!</h2>
+  <p class="description">
+    Your entry has been recorded. Winners will be randomly selected
+    after the entry period closes.
   </p>
-  <div id="waitTimer" class="timer">--:--</div>
-  <p class="description">Please wait for the draw results.</p>
+  <div id="waitTimer" class="countdown">--:--</div>
+  <p class="description" id="drawMessage">Waiting for the raffle results.</p>
 </section>
 
 <section id="waitingPanel" class="panel hidden">
-  <div class="status">Next session</div>
-  <h2>Raffle is currently closed</h2>
-  <p id="waitingMessage" class="message">
+  <div class="panel-heading">NEXT MINING SESSION</div>
+  <h2 style="text-align:center">Raffle is closed</h2>
+  <p id="waitingMessage" class="description">
     Please wait for the next mining session.
   </p>
   <a href="mining.html">
@@ -240,47 +384,50 @@ footer {
 </section>
 
 <section id="notEligiblePanel" class="panel hidden">
-  <div class="status">Raffle eligibility</div>
-  <h2>Mining participation required</h2>
-  <p class="message">
-    You must successfully mine during a session before you can enter
-    its raffle.
+  <div class="panel-heading">MINING PARTICIPATION REQUIRED</div>
+  <h2 style="text-align:center">You're not eligible yet</h2>
+  <p class="description">
+    Only members who successfully mined in the relevant session
+    can enter its raffle.
   </p>
 </section>
 
 <section id="notSelectedPanel" class="panel hidden">
-  <div class="status">Raffle result</div>
-  <h2>Not selected this time</h2>
-  <p class="message">
+  <div class="panel-heading">RAFFLE RESULT</div>
+  <h2 style="text-align:center">Keep Trying!</h2>
+  <p class="description">
     You were not selected in this session's raffle.
-    Thank you for participating! Keep mining and try again in the next session.
+    Thank you for participating! Keep mining and try again next session.
   </p>
   <a href="mining.html">
-    <button class="secondary">WAIT FOR NEXT MINING SESSION</button>
+    <button class="secondary">NEXT MINING SESSION</button>
   </a>
 </section>
 
 <section id="winnerPanel" class="panel hidden">
-  <div class="status success">Congratulations!</div>
-  <h2>You have been selected</h2>
-  <p class="description">Your raffle winner number is</p>
+  <div class="panel-heading success">CONGRATULATIONS · YOU WON</div>
+  <h2 style="text-align:center">Your Winning Number</h2>
   <div id="winnerNumber" class="winner-number">1</div>
 
-  <div class="description">Your mined G-Coins</div>
-  <div id="winnerCoins" class="amount">0</div>
-
-  <div class="description">Your calculated naira amount</div>
-  <div id="winnerAmount" class="amount">₦0</div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">MINED G-COINS</div>
+      <div id="winnerCoins" class="stat-value">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">NAIRA VALUE</div>
+      <div id="winnerAmount" class="stat-value">₦0</div>
+    </div>
+  </div>
 
   <div id="claimForm">
-    <p class="description">
-      Enter your bank details to submit your claim.
-      You can submit only once for this session.
+    <p class="description" style="margin-top:19px">
+      Enter your bank details to submit your winning claim.
     </p>
 
     <div class="field">
       <label for="bankName">Bank name</label>
-      <input id="bankName" maxlength="100" placeholder="Enter your bank name">
+      <input id="bankName" maxlength="100" placeholder="Enter bank name">
     </div>
 
     <div class="field">
@@ -302,47 +449,36 @@ footer {
 
   <div id="claimClosed" class="hidden">
     <p class="message success">
-      Your bank details have been submitted. Your claim is closed for this session.
+      Your bank details have been submitted successfully.
+      Your claim is now closed for this session.
     </p>
   </div>
 </section>
 
-<footer>
-  AHRUH · Mine. Enter. Win.
-</footer>
-
+<footer>AHRUH · MINE · ENTER · WIN</footer>
 </div>
 
 <script>
 const API = "https://feihiswrariohtdxmfkl.supabase.co/functions/v1";
-
 const token = localStorage.getItem("ahruh_token");
 
 let sessionId = null;
 let entryDeadline = null;
-let statusTimer = null;
 let countdownTimer = null;
-let currentState = null;
+let statusTimer = null;
+let checking = false;
 
 function show(id) {
   [
-    "loading",
-    "entryPanel",
-    "enteredPanel",
-    "waitingPanel",
-    "notEligiblePanel",
-    "notSelectedPanel",
-    "winnerPanel"
+    "loading","entryPanel","enteredPanel","waitingPanel",
+    "notEligiblePanel","notSelectedPanel","winnerPanel"
   ].forEach(x => document.getElementById(x).classList.add("hidden"));
 
   document.getElementById(id).classList.remove("hidden");
 }
 
-function formatMoney(value) {
-  return "₦" + Number(value || 0).toLocaleString("en-NG", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+function setStatus(value) {
+  document.getElementById("statusValue").textContent = value;
 }
 
 async function api(path, options = {}) {
@@ -373,10 +509,10 @@ function startCountdown(elementId, deadline, onEnd) {
       Math.ceil((new Date(deadline).getTime() - Date.now()) / 1000)
     );
 
-    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
-    const seconds = String(remaining % 60).padStart(2, "0");
+    const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const s = String(remaining % 60).padStart(2, "0");
 
-    document.getElementById(elementId).textContent = minutes + ":" + seconds;
+    document.getElementById(elementId).textContent = m + ":" + s;
 
     if (remaining <= 0) {
       clearInterval(countdownTimer);
@@ -395,11 +531,13 @@ async function loadWinner() {
     );
 
     if (result.result === "not_selected") {
+      setStatus("DRAW COMPLETED");
       show("notSelectedPanel");
       return;
     }
 
     if (result.result === "waiting") {
+      setStatus("DRAW PROCESSING");
       show("enteredPanel");
       return;
     }
@@ -409,20 +547,22 @@ async function loadWinner() {
       return;
     }
 
-    const winner = result.winner;
+    const w = result.winner;
 
-    document.getElementById("winnerNumber").textContent =
-      winner.winner_number;
-
+    document.getElementById("winnerNumber").textContent = w.winner_number;
     document.getElementById("winnerCoins").textContent =
-      Number(winner.mined_coins).toLocaleString("en-NG") + " G-Coins";
+      Number(w.mined_coins).toLocaleString("en-NG");
 
     document.getElementById("winnerAmount").textContent =
-      formatMoney(winner.naira_amount);
+      "₦" + Number(w.naira_amount).toLocaleString("en-NG", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
 
+    setStatus("YOU HAVE BEEN SELECTED");
     show("winnerPanel");
 
-    if (winner.claim_status === "submitted") {
+    if (w.claim_status === "submitted") {
       document.getElementById("claimForm").classList.add("hidden");
       document.getElementById("claimClosed").classList.remove("hidden");
     }
@@ -434,6 +574,9 @@ async function loadWinner() {
 }
 
 async function checkStatus() {
+  if (checking) return;
+  checking = true;
+
   try {
     const result = await api("mining-raffle-status");
 
@@ -443,6 +586,7 @@ async function checkStatus() {
     }
 
     if (result.state === "not_eligible") {
+      setStatus("NOT ELIGIBLE");
       show("notEligiblePanel");
       return;
     }
@@ -454,21 +598,18 @@ async function checkStatus() {
       entryDeadline = result.entry_deadline;
 
       if (result.state === "already_entered") {
-        currentState = "entered";
+        setStatus("ENTRY RECEIVED");
         show("enteredPanel");
 
-        startCountdown("waitTimer", entryDeadline, async () => {
-          await refreshAfterEntry();
-        });
-
+        startCountdown("waitTimer", entryDeadline, refreshAfterEntry);
       } else {
-        currentState = "entry_open";
+        setStatus("ENTRY OPEN");
         show("entryPanel");
 
         startCountdown("entryTimer", entryDeadline, async () => {
           document.getElementById("enterButton").disabled = true;
           document.getElementById("entryMessage").textContent =
-            "The raffle entry period has closed.";
+            "The entry period has closed.";
           await refreshAfterEntry();
         });
       }
@@ -481,13 +622,17 @@ async function checkStatus() {
       return;
     }
 
+    setStatus("CLOSED");
     show("waitingPanel");
     document.getElementById("waitingMessage").textContent =
       result.message || "Please wait for the next mining session.";
 
   } catch (error) {
+    setStatus("CONNECTION ISSUE");
     show("waitingPanel");
     document.getElementById("waitingMessage").textContent = error.message;
+  } finally {
+    checking = false;
   }
 }
 
@@ -500,16 +645,14 @@ async function enterRaffle() {
 
   try {
     await api("mining-raffle-entry", {
-      method: "POST",
-      body: JSON.stringify({ session_id: sessionId })
+      method:"POST",
+      body:JSON.stringify({session_id:sessionId})
     });
 
-    currentState = "entered";
     show("enteredPanel");
+    setStatus("ENTRY RECEIVED");
 
-    startCountdown("waitTimer", entryDeadline, async () => {
-      await refreshAfterEntry();
-    });
+    startCountdown("waitTimer", entryDeadline, refreshAfterEntry);
 
   } catch (error) {
     message.textContent = error.message;
@@ -518,25 +661,31 @@ async function enterRaffle() {
 }
 
 async function refreshAfterEntry() {
-  try {
-    const result = await api("mining-raffle-status");
+  clearTimeout(statusTimer);
 
-    if (result.state === "draw_completed") {
-      sessionId = result.session_id;
-      await loadWinner();
-      return;
-    }
+  show("enteredPanel");
+  setStatus("DRAW PROCESSING");
 
-    show("enteredPanel");
-    document.getElementById("waitTimer").textContent = "00:00";
-    document.querySelector("#enteredPanel .description").textContent =
-      "The entry period has closed. Waiting for the automatic raffle draw.";
+  document.getElementById("waitTimer").textContent = "00:00";
+  document.getElementById("drawMessage").textContent =
+    "The entry period has closed. Waiting for automatic winner selection.";
 
-    setTimeout(refreshAfterEntry, 5000);
+  async function checkDraw() {
+    try {
+      const result = await api("mining-raffle-status");
 
-  } catch (error) {
-    setTimeout(refreshAfterEntry, 5000);
+      if (result.state === "draw_completed") {
+        clearTimeout(statusTimer);
+        sessionId = result.session_id;
+        await loadWinner();
+        return;
+      }
+    } catch (_) {}
+
+    statusTimer = setTimeout(checkDraw, 5000);
   }
+
+  checkDraw();
 }
 
 async function submitClaim() {
@@ -557,13 +706,13 @@ async function submitClaim() {
   message.textContent = "Submitting your details...";
 
   try {
-    const result = await api("raffle-winner-claim", {
-      method: "POST",
-      body: JSON.stringify({
-        session_id: sessionId,
-        bank_name: bankName,
-        account_name: accountName,
-        account_number: accountNumber
+    await api("raffle-winner-claim", {
+      method:"POST",
+      body:JSON.stringify({
+        session_id:sessionId,
+        bank_name:bankName,
+        account_name:accountName,
+        account_number:accountNumber
       })
     });
 
@@ -580,18 +729,6 @@ if (!token) {
   window.location.replace("login.html");
 } else {
   checkStatus();
-
-  statusTimer = setInterval(async () => {
-    if (currentState === "entered") {
-      const result = await api("mining-raffle-status").catch(() => null);
-
-      if (result?.state === "draw_completed") {
-        clearInterval(statusTimer);
-        sessionId = result.session_id;
-        await loadWinner();
-      }
-    }
-  }, 5000);
 }
 </script>
 </body>

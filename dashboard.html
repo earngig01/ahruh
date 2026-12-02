@@ -63,8 +63,14 @@ a {
   border:0;
   background:transparent;
   color:white;
-  font-size:25px;
+  display:grid;
+  place-items:center;
   cursor:pointer;
+}
+
+.icon-button svg {
+  width:25px;
+  height:25px;
 }
 
 .brand {
@@ -104,8 +110,6 @@ a {
     linear-gradient(125deg,#0b3558,#061f38);
   border-radius:0 0 24px 24px;
 }
-
-/* FAINT GOLD COIN WATERMARK */
 
 .coin-watermark {
   position:absolute;
@@ -315,9 +319,10 @@ main {
   font-weight:bold;
 }
 
-/* SLIDE-OUT MENU */
+/* SHARED OVERLAY */
 
-.menu-overlay {
+.menu-overlay,
+.notification-overlay {
   position:fixed;
   inset:0;
   z-index:20;
@@ -327,22 +332,26 @@ main {
   transition:.25s;
 }
 
-.menu-overlay.show {
+.menu-overlay.show,
+.notification-overlay.show {
   opacity:1;
   visibility:visible;
 }
 
+/* LEFT SIDE MENU */
+
 .side-menu {
   position:absolute;
   top:0;
-  right:0;
+  left:0;
+  right:auto;
   height:100%;
   width:min(82%,340px);
   background:#fff;
-  transform:translateX(100%);
+  transform:translateX(-100%);
   transition:transform .28s ease;
   overflow-y:auto;
-  box-shadow:-8px 0 30px rgba(0,0,0,.2);
+  box-shadow:8px 0 30px rgba(0,0,0,.2);
 }
 
 .menu-overlay.show .side-menu {
@@ -418,6 +427,79 @@ main {
   border-bottom:0;
 }
 
+/* RIGHT NOTIFICATIONS PANEL */
+
+.notification-panel {
+  position:absolute;
+  top:0;
+  right:0;
+  height:100%;
+  width:min(85%,350px);
+  background:white;
+  transform:translateX(100%);
+  transition:transform .28s ease;
+  box-shadow:-8px 0 30px rgba(0,0,0,.2);
+  overflow-y:auto;
+}
+
+.notification-overlay.show .notification-panel {
+  transform:translateX(0);
+}
+
+.notification-header {
+  padding:23px 18px;
+  background:linear-gradient(135deg,#082b49,#061f38);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.notification-header h2 {
+  color:var(--gold);
+  font-size:20px;
+  margin:0;
+}
+
+.notification-close {
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
+}
+
+.notification-content {
+  padding:30px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.notification-bell {
+  width:65px;
+  height:65px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  background:#fff5dc;
+  display:grid;
+  place-items:center;
+  color:var(--gold-dark);
+}
+
+.notification-bell svg {
+  width:32px;
+  height:32px;
+}
+
+.notification-content strong {
+  display:block;
+  color:var(--navy);
+  font-size:16px;
+  margin-bottom:7px;
+}
+
 @media(min-width:600px) {
   body {
     padding:22px 0;
@@ -442,10 +524,16 @@ main {
 
   <header class="topbar">
 
+    <!-- LEFT MENU BUTTON -->
+
     <button class="icon-button"
       onclick="openMenu()"
       aria-label="Open menu">
-      ☰
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
     </button>
 
     <a href="dashboard.html" class="brand">
@@ -453,11 +541,18 @@ main {
       AHRUH
     </a>
 
+    <!-- REAL NOTIFICATION BELL -->
+
     <div class="top-actions">
       <button class="icon-button"
-        onclick="openMenu()"
+        onclick="openNotifications()"
         aria-label="Notifications">
-        ♧
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+          <path d="M10 21h4"/>
+        </svg>
       </button>
     </div>
 
@@ -496,7 +591,6 @@ main {
       <span>Your activities</span>
     </div>
 
-
     <section class="tiles">
 
       <a class="tile" href="mining.html">
@@ -511,7 +605,6 @@ main {
         <small>Join a mining session</small>
       </a>
 
-
       <a class="tile" href="raffle.html">
         <span class="tile-icon">
           <svg viewBox="0 0 24 24" fill="none"
@@ -523,7 +616,6 @@ main {
         <strong>Raffle Draw</strong>
         <small>Enter the session raffle</small>
       </a>
-
 
       <a class="tile" href="competitions.html">
         <span class="tile-icon">
@@ -537,7 +629,6 @@ main {
         <small>View available competitions</small>
       </a>
 
-
       <a class="tile" href="referrals.html">
         <span class="tile-icon">
           <svg viewBox="0 0 24 24" fill="none"
@@ -550,7 +641,6 @@ main {
         <small>View your referrals</small>
       </a>
 
-
       <a class="tile" href="agents.html">
         <span class="tile-icon">
           <svg viewBox="0 0 24 24" fill="none"
@@ -562,7 +652,6 @@ main {
         <strong>Agents</strong>
         <small>Agent application and account</small>
       </a>
-
 
       <a class="tile" href="gift-draw.html">
         <span class="tile-icon">
@@ -579,7 +668,6 @@ main {
 
     </section>
 
-
     <div class="info-strip">
       Choose a section above to continue.
       Each AHRUH activity has its own dedicated page.
@@ -587,6 +675,8 @@ main {
 
   </main>
 
+
+  <!-- BOTTOM NAVIGATION -->
 
   <nav class="bottom-nav">
 
@@ -620,9 +710,10 @@ main {
 </div>
 
 
-<!-- SLIDE-OUT MENU -->
+<!-- LEFT SLIDE-OUT MENU -->
 
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu(event)">
+<div class="menu-overlay" id="menuOverlay"
+  onclick="closeMenu(event)">
 
   <aside class="side-menu">
 
@@ -646,7 +737,6 @@ main {
       </div>
 
     </div>
-
 
     <div class="menu-list">
 
@@ -682,7 +772,8 @@ main {
         <span>⚙</span> Settings
       </a>
 
-      <a class="menu-link logout" href="#" onclick="logout(event)">
+      <a class="menu-link logout" href="#"
+        onclick="logout(event)">
         <span>↪</span> Sign Out
       </a>
 
@@ -693,65 +784,156 @@ main {
 </div>
 
 
+<!-- RIGHT NOTIFICATIONS PANEL -->
+
+<div class="notification-overlay"
+  id="notificationOverlay"
+  onclick="closeNotifications(event)">
+
+  <aside class="notification-panel">
+
+    <div class="notification-header">
+      <h2>Notifications</h2>
+
+      <button class="notification-close"
+        onclick="closeNotifications()"
+        aria-label="Close notifications">
+        ×
+      </button>
+    </div>
+
+    <div class="notification-content">
+
+      <div class="notification-bell">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+          <path d="M10 21h4"/>
+        </svg>
+      </div>
+
+      <strong>You're all caught up!</strong>
+
+      <p>
+        New AHRUH announcements and account updates
+        will appear here.
+      </p>
+
+    </div>
+
+  </aside>
+
+</div>
+
+
 <script>
-  // Read the member details saved during login.
 
-  const memberId =
-    localStorage.getItem("ahruh_member_id") || "";
+// MEMBER INFORMATION
 
-  const firstName =
-    localStorage.getItem("ahruh_first_name") || "";
+const memberId =
+  localStorage.getItem("ahruh_member_id") || "";
 
-  const displayName =
-    firstName.trim() || "Member";
+const firstName =
+  localStorage.getItem("ahruh_first_name") || "";
 
-  document.getElementById("member-name").textContent =
-    displayName;
+const displayName =
+  firstName.trim() || "Member";
 
-  document.getElementById("member-id-line").textContent =
-    memberId ? "Member ID: " + memberId : "AHRUH Member";
+document.getElementById("member-name").textContent =
+  displayName;
 
-  document.getElementById("menu-member-name").textContent =
-    displayName;
+document.getElementById("member-id-line").textContent =
+  memberId ? "Member ID: " + memberId : "AHRUH Member";
 
-  document.getElementById("menu-member-id").textContent =
-    memberId ? "Member ID: " + memberId : "AHRUH Member";
+document.getElementById("menu-member-name").textContent =
+  displayName;
+
+document.getElementById("menu-member-id").textContent =
+  memberId ? "Member ID: " + memberId : "Member account";
 
 
-  // Open the menu over the dashboard.
+// OPEN LEFT MENU
 
-  function openMenu() {
-    document.getElementById("menuOverlay").classList.add("show");
-    document.body.style.overflow = "hidden";
+function openMenu() {
+  closeNotifications();
+
+  document.getElementById("menuOverlay")
+    .classList.add("show");
+
+  document.body.style.overflow = "hidden";
+}
+
+
+// CLOSE LEFT MENU
+
+function closeMenu(event) {
+  if (
+    event &&
+    event.target !== document.getElementById("menuOverlay")
+  ) {
+    return;
   }
 
+  document.getElementById("menuOverlay")
+    .classList.remove("show");
 
-  // Close the menu.
+  document.body.style.overflow = "";
+}
 
-  function closeMenu(event) {
-    if (
-      event &&
-      event.target !== document.getElementById("menuOverlay")
-    ) {
-      return;
-    }
 
-    document.getElementById("menuOverlay").classList.remove("show");
-    document.body.style.overflow = "";
+// OPEN NOTIFICATIONS FROM RIGHT
+
+function openNotifications() {
+  closeMenu();
+
+  document.getElementById("notificationOverlay")
+    .classList.add("show");
+
+  document.body.style.overflow = "hidden";
+}
+
+
+// CLOSE NOTIFICATIONS
+
+function closeNotifications(event) {
+  if (
+    event &&
+    event.target !==
+    document.getElementById("notificationOverlay")
+  ) {
+    return;
   }
 
+  document.getElementById("notificationOverlay")
+    .classList.remove("show");
 
-  // Sign out.
+  document.body.style.overflow = "";
+}
 
-  function logout(event) {
-    event.preventDefault();
 
-    localStorage.removeItem("ahruh_token");
-    localStorage.removeItem("ahruh_member_id");
-    localStorage.removeItem("ahruh_first_name");
+// SIGN OUT
 
-    window.location.href = "login.html";
+function logout(event) {
+  event.preventDefault();
+
+  localStorage.removeItem("ahruh_token");
+  localStorage.removeItem("ahruh_member_id");
+  localStorage.removeItem("ahruh_first_name");
+
+  window.location.href = "login.html";
+}
+
+
+// ESCAPE KEY CLOSES OPEN PANELS
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeMenu();
+    closeNotifications();
   }
+});
+
 </script>
 
 </body>

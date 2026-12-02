@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101f3c">
+  <meta name="description" content="Create your AHRUH account and begin your mining journey.">
   <title>Create Account | AHRUH</title>
 
   <style>
@@ -84,6 +85,24 @@
       font-size: 14px;
     }
 
+    .welcome-features {
+      margin-top: 28px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .welcome-features div {
+      color: #e4e9f2;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .welcome-features span {
+      color: #e4bd62;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
     .form-section {
       padding: 45px;
     }
@@ -143,6 +162,13 @@
       font-weight: normal;
     }
 
+    .referral-note {
+      color: #7a8496;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
     .terms {
       display: flex;
       align-items: flex-start;
@@ -194,6 +220,30 @@
       color: #a77b20;
       font-size: 12px;
       font-weight: bold;
+    }
+
+    .mining-info {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f1f5fb;
+      border: 1px solid #dfe7f2;
+      border-radius: 9px;
+    }
+
+    .mining-info h3 {
+      font-size: 14px;
+      color: #172847;
+      margin-bottom: 10px;
+    }
+
+    .mining-info p {
+      font-size: 13px;
+      color: #687286;
+      line-height: 1.7;
+    }
+
+    .mining-info strong {
+      color: #172847;
     }
 
     .submit-btn {
@@ -306,13 +356,19 @@
       <h1>Welcome to <span>AHRUH</span></h1>
 
       <p>
-        Create your account and become part of a community
-        built around rewards, opportunities and exciting
-        experiences.
+        Join the AHRUH community and experience scheduled
+        mining sessions, coin accumulation and raffle
+        opportunities.
       </p>
 
       <div class="welcome-note">
-        Your AHRUH journey begins with registration.
+        Your AHRUH journey begins with a ₦500 registration.
+      </div>
+
+      <div class="welcome-features">
+        <div><span>✓</span> First mining session is free.</div>
+        <div><span>✓</span> Build your referral count.</div>
+        <div><span>✓</span> Work towards becoming an AHRUH Agent.</div>
       </div>
     </section>
 
@@ -330,61 +386,87 @@
 
           <div class="field">
             <label for="firstName">First Name</label>
-            <input type="text" id="firstName"
+            <input
+              type="text"
+              id="firstName"
               name="firstName"
               placeholder="Enter first name"
-              autocomplete="given-name" required>
+              autocomplete="given-name"
+              required>
           </div>
 
           <div class="field">
             <label for="lastName">Last Name</label>
-            <input type="text" id="lastName"
+            <input
+              type="text"
+              id="lastName"
               name="lastName"
               placeholder="Enter last name"
-              autocomplete="family-name" required>
+              autocomplete="family-name"
+              required>
           </div>
 
           <div class="field full">
             <label for="email">Email Address</label>
-            <input type="email" id="email"
+            <input
+              type="email"
+              id="email"
               name="email"
               placeholder="Enter your email address"
-              autocomplete="email" required>
+              autocomplete="email"
+              required>
           </div>
 
           <div class="field full">
             <label for="phone">Phone Number</label>
-            <input type="tel" id="phone"
+            <input
+              type="tel"
+              id="phone"
               name="phone"
               placeholder="Enter your phone number"
-              autocomplete="tel" required>
+              autocomplete="tel"
+              required>
           </div>
 
           <div class="field">
             <label for="password">Create Password</label>
-            <input type="password" id="password"
+            <input
+              type="password"
+              id="password"
               name="password"
               placeholder="Create password"
               autocomplete="new-password"
-              minlength="8" required>
+              minlength="8"
+              required>
           </div>
 
           <div class="field">
             <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword"
+            <input
+              type="password"
+              id="confirmPassword"
               name="confirmPassword"
               placeholder="Confirm password"
               autocomplete="new-password"
-              minlength="8" required>
+              minlength="8"
+              required>
           </div>
 
           <div class="field full">
             <label for="referralCode">
               Referral Code <span class="optional">(Optional)</span>
             </label>
-            <input type="text" id="referralCode"
+
+            <input
+              type="text"
+              id="referralCode"
               name="referralCode"
               placeholder="Enter referral code if you have one">
+
+            <p class="referral-note">
+              Referrals count towards Agent qualification.
+              AHRUH does not pay referral cash bonuses.
+            </p>
           </div>
 
         </div>
@@ -402,12 +484,24 @@
         <div class="fee">
           <div>
             <small>One-time registration fee</small>
-            <strong>₦1,500</strong>
+            <strong>₦500</strong>
           </div>
           <span class="fee-label">PAYMENT REQUIRED</span>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">
+        <div class="mining-info">
+          <h3>Mining session fees</h3>
+          <p>
+            <strong>First mining session:</strong> FREE
+            <br>
+            <strong>From the second session:</strong> ₦200 per session
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          id="submitBtn">
           Continue Registration
         </button>
 
@@ -429,13 +523,21 @@
   </main>
 
   <script>
-    // AHRUH backend address
     const REGISTRATION_API =
       "https://ahruh-backend.onrender.com/api/register";
 
     const form = document.getElementById("registerForm");
     const submitBtn = document.getElementById("submitBtn");
     const message = document.getElementById("message");
+    const referralInput = document.getElementById("referralCode");
+
+    // Automatically fill a referral code from ?ref=CODE.
+    const urlParams = new URLSearchParams(window.location.search);
+    const referralFromLink = urlParams.get("ref");
+
+    if (referralFromLink) {
+      referralInput.value = referralFromLink.trim().toUpperCase();
+    }
 
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
@@ -462,7 +564,7 @@
         document.getElementById("confirmPassword").value;
 
       const referralCode =
-        document.getElementById("referralCode").value.trim();
+        referralInput.value.trim().toUpperCase();
 
       if (password !== confirmPassword) {
         showError("Your passwords do not match.");
@@ -507,7 +609,6 @@
           );
         }
 
-        // Redirect to Flutterwave's secure checkout.
         window.location.assign(result.checkout_url);
 
       } catch (error) {

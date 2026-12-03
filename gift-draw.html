@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHRUH | Gift Draw</title>
+
+<style>
+:root {
+  --navy: #071426;
+  --navy2: #0c2038;
+  --gold: #d8ad55;
+  --gold2: #f1d28b;
+  --white: #ffffff;
+  --muted: #9eacbd;
+  --green: #35c98b;
+  --red: #f07878;
+  --line: rgba(255,255,255,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(216,173,85,.09), transparent 30%),
+    linear-gradient(145deg, #071426, #0a1b30 55%, #06111f);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  min-height: 66px;
+  padding: 14px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: rgba(5,16,30,.8);
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.back-btn {
+  border: 1px solid rgba(216,173,85,.45);
+  background: transparent;
+  color: var(--gold2);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.container {
+  width: min(100% - 28px, 920px);
+  margin: 25px auto 50px;
+}
+
+.intro {
+  margin-bottom: 22px;
+}
+
+.intro h1 {
+  font-size: clamp(25px, 5vw, 34px);
+  margin-bottom: 8px;
+}
+
+.intro h1 span {
+  color: var(--gold);
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.tab {
+  padding: 12px 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tab.active {
+  color: var(--gold2);
+  border-bottom-color: var(--gold);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+
+.section-heading h2 {
+  font-size: 16px;
+}
+
+.section-heading small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.gift-card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  background: linear-gradient(155deg, rgba(19,42,67,.96), rgba(9,25,44,.96));
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.gift-image {
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  object-fit: cover;
+  display: block;
+  background: #10243b;
+}
+
+.gift-info {
+  padding: 10px;
+}
+
+.gift-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.gift-description {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.gift-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.quantity {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  background: rgba(53,201,139,.12);
+  color: #72e5b2;
+}
+
+.status.ended {
+  color: #ffb0a9;
+  background: rgba(240,120,120,.12);
+}
+
+.status.collected {
+  color: var(--gold2);
+  background: rgba(216,173,85,.13);
+}
+
+.collect-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(100deg, #bd8c35, #f0d18a);
+  color: #172033;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 9px 7px;
+}
+
+.collect-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.empty {
+  border: 1px dashed rgba(255,255,255,.15);
+  padding: 25px 15px;
+  text-align: center;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  grid-column: 1 / -1;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.message.error {
+  display: block;
+  background: rgba(240,120,120,.12);
+  border: 1px solid rgba(240,120,120,.25);
+  color: #ffb3ad;
+}
+
+.message.success {
+  display: block;
+  background: rgba(53,201,139,.12);
+  border: 1px solid rgba(53,201,139,.25);
+  color: #8ce9bf;
+}
+
+.claim-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0,0,0,.75);
+  padding: 16px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.claim-panel.open {
+  display: flex;
+}
+
+.claim-box {
+  width: min(100%, 440px);
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 19px;
+  border: 1px solid rgba(216,173,85,.28);
+  border-radius: 14px;
+  background: #0d2037;
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+
+.claim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.claim-header h2 {
+  font-size: 17px;
+}
+
+.close-btn {
+  border: 0;
+  color: white;
+  background: rgba(255,255,255,.09);
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+}
+
+.selected-gift {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(255,255,255,.045);
+  padding: 9px;
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+
+.selected-gift img {
+  width: 65px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.selected-gift strong {
+  font-size: 12px;
+}
+
+.selected-gift small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  color: var(--gold2);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 7px;
+  outline: none;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #08172a;
+  color: white;
+  font-size: 12px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--gold);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #bd8c35, #f0d18a);
+  color: #142034;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.submit-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.claim-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 10px 0 13px;
+}
+
+.history-list {
+  display: grid;
+  gap: 9px;
+}
+
+.history-item {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px;
+}
+
+.history-item img {
+  width: 58px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.history-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.history-details strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.history-details small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.loading {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  color: #708198;
+  font-size: 10px;
+  padding: 25px 10px;
+}
+
+@media (min-width: 700px) {
+  .gift-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .gift-image {
+    aspect-ratio: 1.5 / 1;
+  }
+
+  .gift-info {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .gift-grid {
+    gap: 8px;
+  }
+
+  .gift-info {
+    padding: 8px;
+  }
+
+  .gift-name {
+    font-size: 12px;
+  }
+
+  .collect-btn {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <button class="back-btn" onclick="goBack()">← Dashboard</button>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h1>Gift <span>Draw</span></h1>
+    <p>
+      Exciting surprises may be available at any time.
+      Explore the gifts currently listed and collect one while available.
+    </p>
+  </section>
+
+  <div id="pageMessage" class="message"></div>
+
+  <nav class="tabs">
+    <button class="tab active" id="availableTab" onclick="showTab('available')">
+      Gifts
+    </button>
+    <button class="tab" id="historyTab" onclick="showTab('history')">
+      My Claims
+    </button>
+  </nav>
+
+  <section id="availableSection">
+    <div class="section-heading">
+      <h2>Available and Past Gifts</h2>
+      <small id="giftCount">Loading...</small>
+    </div>
+
+    <div id="giftGrid" class="gift-grid">
+      <div class="loading">Loading Gift Draw...</div>
+    </div>
+  </section>
+
+  <section id="historySection" style="display:none">
+    <div class="section-heading">
+      <h2>My Gift History</h2>
+    </div>
+
+    <div id="historyList" class="history-list">
+      <div class="loading">Loading your claims...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  AHRUH · Gift Draw
+</footer>
+
+<!-- CLAIM FORM -->
+<div class="claim-panel" id="claimPanel">
+  <div class="claim-box">
+
+    <div class="claim-header">
+      <h2>Collect Your Gift</h2>
+      <button class="close-btn" onclick="closeClaim()">×</button>
+    </div>
+
+    <div class="selected-gift">
+      <img id="selectedImage" src="" alt="Selected gift">
+      <div>
+        <strong id="selectedName"></strong>
+        <small id="selectedType"></small>
+      </div>
+    </div>
+
+    <form id="claimForm">
+      <div id="cashFields" style="display:none">
+
+        <div class="field">
+          <label for="bankName">Bank Name</label>
+          <input id="bankName" name="bank_name" type="text"
+            autocomplete="organization" placeholder="Enter bank name">
+        </div>
+
+        <div class="field">
+          <label for="accountNumber">Account Number</label>
+          <input id="accountNumber" name="account_number" type="text"
+            inputmode="numeric" maxlength="10" placeholder="10-digit account number">
+        </div>
+
+        <div class="field">
+          <label for="accountName">Account Name</label>
+          <input id="accountName" name="account_name" type="text"
+            placeholder="Enter account name">
+        </div>
+
+      </div>
+
+      <div id="physicalFields" style="display:none">
+
+        <div class="field">
+          <label for="recipientName">Full Name</label>
+          <input id="recipientName" name="recipient_name" type="text"
+            autocomplete="name" placeholder="Enter your full name">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel"
+            autocomplete="tel" placeholder="Enter phone number">
+        </div>
+
+        <div class="field">
+          <label for="state">State</label>
+          <input id="state" name="state" type="text"
+            autocomplete="address-level1" placeholder="Enter your state">
+        </div>
+
+        <div class="field">
+          <label for="deliveryAddress">Full Delivery Address</label>
+          <textarea id="deliveryAddress" name="delivery_address"
+            autocomplete="street-address"
+            placeholder="Enter your complete delivery address"></textarea>
+        </div>
+
+      </div>
+
+      <p class="claim-note">
+        Please check your information carefully before submitting.
+        A successful claim reserves one gift for you in this Gift Draw session.
+      </p>
+
+      <div id="claimMessage" class="message"></div>
+
+      <button type="submit" class="submit-btn" id="submitClaim">
+        CONFIRM GIFT CLAIM
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<script>
+const API_URL =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-gift-draw";
+
+const IMAGE_FALLBACK =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="280">
+      <rect width="100%" height="100%" fill="#10243b"/>
+      <text x="50%" y="50%" fill="#d8ad55" font-size="25"
+        text-anchor="middle" dominant-baseline="middle">AHRUH GIFT</text>
+    </svg>
+  `);
+
+let gifts = [];
+let sessions = [];
+let claims = [];
+let selectedGift = null;
+
+function getToken() {
+  return localStorage.getItem("ahruh_token");
+}
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+function showMessage(message, type = "error", elementId = "pageMessage") {
+  const element = document.getElementById(elementId);
+  element.className = "message " + type;
+  element.textContent = message;
+  element.style.display = "block";
+}
+
+function clearMessage(elementId = "pageMessage") {
+  const element = document.getElementById(elementId);
+  element.className = "message";
+  element.textContent = "";
+  element.style.display = "none";
+}
+
+async function apiRequest(path = "", options = {}) {
+  const token = getToken();
+
+  if (!token) {
+    window.location.href = "login.html";
+    throw new Error("Please log in to continue.");
+  }
+
+  const response = await fetch(API_URL + path, {
+    ...options,
+    headers: {
+      "Authorization": "Bearer " + token,
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...(options.headers || {})
+    }
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
+
+  if (response.status === 401) {
+    localStorage.removeItem("ahruh_token");
+    window.location.href = "login.html";
+    throw new Error("Your login session has expired. Please log in again.");
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to complete your request.");
+  }
+
+  return data;
+}
+
+function showTab(tab) {
+  const available = tab === "available";
+
+  document.getElementById("availableSection").style.display =
+    available ? "block" : "none";
+
+  document.getElementById("historySection").style.display =
+    available ? "none" : "block";
+
+  document.getElementById("availableTab").classList.toggle("active", available);
+  document.getElementById("historyTab").classList.toggle("active", !available);
+
+  clearMessage();
+}
+
+function getSession(gift) {
+  return sessions.find(session => session.id === gift.session_id);
+}
+
+function giftStatus(gift) {
+  if (gift.my_claim) {
+    return {
+      label: gift.my_claim.status === "fulfilled" ? "FULFILLED" : "COLLECTED",
+      className: "collected"
+    };
+  }
+
+  if (!gift.available) {
+    return { label: "ENDED", className: "ended" };
+  }
+
+  return { label: "AVAILABLE", className: "" };
+}
+
+function renderGifts() {
+  const grid = document.getElementById("giftGrid");
+  const count = document.getElementById("giftCount");
+
+  count.textContent = gifts.length + (gifts.length === 1 ? " gift" : " gifts");
+
+  if (!gifts.length) {
+    grid.innerHTML = `
+      <div class="empty">
+        No gifts have been added yet. Please check again later.
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = gifts.map(gift => {
+    const status = giftStatus(gift);
+    const remaining = Number(gift.quantity_remaining || 0);
+    const description = gift.description
+      ? escapeHtml(gift.description)
+      : "";
+
+    let buttonText = "COLLECT";
+    let disabled = false;
+
+    if (gift.my_claim) {
+      buttonText = gift.my_claim.status === "fulfilled"
+        ? "FULFILLED"
+        : "ALREADY COLLECTED";
+      disabled = true;
+    } else if (gift.already_claimed_in_session) {
+      buttonText = "SESSION LIMIT REACHED";
+      disabled = true;
+    } else if (!gift.available) {
+      buttonText = "NO LONGER AVAILABLE";
+      disabled = true;
+    }
+
+    const cashLabel = gift.gift_type === "cash" && gift.cash_amount
+      ? `<div class="quantity">₦${Number(gift.cash_amount).toLocaleString("en-NG")}</div>`
+      : `<div class="quantity">${remaining} remaining</div>`;
+
+    return `
+      <article class="gift-card">
+        <img class="gift-image"
+          src="${escapeAttribute(gift.image_url || IMAGE_FALLBACK)}"
+          alt="${escapeAttribute(gift.gift_name)}"
+          onerror="this.src=IMAGE_FALLBACK">
+
+        <div class="gift-info">
+          <div class="gift-name">${escapeHtml(gift.gift_name)}</div>
+
+          ${description
+            ? `<div class="gift-description">${description}</div>`
+            : ""}
+
+          <div class="gift-meta">
+            <span class="status ${status.className}">${status.label}</span>
+            ${cashLabel}
+          </div>
+
+          <button class="collect-btn"
+            ${disabled ? "disabled" : ""}
+            onclick="openClaim('${escapeAttribute(gift.id)}')">
+            ${buttonText}
+          </button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+
+  if (!claims.length) {
+    list.innerHTML = `
+      <div class="empty">
+        You have not collected any gifts yet.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = claims.map(claim => {
+    const gift = claim.gift || {};
+    const status = claim.status === "fulfilled"
+      ? "FULFILLED"
+      : "COLLECTED";
+
+    return `
+      <div class="history-item">
+        <img src="${escapeAttribute(gift.image_url || IMAGE_FALLBACK)}"
+          alt="${escapeAttribute(gift.gift_name || "Gift")}"
+          onerror="this.src=IMAGE_FALLBACK">
+
+        <div class="history-details">
+          <strong>${escapeHtml(gift.gift_name || "Gift")}</strong>
+          <small>
+            ${escapeHtml(status)} ·
+            ${escapeHtml(formatDate(claim.claimed_at))}
+          </small>
+        </div>
+
+        <span class="status collected">${status}</span>
+      </div>`;
+  }).join("");
+}
+
+function formatDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function escapeAttribute(value) {
+  return escapeHtml(value);
+}
+
+function openClaim(giftId) {
+  const gift = gifts.find(item => item.id === giftId);
+
+  if (!gift || !gift.can_claim) {
+    showMessage("This gift is no longer available for your account.");
+    return;
+  }
+
+  selectedGift = gift;
+
+  document.getElementById("selectedName").textContent = gift.gift_name;
+  document.getElementById("selectedType").textContent =
+    gift.gift_type === "cash" ? "Cash gift" : "Physical gift";
+
+  document.getElementById("selectedImage").src =
+    gift.image_url || IMAGE_FALLBACK;
+
+  const isCash = gift.gift_type === "cash";
+
+  document.getElementById("cashFields").style.display =
+    isCash ? "block" : "none";
+
+  document.getElementById("physicalFields").style.display =
+    isCash ? "none" : "block";
+
+  document.getElementById("claimForm").reset();
+  clearMessage("claimMessage");
+
+  document.getElementById("claimPanel").classList.add("open");
+}
+
+function closeClaim() {
+  document.getElementById("claimPanel").classList.remove("open");
+  selectedGift = null;
+}
+
+document.getElementById("claimForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!selectedGift) return;
+
+  clearMessage("claimMessage");
+
+  const isCash = selectedGift.gift_type === "cash";
+
+  const body = {
+    action: "claim",
+    session_id: selectedGift.session_id,
+    gift_id: selectedGift.id
+  };
+
+  if (isCash) {
+    body.bank_name = document.getElementById("bankName").value.trim();
+    body.account_number =
+      document.getElementById("accountNumber").value.trim();
+    body.account_name =
+      document.getElementById("accountName").value.trim();
+
+    if (!body.bank_name || !body.account_name ||
+        !/^\d{10}$/.test(body.account_number)) {
+      showMessage(
+        "Enter your bank name, account name and valid 10-digit account number.",
+        "error",
+        "claimMessage"
+      );
+      return;
+    }
+  } else {
+    body.recipient_name =
+      document.getElementById("recipientName").value.trim();
+    body.phone = document.getElementById("phone").value.trim();
+    body.state = document.getElementById("state").value.trim();
+    body.delivery_address =
+      document.getElementById("deliveryAddress").value.trim();
+
+    if (!body.recipient_name || !body.phone ||
+        !body.state || !body.delivery_address) {
+      showMessage(
+        "Please complete all delivery details.",
+        "error",
+        "claimMessage"
+      );
+      return;
+    }
+  }
+
+  const button = document.getElementById("submitClaim");
+  button.disabled = true;
+  button.textContent = "PROCESSING CLAIM...";
+
+  try {
+    const result = await apiRequest("", {
+      method: "POST",
+      body: JSON.stringify(body)
+    });
+
+    showMessage(
+      result.message || "Your gift has been successfully reserved.",
+      "success",
+      "claimMessage"
+    );
+
+    button.textContent = "CLAIM SUCCESSFUL";
+
+    await loadGiftData();
+
+    setTimeout(() => {
+      closeClaim();
+      showTab("history");
+    }, 1600);
+
+  } catch (error) {
+    showMessage(error.message, "error", "claimMessage");
+    button.disabled = false;
+    button.textContent = "CONFIRM GIFT CLAIM";
+  }
+});
+
+async function loadGiftData() {
+  const data = await apiRequest("?action=list");
+
+  sessions = data.sessions || [];
+  gifts = data.gifts || [];
+  claims = data.my_claims || [];
+
+  renderGifts();
+
+  // Load full history with the associated gift names and images.
+  const historyData = await apiRequest("?action=my_claims");
+  claims = historyData.claims || [];
+
+  renderHistory();
+}
+
+async function initialisePage() {
+  if (!getToken()) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    await loadGiftData();
+  } catch (error) {
+    document.getElementById("giftGrid").innerHTML = `
+      <div class="empty">${escapeHtml(error.message)}</div>`;
+    document.getElementById("giftCount").textContent = "Unable to load";
+  }
+}
+
+initialisePage();
+</script>
+
+</body>
+</html>

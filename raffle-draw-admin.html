@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHRUH | Admin Raffle Draw</title>
+
+<style>
+:root {
+  --navy:#071426;
+  --navy2:#0d2038;
+  --gold:#d8ad48;
+  --gold2:#f2d27e;
+  --white:#fff;
+  --muted:#a8b5c8;
+  --border:rgba(255,255,255,.09);
+  --green:#36c98b;
+  --red:#ff7777;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 50% -20%,rgba(216,173,72,.12),transparent 40%),
+    var(--navy);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+header {
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(7,20,38,.95);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand span {color:var(--gold)}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.admin-label {
+  font-size:11px;
+  color:var(--muted);
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  font-family:inherit;
+}
+
+.back-btn {
+  background:transparent;
+  color:var(--gold2);
+  border:1px solid rgba(216,173,72,.4);
+  padding:9px 13px;
+  border-radius:9px;
+}
+
+.container {
+  width:min(1100px,94%);
+  margin:25px auto 60px;
+}
+
+.page-heading {
+  margin-bottom:22px;
+}
+
+.page-heading h1 {
+  margin:0 0 7px;
+  font-size:25px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.screen {display:none}
+.screen.active {display:block}
+
+.card {
+  background:linear-gradient(145deg,#10243e,#0b1b30);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:15px;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+
+.card h2 {
+  margin:0 0 14px;
+  font-size:16px;
+}
+
+.card h3 {
+  font-size:14px;
+  margin:0 0 10px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.stat {
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  padding:14px 10px;
+  border-radius:12px;
+}
+
+.stat strong {
+  display:block;
+  font-size:23px;
+  color:var(--gold2);
+  margin-bottom:5px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.session-list {
+  display:grid;
+  gap:10px;
+}
+
+.session {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  border-radius:11px;
+  flex-wrap:wrap;
+}
+
+.session h3 {
+  margin:0 0 6px;
+  font-size:14px;
+}
+
+.session p {
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.session-right {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.count {
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.primary {
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#182235;
+  padding:11px 16px;
+  border-radius:9px;
+}
+
+.secondary {
+  background:rgba(255,255,255,.07);
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:9px;
+}
+
+.success-btn {
+  background:var(--green);
+  color:#06251a;
+  padding:9px 12px;
+  border-radius:8px;
+}
+
+.danger-btn {
+  background:rgba(255,119,119,.12);
+  color:var(--red);
+  border:1px solid rgba(255,119,119,.25);
+  padding:9px 12px;
+  border-radius:8px;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.field {
+  margin-bottom:13px;
+}
+
+.field label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+input,select {
+  width:100%;
+  background:#08182b;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:9px;
+  padding:12px;
+  color:white;
+  outline:none;
+  font-size:13px;
+}
+
+input:focus,select:focus {
+  border-color:var(--gold);
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+  font-size:12px;
+}
+
+th,td {
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:middle;
+}
+
+th {
+  color:var(--gold2);
+  background:rgba(216,173,72,.06);
+  font-size:11px;
+}
+
+td {color:#e5ebf4}
+
+tr:last-child td {border-bottom:0}
+
+.select-winner {
+  width:18px;
+  height:18px;
+  accent-color:var(--gold);
+}
+
+.winner-input {
+  width:110px;
+  min-width:100px;
+  padding:8px;
+}
+
+.badge {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:10px;
+  background:rgba(216,173,72,.12);
+  color:var(--gold2);
+}
+
+.badge.green {
+  color:var(--green);
+  background:rgba(54,201,139,.1);
+}
+
+.badge.red {
+  color:var(--red);
+  background:rgba(255,119,119,.1);
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:14px;
+}
+
+.notice {
+  padding:12px;
+  background:rgba(216,173,72,.07);
+  border:1px solid rgba(216,173,72,.2);
+  border-radius:10px;
+  color:var(--gold2);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:14px;
+}
+
+.message {
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:13px;
+  font-size:12px;
+  display:none;
+  line-height:1.5;
+}
+
+.message.error {
+  display:block;
+  background:rgba(255,119,119,.1);
+  color:#ffaaaa;
+}
+
+.message.ok {
+  display:block;
+  background:rgba(54,201,139,.1);
+  color:#78e9b8;
+}
+
+.empty {
+  padding:28px 12px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.loader {
+  text-align:center;
+  padding:25px;
+  color:var(--gold2);
+  font-size:13px;
+}
+
+.winner-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+
+.winner-row:last-child {border-bottom:0}
+
+.winner-name {
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.winner-detail {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+@media(max-width:600px) {
+  header {padding:14px}
+  .brand {font-size:19px}
+  .container {width:93%;margin-top:20px}
+  .page-heading h1 {font-size:22px}
+  .stats {gap:7px}
+  .stat {padding:12px 8px}
+  .stat strong {font-size:19px}
+  .stat span {font-size:10px}
+  .card {padding:14px}
+  .form-grid {grid-template-columns:1fr}
+  .session {align-items:flex-start}
+  .session-right {width:100%;justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="header-right">
+    <span class="admin-label">ADMIN PANEL</span>
+    <button class="back-btn" onclick="goBack()">← Dashboard</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="page-heading">
+    <h1>Raffle Draw Management</h1>
+    <p>Manage mining session raffles, select winners, publish results and track payments.</p>
+  </div>
+
+  <div id="message" class="message"></div>
+
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen active">
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="totalSessions">0</strong>
+        <span>Mining Sessions</span>
+      </div>
+      <div class="stat">
+        <strong id="totalParticipants">0</strong>
+        <span>Raffle Participants</span>
+      </div>
+      <div class="stat">
+        <strong id="totalDraws">0</strong>
+        <span>Draws Created</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Mining Session Raffles</h2>
+      <p class="muted">Select a completed mining session to view its raffle entries and manage its draw.</p>
+      <div id="sessionList" class="session-list">
+        <div class="loader">Loading mining sessions...</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ENTRIES SCREEN -->
+  <section id="entriesScreen" class="screen">
+
+    <div class="card">
+      <button class="secondary" onclick="showScreen('homeScreen')">← Back to sessions</button>
+      <h2 id="entriesTitle" style="margin-top:17px">Raffle Participants</h2>
+      <p class="muted" id="entriesSubtitle"></p>
+
+      <div class="stats" style="margin-top:15px">
+        <div class="stat">
+          <strong id="participantTotal">0</strong>
+          <span>Eligible Participants</span>
+        </div>
+        <div class="stat">
+          <strong id="selectedTotal">0</strong>
+          <span>Selected Winners</span>
+        </div>
+        <div class="stat">
+          <strong id="prizeTotal">₦0</strong>
+          <span>Total Prize Amount</span>
+        </div>
+      </div>
+
+      <div id="drawStatusNotice"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Member</th>
+              <th>Member ID</th>
+              <th>Taps</th>
+              <th>G-Coins</th>
+              <th>Entered</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody">
+            <tr><td colspan="6" class="empty">Loading participants...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="winnerControls" style="margin-top:18px">
+        <div class="notice">
+          Select your winners manually. Enter each winner's Naira prize amount before creating the draw.
+        </div>
+
+        <div class="actions">
+          <button class="secondary" onclick="selectAllEligible()">Select all visible</button>
+          <button class="secondary" onclick="clearSelections()">Clear selections</button>
+        </div>
+
+        <div id="selectedWinners" style="margin-top:16px"></div>
+
+        <div class="actions">
+          <button class="primary" id="createDrawBtn" onclick="createDraw()">Create Raffle Draw</button>
+        </div>
+      </div>
+
+      <div id="publishedControls" style="display:none">
+        <div class="notice">This raffle draw has already been published. You can view winners and manage their payments.</div>
+        <button class="primary" onclick="openDrawDetails()">View Winner Details</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DRAW DETAILS SCREEN -->
+  <section id="detailsScreen" class="screen">
+
+    <div class="card">
+      <button class="secondary" onclick="showScreen('homeScreen')">← Back to sessions</button>
+      <h2 style="margin-top:17px">Raffle Draw Details</h2>
+      <p class="muted" id="drawDetailsSubtitle"></p>
+
+      <div class="stats" style="margin-top:15px">
+        <div class="stat">
+          <strong id="detailParticipants">0</strong>
+          <span>Participants</span>
+        </div>
+        <div class="stat">
+          <strong id="detailWinners">0</strong>
+          <span>Winners</span>
+        </div>
+        <div class="stat">
+          <strong id="detailPrize">₦0</strong>
+          <span>Total Prize</span>
+        </div>
+      </div>
+
+      <div id="winnerDetailsList"></div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-raffle-draw";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+
+let sessions = [];
+let currentSession = null;
+let currentEntries = [];
+let selectedWinners = new Map();
+let currentDraw = null;
+
+function goBack() {
+  window.location.href = "admin.html";
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  hideMessage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showMessage(message,type="ok") {
+  const el = document.getElementById("message");
+  el.textContent = message;
+  el.className = "message " + type;
+}
+
+function hideMessage() {
+  const el = document.getElementById("message");
+  el.textContent = "";
+  el.className = "message";
+}
+
+function money(value) {
+  return "₦" + Number(value || 0).toLocaleString("en-NG",{
+    minimumFractionDigits:0,
+    maximumFractionDigits:2
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+async function api(path="",options={}) {
+  if (!token) {
+    window.location.href = "admin-login.html";
+    throw new Error("Admin session expired. Please sign in again.");
+  }
+
+  const response = await fetch(API + path,{
+    ...options,
+    headers:{
+      "Authorization":"Bearer " + token,
+      "Content-Type":"application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "Request failed.");
+  }
+
+  return result;
+}
+
+async function loadSessions() {
+  const container = document.getElementById("sessionList");
+  container.innerHTML = '<div class="loader">Loading mining sessions...</div>';
+
+  try {
+    const result = await api("?action=list");
+    sessions = result.sessions || [];
+
+    document.getElementById("totalSessions").textContent = sessions.length;
+
+    document.getElementById("totalParticipants").textContent =
+      sessions.reduce((sum,s) => sum + Number(s.participant_count || 0),0);
+
+    document.getElementById("totalDraws").textContent =
+      sessions.filter(s => s.draw).length;
+
+    if (!sessions.length) {
+      container.innerHTML = '<div class="empty">No mining sessions found.</div>';
+      return;
+    }
+
+    container.innerHTML = sessions.map(session => {
+      const name = session.session_number === 1 ? "Morning" : "Afternoon";
+      const draw = session.draw;
+
+      let status = '<span class="badge">Not started</span>';
+
+      if (draw?.draw_status === "completed") {
+        status = '<span class="badge green">Published</span>';
+      } else if (draw) {
+        status = '<span class="badge">Draw pending</span>';
+      } else if (session.status === "completed") {
+        status = '<span class="badge green">Ready for draw</span>';
+      } else if (session.status === "active") {
+        status = '<span class="badge">Mining active</span>';
+      } else if (session.status === "cancelled") {
+        status = '<span class="badge red">Cancelled</span>';
+      }
+
+      return `
+        <div class="session">
+          <div>
+            <h3>${name} Mining Session</h3>
+            <p>
+              ${escapeHTML(session.session_date)} ·
+              ${new Date(session.starts_at).toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})}
+              –
+              ${new Date(session.ends_at).toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})}
+            </p>
+            <p style="margin-top:6px">${status}</p>
+          </div>
+
+          <div class="session-right">
+            <span class="count">${session.participant_count || 0} participants</span>
+            <button class="primary" onclick="openSession('${session.id}')">
+              ${draw ? "View Draw" : "Open"}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  } catch(error) {
+    container.innerHTML = '<div class="empty">Could not load sessions.</div>';
+    showMessage(error.message,"error");
+  }
+}
+
+async function openSession(id) {
+  hideMessage();
+
+  currentSession = sessions.find(s => s.id === id);
+  if (!currentSession) return;
+
+  selectedWinners.clear();
+
+  const name = currentSession.session_number === 1 ? "Morning" : "Afternoon";
+
+  document.getElementById("entriesTitle").textContent =
+    name + " Raffle Participants";
+
+  document.getElementById("entriesSubtitle").textContent =
+    currentSession.session_date + " · Session status: " + currentSession.status;
+
+  showScreen("entriesScreen");
+
+  const body = document.getElementById("entriesBody");
+  body.innerHTML = '<tr><td colspan="6" class="empty">Loading entries...</td></tr>';
+
+  try {
+    const result = await api(
+      "?action=entries&session_id=" + encodeURIComponent(id)
+    );
+
+    currentEntries = result.entries || [];
+
+    document.getElementById("participantTotal").textContent =
+      result.participant_count || currentEntries.length;
+
+    const draw = currentSession.draw;
+
+    if (draw) {
+      document.getElementById("winnerControls").style.display = "none";
+      document.getElementById("publishedControls").style.display =
+        draw.draw_status === "completed" ? "block" : "none";
+
+      if (draw.draw_status !== "completed") {
+        document.getElementById("winnerControls").style.display = "block";
+        document.getElementById("createDrawBtn").style.display = "none";
+        document.getElementById("drawStatusNotice").innerHTML =
+          '<div class="notice">A pending draw already exists for this session. Publish it from the draw details screen.</div>';
+      }
+    } else {
+      document.getElementById("winnerControls").style.display = "block";
+      document.getElementById("publishedControls").style.display = "none";
+      document.getElementById("createDrawBtn").style.display = "inline-block";
+
+      document.getElementById("drawStatusNotice").innerHTML =
+        currentSession.status === "completed"
+        ? '<div class="notice">This session is completed. You can now select raffle winners.</div>'
+        : '<div class="notice">Winner selection becomes available after this mining session is completed.</div>';
+    }
+
+    if (!currentEntries.length) {
+      body.innerHTML =
+        '<tr><td colspan="6" class="empty">No raffle entries were recorded for this session.</td></tr>';
+      document.getElementById("winnerControls").style.display = "none";
+      return;
+    }
+
+    body.innerHTML = currentEntries.map(entry => {
+      const member = entry.member || {};
+      const name = [member.first_name,member.last_name].filter(Boolean).join(" ");
+
+      const alreadySelected = entry.entry_status === "winner";
+      const disabled = currentSession.status !== "completed" ||
+        Boolean(draw) ||
+        entry.entry_status !== "entered";
+
+      return `
+        <tr>
+          <td>
+            <input
+              class="select-winner"
+              type="checkbox"
+              ${alreadySelected ? "checked" : ""}
+              ${disabled ? "disabled" : ""}
+              onchange="toggleWinner('${entry.registration_id}',this.checked)"
+              data-registration="${entry.registration_id}"
+            >
+          </td>
+          <td>${escapeHTML(name || "Member")}</td>
+          <td>${escapeHTML(member.member_id || "—")}</td>
+          <td>${Number(entry.taps || 0).toLocaleString()}</td>
+          <td>${Number(entry.mined_coins || 0).toLocaleString()}</td>
+          <td>${new Date(entry.entered_at).toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})}</td>
+        </tr>
+      `;
+    }).join("");
+
+    if (draw) {
+      await openDrawDetails();
+      return;
+    }
+
+    updateWinnerPreview();
+
+  } catch(error) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">Unable to load entries.</td></tr>';
+    showMessage(error.message,"error");
+  }
+}
+
+function toggleWinner(registrationId,checked) {
+  const entry = currentEntries.find(e => e.registration_id === registrationId);
+
+  if (!entry) return;
+
+  if (checked) {
+    selectedWinners.set(registrationId,{
+      registration_id:registrationId,
+      name:[
+        entry.member?.first_name,
+        entry.member?.last_name
+      ].filter(Boolean).join(" ") || "Member",
+      member_id:entry.member?.member_id || "—",
+      naira_amount:0
+    });
+  } else {
+    selectedWinners.delete(registrationId);
+  }
+
+  updateWinnerPreview();
+}
+
+function selectAllEligible() {
+  currentEntries
+    .filter(e => e.entry_status === "entered")
+    .forEach(e => toggleWinner(e.registration_id,true));
+
+  document.querySelectorAll(".select-winner:not(:disabled)").forEach(el => {
+    el.checked = true;
+  });
+}
+
+function clearSelections() {
+  selectedWinners.clear();
+
+  document.querySelectorAll(".select-winner").forEach(el => {
+    el.checked = false;
+  });
+
+  updateWinnerPreview();
+}
+
+function updatePrize(id,value) {
+  const winner = selectedWinners.get(id);
+  if (!winner) return;
+
+  winner.naira_amount = Math.max(0,Number(value || 0));
+
+  selectedWinners.set(id,winner);
+  updateWinnerTotals();
+}
+
+function updateWinnerPreview() {
+  const container = document.getElementById("selectedWinners");
+  const winners = [...selectedWinners.values()];
+
+  document.getElementById("selectedTotal").textContent = winners.length;
+
+  if (!winners.length) {
+    container.innerHTML = '<div class="empty">No winners selected yet.</div>';
+    updateWinnerTotals();
+    return;
+  }
+
+  container.innerHTML = `
+    <h3>Selected Winners</h3>
+    ${winners.map((winner,index) => `
+      <div class="winner-row">
+        <div>
+          <div class="winner-name">${index+1}. ${escapeHTML(winner.name)}</div>
+          <div class="winner-detail">${escapeHTML(winner.member_id)}</div>
+        </div>
+        <div style="width:130px">
+          <label class="muted">Prize amount (₦)</label>
+          <input
+            class="winner-input"
+            type="number"
+            min="0"
+            step="0.01"
+            value="${winner.naira_amount}"
+            onchange="updatePrize('${winner.registration_id}',this.value)"
+          >
+        </div>
+      </div>
+    `).join("")}
+  `;
+
+  updateWinnerTotals();
+}
+
+function updateWinnerTotals() {
+  const total = [...selectedWinners.values()].reduce(
+    (sum,w) => sum + Number(w.naira_amount || 0),0
+  );
+
+  document.getElementById("prizeTotal").textContent = money(total);
+}
+
+async function createDraw() {
+  hideMessage();
+
+  if (!currentSession || currentSession.status !== "completed") {
+    showMessage("Only completed mining sessions can have a raffle draw.","error");
+    return;
+  }
+
+  const winners = [...selectedWinners.values()];
+
+  if (!winners.length) {
+    showMessage("Please select at least one winner.","error");
+    return;
+  }
+
+  if (winners.some(w => !Number.isFinite(Number(w.naira_amount)) || Number(w.naira_amount) < 0)) {
+    showMessage("Check the prize amounts.","error");
+    return;
+  }
+
+  if (!confirm(
+    "Create this raffle draw with " + winners.length + " winners?"
+  )) return;
+
+  const button = document.getElementById("createDrawBtn");
+  button.disabled = true;
+  button.textContent = "Creating...";
+
+  try {
+    const result = await api("",{
+      method:"POST",
+      body:JSON.stringify({
+        action:"create_draw",
+        session_id:currentSession.id,
+        winners:winners.map(w => ({
+          registration_id:w.registration_id,
+          naira_amount:Number(w.naira_amount)
+        }))
+      })
+    });
+
+    showMessage(result.message || "Raffle draw created.");
+    await loadSessions();
+
+    const refreshed = sessions.find(s => s.id === currentSession.id);
+    if (refreshed) currentSession = refreshed;
+
+    if (currentSession?.draw) {
+      await openDrawDetails();
+    }
+
+  } catch(error) {
+    showMessage(error.message,"error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Raffle Draw";
+  }
+}
+
+async function openDrawDetails() {
+  if (!currentSession?.draw) return;
+
+  showScreen("detailsScreen");
+
+  const drawId = currentSession.draw.id;
+
+  document.getElementById("winnerDetailsList").innerHTML =
+    '<div class="loader">Loading winner details...</div>';
+
+  try {
+    const result = await api(
+      "?action=details&draw_id=" + encodeURIComponent(drawId)
+    );
+
+    currentDraw = result.draw;
+    const winners = result.winners || [];
+
+    const totalPrize = winners.reduce(
+      (sum,w) => sum + Number(w.naira_amount || 0),0
+    );
+
+    document.getElementById("drawDetailsSubtitle").textContent =
+      (result.session.session_number === 1 ? "Morning" : "Afternoon") +
+      " session · " + result.session.session_date;
+
+    document.getElementById("detailParticipants").textContent =
+      result.draw.participant_count;
+
+    document.getElementById("detailWinners").textContent =
+      winners.length;
+
+    document.getElementById("detailPrize").textContent =
+      money(totalPrize);
+
+    const container = document.getElementById("winnerDetailsList");
+
+    container.innerHTML = `
+      <div class="notice">
+        Draw status:
+        <strong>${escapeHTML(result.draw.draw_status)}</strong>
+      </div>
+
+      ${result.draw.draw_status === "pending" ? `
+        <button class="primary" onclick="publishDraw()" style="margin-bottom:16px">
+          Publish Raffle Results
+        </button>
+      ` : ""}
+
+      <h3>Selected Winners and Payments</h3>
+
+      ${winners.map(w => `
+        <div class="card" style="margin-top:10px">
+          <div class="winner-row">
+            <div>
+              <div class="winner-name">Winner #${w.winner_number}</div>
+              <div class="winner-detail">Member record: ${escapeHTML(w.registration_id)}</div>
+              <div class="winner-detail">Prize: ${money(w.naira_amount)}</div>
+              <div class="winner-detail">Coins mined: ${Number(w.mined_coins || 0).toLocaleString()}</div>
+            </div>
+            <div>
+              <span class="badge ${w.payout_status === "paid" ? "green" : ""}">
+                ${escapeHTML(w.payout_status || "pending")}
+              </span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="winner-detail">
+              Claim status: ${escapeHTML(w.claim_status)}
+            </div>
+
+            ${
+              w.claim_status === "submitted" ? `
+                <div class="winner-detail" style="margin-top:8px">
+                  Bank: ${escapeHTML(w.bank_name || "—")}<br>
+                  Account name: ${escapeHTML(w.account_name || "—")}<br>
+                  Account number: ${escapeHTML(w.account_number || "—")}
+                </div>
+              ` : `
+                <div class="muted" style="margin-top:8px">
+                  Winner has not submitted bank details yet.
+                </div>
+              `
+            }
+
+            ${
+              w.payout_status !== "paid" && w.claim_status === "submitted" ? `
+                <button class="success-btn"
+                  style="margin-top:12px"
+                  onclick="markPaid('${w.id}')">
+                  Mark Payment as Paid
+                </button>
+              ` : ""
+            }
+
+            ${
+              w.payout_status === "paid" ? `
+                <div class="winner-detail" style="margin-top:8px">
+                  Paid: ${w.payout_paid_at ? new Date(w.payout_paid_at).toLocaleString("en-NG") : "Recorded"}
+                </div>
+              ` : ""
+            }
+          </div>
+        </div>
+      `).join("")}
+    `;
+
+  } catch(error) {
+    document.getElementById("winnerDetailsList").innerHTML =
+      '<div class="empty">Could not load winner details.</div>';
+
+    showMessage(error.message,"error");
+  }
+}
+
+async function publishDraw() {
+  if (!currentDraw) return;
+
+  if (!confirm("Publish the raffle results and notify the selected winners?")) {
+    return;
+  }
+
+  try {
+    const result = await api("",{
+      method:"POST",
+      body:JSON.stringify({
+        action:"publish_draw",
+        draw_id:currentDraw.id
+      })
+    });
+
+    showMessage(result.message || "Raffle results published.");
+    await loadSessions();
+
+    currentSession = sessions.find(s => s.id === currentSession.id);
+    await openDrawDetails();
+
+  } catch(error) {
+    showMessage(error.message,"error");
+  }
+}
+
+async function markPaid(winnerId) {
+  if (!confirm("Confirm that this raffle winner has received the payment?")) {
+    return;
+  }
+
+  try {
+    const result = await api("",{
+      method:"POST",
+      body:JSON.stringify({
+        action:"mark_paid",
+        winner_id:winnerId
+      })
+    });
+
+    showMessage(result.message || "Payment marked as paid.");
+    await openDrawDetails();
+
+  } catch(error) {
+    showMessage(error.message,"error");
+  }
+}
+
+if (!token) {
+  window.location.href = "admin-login.html";
+} else {
+  loadSessions();
+}
+</script>
+
+</body>
+</html>

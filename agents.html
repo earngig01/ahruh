@@ -227,7 +227,7 @@ body:after{width:200px;height:200px;background:#b47b23;bottom:100px;right:-140px
     </div>
     <div class="progress-meta"><span>Agent qualification</span><strong id="progressPercent">0%</strong></div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-meta"><span>0 referrals</span><strong>100 required</strong></div>
+    <div class="progress-meta"><span id="progressReferralLabel">0 referrals</span><strong>100 required</strong></div>
     <div class="milestone">
       <div class="milestone-icon">♛</div>
       <div><strong>Agent membership milestone</strong><small>Reach 100 verified direct referrals to unlock your application.</small></div>
@@ -458,6 +458,11 @@ function showApplication(data){
 
   $("referralCount").textContent=count;
   $("verifiedCount").textContent=count;
+
+  // Keep the progress label synchronized with the verified count.
+  $("progressReferralLabel").textContent=
+    count+" "+(count===1?"referral":"referrals");
+
   $("progressPercent").textContent=percent+"%";
   $("progressFill").style.width=percent+"%";
 

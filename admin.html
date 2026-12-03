@@ -8,7 +8,7 @@
 <title>AHRUH | Admin Dashboard</title>
 
 <style>
-:root {
+:root{
   --navy:#07152d;
   --gold:#e8b84e;
   --gold-light:#ffe3a0;
@@ -19,7 +19,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  min-height:100vh;color:var(--white);
+  min-height:100vh;
+  color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
   background:radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),linear-gradient(150deg,#081a34,#061329 70%,#030a17);
 }
@@ -261,15 +262,42 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <section class="modules">
-    <button class="module" data-module="Members"><div class="module-icon">♙</div><span class="module-arrow">›</span><h3>Members</h3><p>View and manage registered members.</p></button>
-    <button class="module" data-module="Mining Control"><div class="module-icon">◈</div><span class="module-arrow">›</span><h3>Mining Control</h3><p>Manage launch, mining days and sessions.</p></button>
-    <button class="module" data-module="Agents"><div class="module-icon">♛</div><span class="module-arrow">›</span><h3>Agents</h3><p>Review applications and manage Agents.</p></button>
-    <button class="module" data-module="Raffle Draw"><div class="module-icon">🎟</div><span class="module-arrow">›</span><h3>Raffle Draw</h3><p>View raffle entries, draws and winners.</p></button>
-    <button class="module" data-module="Competitions"><div class="module-icon">🏆</div><span class="module-arrow">›</span><h3>Competitions</h3><p>Create and manage competitions.</p></button>
-    <button class="module" data-module="Gift Draw"><div class="module-icon">🎁</div><span class="module-arrow">›</span><h3>Gift Draw</h3><p>Publish gifts and manage member claims.</p></button>
-    <button class="module" data-module="Referrals"><div class="module-icon">♧</div><span class="module-arrow">›</span><h3>Referrals</h3><p>Monitor verified referrals and activity.</p></button>
-    <button class="module" data-module="Payment Management"><div class="module-icon">₦</div><span class="module-arrow">›</span><h3>Payment Management</h3><p>Registration income, mining payments and withdrawals.</p></button>
-    <button class="module" data-module="Platform Settings"><div class="module-icon">⚙</div><span class="module-arrow">›</span><h3>Platform Settings</h3><p>Manage platform-wide settings.</p></button>
+    <button class="module" data-module="Members">
+      <div class="module-icon">♙</div><span class="module-arrow">›</span>
+      <h3>Members</h3><p>View and manage registered members.</p>
+    </button>
+    <button class="module" data-module="Mining Control">
+      <div class="module-icon">◈</div><span class="module-arrow">›</span>
+      <h3>Mining Control</h3><p>Manage launch, mining days and sessions.</p>
+    </button>
+    <button class="module" data-module="Agents">
+      <div class="module-icon">♛</div><span class="module-arrow">›</span>
+      <h3>Agents</h3><p>Review applications and manage Agents.</p>
+    </button>
+    <button class="module" data-module="Raffle Draw">
+      <div class="module-icon">🎟</div><span class="module-arrow">›</span>
+      <h3>Raffle Draw</h3><p>View raffle entries, draws and winners.</p>
+    </button>
+    <button class="module" data-module="Competitions">
+      <div class="module-icon">🏆</div><span class="module-arrow">›</span>
+      <h3>Competitions</h3><p>Create and manage competitions.</p>
+    </button>
+    <button class="module" data-module="Gift Draw">
+      <div class="module-icon">🎁</div><span class="module-arrow">›</span>
+      <h3>Gift Draw</h3><p>Publish gifts and manage member claims.</p>
+    </button>
+    <button class="module" data-module="Referrals">
+      <div class="module-icon">♧</div><span class="module-arrow">›</span>
+      <h3>Referrals</h3><p>Monitor verified referrals and activity.</p>
+    </button>
+    <button class="module" data-module="Payment Management">
+      <div class="module-icon">₦</div><span class="module-arrow">›</span>
+      <h3>Payment Management</h3><p>Registration income, mining payments and withdrawals.</p>
+    </button>
+    <button class="module" data-module="Platform Settings">
+      <div class="module-icon">⚙</div><span class="module-arrow">›</span>
+      <h3>Platform Settings</h3><p>Manage platform-wide settings.</p>
+    </button>
   </section>
 
   <section class="notice">
@@ -287,13 +315,29 @@ button{font:inherit;cursor:pointer}
   </div>
   <div class="subsection-title">INCOME</div>
   <div class="payment-options">
-    <button class="option-card" data-screen="registrationScreen"><div class="option-icon">♙</div><div><h3>Registration Payments</h3><p>Registration payment records and total fees received.</p></div><span class="option-arrow">›</span></button>
-    <button class="option-card" data-screen="miningPaymentsScreen"><div class="option-icon">◈</div><div><h3>Mining Session Payments</h3><p>Payments received for each mining session.</p></div><span class="option-arrow">›</span></button>
+    <button class="option-card" data-screen="registrationScreen">
+      <div class="option-icon">♙</div>
+      <div><h3>Registration Payments</h3><p>Registration payment records and total fees received.</p></div>
+      <span class="option-arrow">›</span>
+    </button>
+    <button class="option-card" data-screen="miningPaymentsScreen">
+      <div class="option-icon">◈</div>
+      <div><h3>Mining Session Payments</h3><p>Payments received for each mining session.</p></div>
+      <span class="option-arrow">›</span>
+    </button>
   </div>
   <div class="subsection-title">WITHDRAWALS</div>
   <div class="payment-options">
-    <button class="option-card" data-screen="raffleSessionsScreen"><div class="option-icon">🎟</div><div><h3>Raffle Payments</h3><p>Raffle winner withdrawal records.</p></div><span class="option-arrow">›</span></button>
-    <button class="option-card" data-screen="agentSessionsScreen"><div class="option-icon">♛</div><div><h3>Agent Payments</h3><p>Approved Agent withdrawal records.</p></div><span class="option-arrow">›</span></button>
+    <button class="option-card" data-screen="raffleSessionsScreen">
+      <div class="option-icon">🎟</div>
+      <div><h3>Raffle Payments</h3><p>Raffle winner withdrawal records.</p></div>
+      <span class="option-arrow">›</span>
+    </button>
+    <button class="option-card" data-screen="agentSessionsScreen">
+      <div class="option-icon">♛</div>
+      <div><h3>Agent Payments</h3><p>Approved Agent withdrawal records.</p></div>
+      <span class="option-arrow">›</span>
+    </button>
   </div>
 </section>
 
@@ -412,6 +456,7 @@ async function getPaymentData(type,parameters={}) {
     headers:{"Authorization":`Bearer ${token}`}
   });
   const result = await response.json();
+
   if (!response.ok || !result.success) {
     throw new Error(result.message || "Unable to retrieve payment records.");
   }
@@ -844,23 +889,37 @@ document.querySelectorAll("[data-screen]").forEach(button => {
   });
 });
 
-// DASHBOARD MODULES
+// DASHBOARD MODULE NAVIGATION
 document.querySelectorAll(".module").forEach(button => {
   button.addEventListener("click",() => {
     const module = button.dataset.module;
 
     if (module==="Payment Management") {
       showScreen("paymentHomeScreen");
+
+    } else if (module==="Members") {
+      window.location.href = "members-admin.html";
+
+    } else if (module==="Agents") {
+      window.location.href = "agents-admin.html";
+
+    } else if (module==="Referrals") {
+      window.location.href = "referrals-admin.html";
+
+    } else if (module==="Platform Settings") {
+      window.location.href = "platform-settings-admin.html";
+
     } else if (module==="Gift Draw") {
       window.location.href = "gift-draw-admin.html";
+
     } else if (module==="Competitions") {
       window.location.href = "competition-admin.html";
+
     } else if (module==="Mining Control") {
       window.location.href = "mining-control-admin.html";
+
     } else if (module==="Raffle Draw") {
       window.location.href = "raffle-draw-admin.html";
-    } else {
-      alert(module+" management will be connected in its own development step.");
     }
   });
 });

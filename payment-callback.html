@@ -150,7 +150,6 @@
   </main>
 
   <script>
-    // AHRUH payment verification now uses Supabase.
     const API_URL =
       "https://feihiswrariohtdxmfkl.supabase.co/functions/v1";
 
@@ -170,6 +169,7 @@
       spinner.style.display = "none";
       successIcon.style.display = "none";
       failureIcon.style.display = "flex";
+
       heading.textContent = "Payment Not Confirmed";
       message.textContent = text;
       retryButton.style.display = "inline-block";
@@ -184,12 +184,14 @@
       successIcon.style.display = "flex";
 
       heading.textContent = "Payment Confirmed!";
+
       message.textContent =
         "Your AHRUH registration payment has been verified. Your membership ID is shown below. You can now continue to sign in.";
 
-      memberIdBox.textContent = "Membership ID: " + result.member_id;
-      memberIdBox.style.display = "block";
+      memberIdBox.textContent =
+        "Membership ID: " + result.member_id;
 
+      memberIdBox.style.display = "block";
       loginButton.style.display = "inline-block";
 
       support.textContent =
@@ -202,13 +204,21 @@
 
       const params = new URLSearchParams(window.location.search);
 
-      const transactionId = params.get("transaction_id");
-      const txRef = params.get("tx_ref");
-      const paymentStatus = params.get("status");
+      const transactionId =
+        params.get("transaction_id") ||
+        params.get("transactionId") ||
+        "";
 
-      if (!transactionId || !txRef || paymentStatus !== "successful") {
+      const txRef =
+        params.get("tx_ref") ||
+        params.get("txRef") ||
+        "";
+
+      // The transaction reference is required to locate
+      // the original AHRUH registration.
+      if (!txRef) {
         showFailure(
-          "We could not confirm a successful payment. If you completed payment, please contact AHRUH support."
+          "We could not find your payment reference. If you completed payment, please contact AHRUH support before trying again."
         );
         return;
       }
@@ -237,7 +247,8 @@
           !result.member_id
         ) {
           throw new Error(
-            result.message || "Payment verification failed."
+            result.message ||
+            "Flutterwave could not confirm this payment."
           );
         }
 

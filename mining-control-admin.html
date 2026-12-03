@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Mining Control</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --line:rgba(255,255,255,.09);
+  --green:#40d99a;
+  --red:#ff7777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+button,input{font:inherit}
+.app{max-width:760px;margin:auto;padding:17px 16px 40px}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 2px 20px;
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:27px;font-weight:950;letter-spacing:3px}
+.brand span{color:var(--gold)}
+.admin-label{font-size:11px;font-weight:800}
+.admin-role{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
+.back-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:white;
+  border-radius:9px;
+  padding:10px 13px;
+  font-size:10px;
+  font-weight:800;
+  margin:22px 0 18px;
+  cursor:pointer;
+}
+.heading{margin-bottom:22px}
+.eyebrow{
+  color:var(--gold);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+h1{font-size:25px;margin:9px 0 7px}
+.heading p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.card{
+  padding:17px;
+  margin-bottom:13px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
+}
+.card h2{
+  font-size:13px;
+  color:var(--gold-light);
+  margin-bottom:8px;
+}
+.description{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+.switch-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+}
+.switch-copy{flex:1}
+.switch-copy strong{
+  display:block;
+  font-size:11px;
+  margin-bottom:5px;
+}
+.switch-copy small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.5;
+}
+.switch{
+  position:relative;
+  width:47px;
+  height:26px;
+  flex-shrink:0;
+}
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+.slider{
+  position:absolute;
+  inset:0;
+  cursor:pointer;
+  background:#526176;
+  border-radius:30px;
+  transition:.2s;
+}
+.slider:before{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  left:4px;
+  top:4px;
+  background:white;
+  border-radius:50%;
+  transition:.2s;
+}
+.switch input:checked + .slider{background:#229d72}
+.switch input:checked + .slider:before{
+  transform:translateX(21px);
+}
+.date-label{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin:13px 0 7px;
+}
+input[type="datetime-local"]{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.13);
+  outline:none;
+  color:white;
+  background:#0b203b;
+  color-scheme:dark;
+  font-size:11px;
+}
+.status{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+.status-dot{
+  width:8px;
+  height:8px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--gold);
+}
+.status.success .status-dot{background:var(--green)}
+.status.error .status-dot{background:var(--red)}
+.save-button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#d99e31,#ffe09a,#d99e31);
+  color:#172238;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:.7px;
+  cursor:pointer;
+}
+.save-button:disabled{opacity:.55;cursor:not-allowed}
+.footer{
+  text-align:center;
+  color:#7187a2;
+  font-size:9px;
+  margin-top:25px;
+}
+@media(max-width:420px){
+  .app{padding:12px}
+  h1{font-size:22px}
+  .card{padding:14px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <div>
+    <div class="admin-label">SUPERVISOR</div>
+    <div class="admin-role">SYSTEM ADMIN</div>
+  </div>
+</header>
+
+<button class="back-button" id="backButton">
+  ← Back to Admin Dashboard
+</button>
+
+<section class="heading">
+  <div class="eyebrow">PLATFORM MANAGEMENT</div>
+  <h1>Mining Control</h1>
+  <p>
+    Control the official platform launch, daily mining availability
+    and individual mining sessions.
+  </p>
+</section>
+
+<div id="statusMessage" class="status">
+  <span class="status-dot"></span>
+  <span id="statusText">Loading mining settings...</span>
+</div>
+
+<section class="card">
+  <h2>Official Platform Launch</h2>
+  <p class="description">
+    Keep this switch OFF until you are ready for the official launch.
+    The selected launch date and time must also have arrived before
+    members can access mining.
+  </p>
+
+  <div class="switch-row">
+    <div class="switch-copy">
+      <strong>Enable Official Launch</strong>
+      <small>Allows mining to become available after the launch date and time.</small>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="launchEnabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <label class="date-label" for="launchAt">
+    Official Launch Date and Time
+  </label>
+  <input type="datetime-local" id="launchAt">
+</section>
+
+<section class="card">
+  <h2>Daily Mining Availability</h2>
+  <p class="description">
+    Switch this OFF to disable all mining sessions for the day.
+    When disabled, members cannot join either session.
+  </p>
+
+  <div class="switch-row">
+    <div class="switch-copy">
+      <strong>Enable Mining for the Day</strong>
+      <small>Controls the availability of both daily mining sessions.</small>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="dailyEnabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Morning Mining</h2>
+  <p class="description">
+    Scheduled mining period: 6:00 AM – 10:00 AM WAT.
+  </p>
+
+  <div class="switch-row">
+    <div class="switch-copy">
+      <strong>Enable Morning Session</strong>
+      <small>Members can join the morning session when all launch and daily controls permit it.</small>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="morningEnabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Afternoon Mining</h2>
+  <p class="description">
+    Scheduled mining period: 2:00 PM – 6:00 PM WAT.
+  </p>
+
+  <div class="switch-row">
+    <div class="switch-copy">
+      <strong>Enable Afternoon Session</strong>
+      <small>Members can join the afternoon session when all launch and daily controls permit it.</small>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="afternoonEnabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+</section>
+
+<button class="save-button" id="saveButton">
+  SAVE MINING SETTINGS
+</button>
+
+<div class="footer">
+  AHRUH ADMINISTRATION · SECURE MINING CONTROL
+</div>
+
+</div>
+
+<script>
+const API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-mining-control";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+const username = sessionStorage.getItem("ahruh_admin_username");
+
+if (!token || username !== "supervisor") {
+  window.location.replace("admin-login.html");
+}
+
+const launchEnabled = document.getElementById("launchEnabled");
+const launchAt = document.getElementById("launchAt");
+const dailyEnabled = document.getElementById("dailyEnabled");
+const morningEnabled = document.getElementById("morningEnabled");
+const afternoonEnabled = document.getElementById("afternoonEnabled");
+const saveButton = document.getElementById("saveButton");
+const statusMessage = document.getElementById("statusMessage");
+const statusText = document.getElementById("statusText");
+
+function showStatus(message, type = "") {
+  statusMessage.className = "status" + (type ? " " + type : "");
+  statusText.textContent = message;
+}
+
+function toLocalDateTime(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const local = new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  );
+
+  return local.toISOString().slice(0, 16);
+}
+
+async function requestSettings(method, body = null) {
+  const options = {
+    method,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (body !== null) {
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(API, options);
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.message || "Unable to process mining settings."
+    );
+  }
+
+  return result;
+}
+
+async function loadSettings() {
+  saveButton.disabled = true;
+  showStatus("Loading your saved mining settings...");
+
+  try {
+    const result = await requestSettings("GET");
+    const settings = result.settings;
+
+    launchEnabled.checked = settings.launch_enabled === true;
+    launchAt.value = toLocalDateTime(settings.launch_at);
+
+    dailyEnabled.checked =
+      settings.daily_mining_enabled === true;
+
+    morningEnabled.checked =
+      settings.morning_session_enabled === true;
+
+    afternoonEnabled.checked =
+      settings.afternoon_session_enabled === true;
+
+    showStatus("Mining settings loaded successfully.", "success");
+  } catch (error) {
+    showStatus(error.message || "Unable to load mining settings.", "error");
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
+async function saveSettings() {
+  if (launchEnabled.checked && !launchAt.value) {
+    showStatus(
+      "Please select the official launch date and time before enabling launch.",
+      "error"
+    );
+    launchAt.focus();
+    return;
+  }
+
+  let launchDate = null;
+
+  if (launchAt.value) {
+    const parsed = new Date(launchAt.value);
+
+    if (Number.isNaN(parsed.getTime())) {
+      showStatus("Please enter a valid launch date and time.", "error");
+      return;
+    }
+
+    launchDate = parsed.toISOString();
+  }
+
+  const payload = {
+    launch_enabled: launchEnabled.checked,
+    launch_at: launchDate,
+    daily_mining_enabled: dailyEnabled.checked,
+    morning_session_enabled: morningEnabled.checked,
+    afternoon_session_enabled: afternoonEnabled.checked
+  };
+
+  saveButton.disabled = true;
+  saveButton.textContent = "SAVING...";
+  showStatus("Saving mining settings...");
+
+  try {
+    const result = await requestSettings("POST", payload);
+    const settings = result.settings;
+
+    launchEnabled.checked = settings.launch_enabled === true;
+    launchAt.value = toLocalDateTime(settings.launch_at);
+    dailyEnabled.checked = settings.daily_mining_enabled === true;
+    morningEnabled.checked = settings.morning_session_enabled === true;
+    afternoonEnabled.checked = settings.afternoon_session_enabled === true;
+
+    showStatus(
+      result.message || "Mining settings saved successfully.",
+      "success"
+    );
+  } catch (error) {
+    showStatus(error.message || "Unable to save mining settings.", "error");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "SAVE MINING SETTINGS";
+  }
+}
+
+saveButton.addEventListener("click", saveSettings);
+
+document.getElementById("backButton").addEventListener("click", () => {
+  window.location.href = "admin.html";
+});
+
+document.getElementById("launchEnabled").addEventListener("change", () => {
+  if (launchEnabled.checked && !launchAt.value) {
+    showStatus(
+      "Remember to set the official launch date and time before saving."
+    );
+  }
+});
+
+loadSettings();
+</script>
+</body>
+</html>

@@ -18,9 +18,7 @@
   --muted:#687789;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -29,10 +27,7 @@ body {
   font-family:Arial,sans-serif;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color:inherit; text-decoration:none; }
 
 .app {
   max-width:520px;
@@ -68,10 +63,7 @@ a {
   cursor:pointer;
 }
 
-.icon-button svg {
-  width:25px;
-  height:25px;
-}
+.icon-button svg { width:25px; height:25px; }
 
 .brand {
   display:flex;
@@ -96,6 +88,26 @@ a {
 .top-actions {
   display:flex;
   align-items:center;
+}
+
+.notification-trigger { position:relative; }
+
+.notification-badge {
+  position:absolute;
+  top:1px;
+  right:0;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:20px;
+  background:#d93636;
+  color:#fff;
+  font-size:10px;
+  font-weight:bold;
+  line-height:17px;
+  text-align:center;
+  border:1px solid var(--navy-deep);
+  display:none;
 }
 
 /* WELCOME SECTION */
@@ -153,10 +165,7 @@ a {
   text-shadow:0 0 18px rgba(229,189,97,.12);
 }
 
-.welcome {
-  position:relative;
-  z-index:1;
-}
+.welcome { position:relative; z-index:1; }
 
 .eyebrow {
   margin:0 0 7px;
@@ -172,9 +181,7 @@ h1 {
   line-height:1.2;
 }
 
-h1 span {
-  color:var(--gold);
-}
+h1 span { color:var(--gold); }
 
 .member-line {
   margin-top:9px;
@@ -195,9 +202,7 @@ h1 span {
 
 /* MAIN DASHBOARD */
 
-main {
-  padding:19px 15px 22px;
-}
+main { padding:19px 15px 22px; }
 
 .section-heading {
   display:flex;
@@ -206,10 +211,7 @@ main {
   margin:2px 3px 13px;
 }
 
-.section-heading h2 {
-  margin:0;
-  font-size:17px;
-}
+.section-heading h2 { margin:0; font-size:17px; }
 
 .section-heading span {
   color:var(--muted);
@@ -237,9 +239,7 @@ main {
   transition:.2s;
 }
 
-.tile:active {
-  transform:scale(.97);
-}
+.tile:active { transform:scale(.97); }
 
 .tile-icon {
   width:46px;
@@ -252,14 +252,9 @@ main {
   color:var(--gold-dark);
 }
 
-.tile-icon svg {
-  width:25px;
-  height:25px;
-}
+.tile-icon svg { width:25px; height:25px; }
 
-.tile strong {
-  font-size:14px;
-}
+.tile strong { font-size:14px; }
 
 .tile small {
   color:var(--muted);
@@ -309,10 +304,7 @@ main {
   background:transparent;
 }
 
-.nav-item svg {
-  width:21px;
-  height:21px;
-}
+.nav-item svg { width:21px; height:21px; }
 
 .nav-item.active {
   color:var(--gold-dark);
@@ -354,9 +346,7 @@ main {
   box-shadow:8px 0 30px rgba(0,0,0,.2);
 }
 
-.menu-overlay.show .side-menu {
-  transform:translateX(0);
-}
+.menu-overlay.show .side-menu { transform:translateX(0); }
 
 .menu-header {
   padding:25px 20px;
@@ -396,9 +386,7 @@ main {
   font-size:12px;
 }
 
-.menu-list {
-  padding:12px;
-}
+.menu-list { padding:12px; }
 
 .menu-link {
   display:flex;
@@ -411,9 +399,7 @@ main {
   border-bottom:1px solid #edf0f3;
 }
 
-.menu-link:active {
-  background:#fff6df;
-}
+.menu-link:active { background:#fff6df; }
 
 .menu-link span:first-child {
   width:25px;
@@ -469,41 +455,109 @@ main {
   cursor:pointer;
 }
 
+.notification-toolbar {
+  padding:12px 15px 0;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.mark-all-read {
+  border:0;
+  background:#fff5dc;
+  color:#765515;
+  padding:8px 11px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.mark-all-read:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
 .notification-content {
-  padding:30px 20px;
-  text-align:center;
+  padding:12px 14px 24px;
   color:var(--muted);
   font-size:13px;
-  line-height:1.6;
+  line-height:1.5;
 }
 
-.notification-bell {
-  width:65px;
-  height:65px;
-  margin:0 auto 16px;
+.notification-item {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px 12px;
+  margin:0 0 9px;
+  border:1px solid #e8edf2;
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+.notification-item.unread {
+  background:#fffaf0;
+  border-color:#ead39c;
+}
+
+.notification-item-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:5px;
+}
+
+.notification-item-title {
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+.notification-unread-dot {
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
   border-radius:50%;
-  background:#fff5dc;
-  display:grid;
-  place-items:center;
-  color:var(--gold-dark);
+  background:#d69b22;
 }
 
-.notification-bell svg {
-  width:32px;
-  height:32px;
+.notification-item-message {
+  font-size:12px;
+  color:#526174;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
-.notification-content strong {
+.notification-item-date {
+  display:block;
+  margin-top:8px;
+  font-size:10px;
+  color:#8793a1;
+}
+
+.notification-empty {
+  padding:45px 10px;
+  text-align:center;
+}
+
+.notification-empty strong {
   display:block;
   color:var(--navy);
   font-size:16px;
   margin-bottom:7px;
 }
 
+.notification-error {
+  padding:25px 10px;
+  text-align:center;
+  color:#a33;
+}
+
 @media(min-width:600px) {
-  body {
-    padding:22px 0;
-  }
+  body { padding:22px 0; }
 
   .app {
     min-height:calc(100vh - 44px);
@@ -524,8 +578,6 @@ main {
 
   <header class="topbar">
 
-    <!-- LEFT MENU BUTTON -->
-
     <button class="icon-button"
       onclick="openMenu()"
       aria-label="Open menu">
@@ -541,12 +593,11 @@ main {
       AHRUH
     </a>
 
-    <!-- REAL NOTIFICATION BELL -->
-
     <div class="top-actions">
-      <button class="icon-button"
+      <button class="icon-button notification-trigger"
         onclick="openNotifications()"
         aria-label="Notifications">
+        <span class="notification-badge" id="notificationBadge" aria-live="polite"></span>
         <svg viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="1.8"
           stroke-linecap="round" stroke-linejoin="round">
@@ -558,7 +609,6 @@ main {
 
   </header>
 
-
   <section class="hero">
 
     <div class="coin-watermark" aria-hidden="true">
@@ -566,7 +616,6 @@ main {
     </div>
 
     <div class="welcome">
-
       <p class="eyebrow">WELCOME BACK</p>
 
       <h1>
@@ -578,11 +627,9 @@ main {
       </p>
 
       <span class="member-badge">MEMBER</span>
-
     </div>
 
   </section>
-
 
   <main>
 
@@ -675,9 +722,6 @@ main {
 
   </main>
 
-
-  <!-- BOTTOM NAVIGATION -->
-
   <nav class="bottom-nav">
 
     <a class="nav-item active" href="dashboard.html">
@@ -708,7 +752,6 @@ main {
   </nav>
 
 </div>
-
 
 <!-- LEFT SLIDE-OUT MENU -->
 
@@ -783,7 +826,6 @@ main {
 
 </div>
 
-
 <!-- RIGHT NOTIFICATIONS PANEL -->
 
 <div class="notification-overlay"
@@ -802,30 +844,24 @@ main {
       </button>
     </div>
 
-    <div class="notification-content">
+    <div class="notification-toolbar">
+      <button class="mark-all-read"
+        id="markAllReadButton"
+        onclick="markAllNotificationsRead()"
+        disabled>
+        Mark all as read
+      </button>
+    </div>
 
-      <div class="notification-bell">
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-          <path d="M10 21h4"/>
-        </svg>
-      </div>
-
-      <strong>You're all caught up!</strong>
-
-      <p>
-        New AHRUH announcements and account updates
-        will appear here.
-      </p>
-
+    <div class="notification-content"
+      id="notificationContent"
+      aria-live="polite">
+      <div class="notification-empty">Loading notifications...</div>
     </div>
 
   </aside>
 
 </div>
-
 
 <script>
 
@@ -851,6 +887,304 @@ document.getElementById("menu-member-name").textContent =
 
 document.getElementById("menu-member-id").textContent =
   memberId ? "Member ID: " + memberId : "Member account";
+
+
+// MEMBER NOTIFICATIONS
+
+const NOTIFICATIONS_API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-notifications";
+
+let notificationItems = [];
+
+function notificationToken() {
+  return localStorage.getItem("ahruh_token") || "";
+}
+
+function updateNotificationBadge(count) {
+  const badge = document.getElementById("notificationBadge");
+  const total = Number(count) || 0;
+
+  badge.textContent = total > 99 ? "99+" : String(total);
+  badge.style.display = total > 0 ? "block" : "none";
+}
+
+function formatNotificationDate(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString("en-NG", {
+    timeZone: "Africa/Lagos",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  }) + " WAT";
+}
+
+function showNotificationMessage(message, isError) {
+  const content = document.getElementById("notificationContent");
+  content.replaceChildren();
+
+  const box = document.createElement("div");
+  box.className = isError
+    ? "notification-error"
+    : "notification-empty";
+
+  box.textContent = message;
+  content.appendChild(box);
+}
+
+function renderNotifications() {
+  const content = document.getElementById("notificationContent");
+  const markAllButton =
+    document.getElementById("markAllReadButton");
+
+  content.replaceChildren();
+
+  if (!notificationItems.length) {
+    const empty = document.createElement("div");
+    empty.className = "notification-empty";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "You're all caught up!";
+
+    const message = document.createElement("div");
+    message.textContent =
+      "Your AHRUH notifications will appear here.";
+
+    empty.append(heading, message);
+    content.appendChild(empty);
+
+    markAllButton.disabled = true;
+    return;
+  }
+
+  const unreadExists =
+    notificationItems.some(item => !item.is_read);
+
+  markAllButton.disabled = !unreadExists;
+
+  notificationItems.forEach(item => {
+    const card = document.createElement("button");
+    card.type = "button";
+
+    card.className =
+      "notification-item" +
+      (item.is_read ? "" : " unread");
+
+    card.setAttribute(
+      "aria-label",
+      (item.is_read ? "Read: " : "Unread: ") +
+      (item.title || "Notification")
+    );
+
+    const top = document.createElement("div");
+    top.className = "notification-item-top";
+
+    const title = document.createElement("span");
+    title.className = "notification-item-title";
+    title.textContent =
+      item.title || "AHRUH notification";
+
+    top.appendChild(title);
+
+    if (!item.is_read) {
+      const dot = document.createElement("span");
+      dot.className = "notification-unread-dot";
+      dot.setAttribute("aria-label", "Unread");
+      top.appendChild(dot);
+    }
+
+    const message = document.createElement("div");
+    message.className = "notification-item-message";
+    message.textContent =
+      item.message || "You have a new notification.";
+
+    const date = document.createElement("small");
+    date.className = "notification-item-date";
+    date.textContent =
+      formatNotificationDate(item.created_at);
+
+    card.append(top, message, date);
+
+    if (!item.is_read) {
+      card.addEventListener("click", () => {
+        markNotificationRead(item.id, card);
+      });
+    }
+
+    content.appendChild(card);
+  });
+}
+
+async function loadNotifications() {
+  const token = notificationToken();
+
+  if (!token) {
+    showNotificationMessage(
+      "Your session has expired. Please sign in again.",
+      true
+    );
+    return;
+  }
+
+  showNotificationMessage("Loading notifications...", false);
+
+  try {
+    const response = await fetch(NOTIFICATIONS_API, {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        data.message || "Could not load notifications."
+      );
+    }
+
+    notificationItems =
+      Array.isArray(data.notifications)
+        ? data.notifications
+        : [];
+
+    updateNotificationBadge(data.unread_count);
+    renderNotifications();
+
+  } catch (error) {
+    showNotificationMessage(
+      error.message || "Unable to load notifications. Please try again.",
+      true
+    );
+  }
+}
+
+async function markNotificationRead(notificationId, card) {
+  const token = notificationToken();
+
+  if (!token || !notificationId) return;
+
+  card.disabled = true;
+
+  try {
+    const response = await fetch(NOTIFICATIONS_API, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "mark_read",
+        notification_id: notificationId
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        data.message || "Could not update notification."
+      );
+    }
+
+    const item = notificationItems.find(
+      notification => notification.id === notificationId
+    );
+
+    if (item) item.is_read = true;
+
+    updateNotificationBadge(
+      notificationItems.filter(
+        notification => !notification.is_read
+      ).length
+    );
+
+    renderNotifications();
+
+  } catch (error) {
+    card.disabled = false;
+    alert(
+      error.message || "Could not mark notification as read."
+    );
+  }
+}
+
+async function markAllNotificationsRead() {
+  const token = notificationToken();
+
+  if (!token) return;
+
+  const button =
+    document.getElementById("markAllReadButton");
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch(NOTIFICATIONS_API, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "mark_all_read"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        data.message || "Could not update notifications."
+      );
+    }
+
+    notificationItems.forEach(item => {
+      item.is_read = true;
+    });
+
+    updateNotificationBadge(0);
+    renderNotifications();
+
+  } catch (error) {
+    button.disabled = false;
+    alert(
+      error.message || "Could not mark notifications as read."
+    );
+  }
+}
+
+
+// Load unread count when the dashboard opens.
+
+if (notificationToken()) {
+  fetch(NOTIFICATIONS_API, {
+    method: "GET",
+    headers: {
+      "Authorization": "Bearer " + notificationToken()
+    }
+  })
+  .then(async response => {
+    const data = await response.json();
+
+    if (response.ok && data.success !== false) {
+      notificationItems =
+        Array.isArray(data.notifications)
+          ? data.notifications
+          : [];
+
+      updateNotificationBadge(data.unread_count);
+    }
+  })
+  .catch(() => {});
+}
 
 
 // OPEN LEFT MENU
@@ -891,6 +1225,8 @@ function openNotifications() {
     .classList.add("show");
 
   document.body.style.overflow = "hidden";
+
+  loadNotifications();
 }
 
 

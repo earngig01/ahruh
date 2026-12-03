@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Competition Management</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --line:rgba(255,255,255,.09);
+  --green:#40d99a;
+  --red:#ff8585;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;color:white;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:15px 16px 40px}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 2px 17px;border-bottom:1px solid var(--line);
+}
+.brand{font-size:26px;font-weight:950;letter-spacing:3px}
+.brand span{color:var(--gold)}
+.back{
+  padding:9px 12px;border-radius:8px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);color:white;font-size:10px;font-weight:800;
+}
+.heading{padding:23px 2px 17px}
+.eyebrow{font-size:9px;color:var(--gold);font-weight:900;letter-spacing:2px}
+.heading h1{font-size:24px;margin:8px 0}
+.heading p{font-size:11px;color:var(--muted);line-height:1.6}
+.screen{display:none}
+.screen.active{display:block}
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:16px 0 12px;
+}
+.toolbar h2{font-size:14px}
+.primary{
+  padding:10px 13px;border:0;border-radius:8px;
+  background:linear-gradient(110deg,#bd8c35,#f0d18a);
+  color:#142034;font-size:10px;font-weight:900;
+}
+.secondary{
+  padding:9px 12px;border-radius:8px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);color:white;font-size:10px;font-weight:800;
+}
+.danger{
+  border:1px solid rgba(255,133,133,.35);
+  color:#ffaaaa;background:rgba(255,133,133,.08);
+}
+.competition-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+}
+.comp-card{
+  min-width:0;overflow:hidden;border-radius:12px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+}
+.comp-image{
+  width:100%;height:105px;object-fit:cover;
+  background:#102746;display:block;
+}
+.comp-info{padding:10px}
+.comp-title{font-size:12px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
+.comp-category{font-size:9px;color:var(--muted);margin-top:4px}
+.comp-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:5px;flex-wrap:wrap;margin:9px 0;
+}
+.prize{font-size:12px;color:var(--gold-light);font-weight:900}
+.pill{
+  display:inline-block;padding:4px 7px;border-radius:20px;
+  font-size:8px;font-weight:900;
+  background:rgba(232,184,78,.1);color:var(--gold-light);
+}
+.pill.active{background:rgba(64,217,154,.12);color:#76edb7}
+.pill.closed{background:rgba(255,133,133,.12);color:#ffaaaa}
+.pill.completed{background:rgba(110,160,255,.12);color:#a8c7ff}
+.card-button{
+  width:100%;padding:8px;border:1px solid rgba(232,184,78,.3);
+  background:rgba(232,184,78,.07);color:var(--gold-light);
+  border-radius:7px;font-size:9px;font-weight:900;
+}
+.empty{
+  padding:25px 15px;text-align:center;
+  border:1px dashed rgba(255,255,255,.15);
+  border-radius:11px;color:var(--muted);
+  font-size:11px;line-height:1.7;grid-column:1/-1;
+}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.filters button{
+  border:1px solid var(--line);border-radius:20px;
+  padding:7px 11px;background:rgba(255,255,255,.035);
+  color:var(--muted);font-size:9px;
+}
+.filters button.selected{
+  color:var(--gold-light);border-color:rgba(232,184,78,.5);
+  background:rgba(232,184,78,.1);
+}
+.form-card,.detail-card{
+  border:1px solid var(--line);border-radius:12px;
+  padding:14px;background:linear-gradient(145deg,rgba(20,47,79,.8),rgba(8,25,47,.97));
+  margin-bottom:13px;
+}
+.form-card h3,.detail-card h3{font-size:12px;color:var(--gold-light);margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{
+  display:block;font-size:10px;color:var(--muted);
+  margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.12);
+  background:#08172a;color:white;outline:none;font-size:11px;
+}
+.field textarea{min-height:90px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--gold);
+}
+.field select option{background:#08172a;color:white}
+.help{font-size:9px;color:var(--muted);margin-top:5px;line-height:1.5}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.prize-row{
+  display:grid;grid-template-columns:1fr 1fr auto;gap:7px;
+  align-items:center;margin:8px 0;
+}
+.prize-row input{
+  width:100%;min-width:0;padding:9px;border-radius:7px;
+  border:1px solid var(--line);background:#08172a;color:white;font-size:10px;
+}
+.remove-prize{
+  border:1px solid rgba(255,133,133,.3);color:#ffaaaa;
+  background:transparent;border-radius:6px;padding:8px;font-size:10px;
+}
+.inline-check{display:flex;gap:8px;align-items:center;font-size:10px;color:var(--muted)}
+.inline-check input{accent-color:var(--gold)}
+.message{
+  display:none;padding:11px;border-radius:8px;
+  margin:12px 0;font-size:10px;line-height:1.6;
+}
+.message.error{display:block;color:#ffb1b1;background:rgba(255,100,100,.1)}
+.message.success{display:block;color:#8ce9bf;background:rgba(64,217,154,.1)}
+.detail-title{font-size:19px;margin:8px 0}
+.detail-description{font-size:11px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+.detail-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;margin:14px 0;
+}
+.stat{
+  padding:11px 9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.035);border-radius:9px;
+}
+.stat span{display:block;font-size:8px;color:var(--muted);margin-bottom:6px}
+.stat strong{font-size:12px;color:var(--gold-light)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{
+  text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);
+  font-size:9px;white-space:nowrap;
+}
+th{background:#102746;color:var(--gold-light)}
+td{color:#e4ebf4}
+td button{margin:2px}
+.small-select{
+  background:#08172a;color:white;border:1px solid var(--line);
+  padding:7px;border-radius:6px;font-size:9px;
+}
+.detail-image{
+  width:100%;max-height:220px;object-fit:cover;
+  border-radius:9px;margin-bottom:12px;
+}
+.footer{text-align:center;color:#7187a2;font-size:9px;margin-top:25px}
+@media(max-width:600px){
+  .app{padding:12px}
+  .competition-grid{gap:8px}
+  .comp-image{height:85px}
+  .comp-info{padding:8px}
+  .comp-title{font-size:11px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .detail-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:350px){
+  .competition-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <button class="back" onclick="goDashboard()">← ADMIN DASHBOARD</button>
+</header>
+
+<div class="heading">
+  <div class="eyebrow">ADMINISTRATION CENTRE</div>
+  <h1>Competition Management</h1>
+  <p>Create competitions, configure prizes and deadlines, and review member submissions.</p>
+</div>
+
+<div id="globalMessage" class="message"></div>
+
+<!-- LIST SCREEN -->
+<section id="listScreen" class="screen active">
+  <div class="toolbar">
+    <h2>Competitions</h2>
+    <button class="primary" onclick="openCreate()">+ CREATE</button>
+  </div>
+
+  <div class="filters">
+    <button class="selected" data-filter="all">All</button>
+    <button data-filter="draft">Draft</button>
+    <button data-filter="upcoming">Upcoming</button>
+    <button data-filter="active">Active</button>
+    <button data-filter="closed">Closed</button>
+    <button data-filter="completed">Completed</button>
+  </div>
+
+  <div id="competitionGrid" class="competition-grid">
+    <div class="empty">Loading competitions...</div>
+  </div>
+</section>
+
+<!-- CREATE / EDIT SCREEN -->
+<section id="formScreen" class="screen">
+  <button class="secondary" onclick="showScreen('listScreen')">← Back to Competitions</button>
+
+  <div class="toolbar">
+    <h2 id="formHeading">Create Competition</h2>
+  </div>
+
+  <form id="competitionForm">
+    <input type="hidden" id="competitionId">
+
+    <div class="form-card">
+      <h3>COMPETITION INFORMATION</h3>
+      <div class="form-grid">
+
+        <div class="field full">
+          <label for="title">Competition title *</label>
+          <input id="title" required maxlength="120" placeholder="e.g. Novel Writing Challenge">
+        </div>
+
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Novel Writing</option>
+            <option>Short Story Writing</option>
+            <option>Short Film</option>
+            <option>Comedy Skit</option>
+            <option>Singing</option>
+            <option>Dance</option>
+            <option>Voice Acting</option>
+            <option>Spoken Word</option>
+            <option>Acting</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="imageUrl">Competition image URL</label>
+          <input id="imageUrl" type="url" placeholder="https://...">
+          <div class="help">You can add an image link here. Image upload will be connected in the next backend step.</div>
+        </div>
+
+        <div class="field full">
+          <label for="description">Competition description *</label>
+          <textarea id="description" required placeholder="Explain what the competition is about..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="instructions">Rules and instructions</label>
+          <textarea id="instructions" placeholder="Explain the rules, requirements and judging criteria..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>SUBMISSION SETTINGS</h3>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="submissionMethod">Submission method *</label>
+          <select id="submissionMethod" required>
+            <option value="file">Upload a file</option>
+            <option value="link">Submit a link</option>
+            <option value="text">Text submission</option>
+            <option value="multiple">Multiple methods</option>
+          </select>
+        </div>
+
+        <div class="field" id="fileTypesField">
+          <label for="fileTypes">Accepted file types</label>
+          <input id="fileTypes" value="pdf" placeholder="pdf, docx, jpg">
+          <div class="help">Separate file extensions with commas.</div>
+        </div>
+
+        <div class="field" id="fileSizeField">
+          <label for="maxFileSize">Maximum file size (MB)</label>
+          <input id="maxFileSize" type="number" min="1" max="100" value="10">
+        </div>
+
+        <div class="field full">
+          <label class="inline-check">
+            <input type="checkbox" id="allowResubmission">
+            Allow members to replace their submission before the deadline
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>PRIZE ARRANGEMENT</h3>
+
+      <div class="field">
+        <label for="prizeMode">How should winners receive prizes? *</label>
+        <select id="prizeMode">
+          <option value="equal">All winners receive the same amount</option>
+          <option value="different">Each winning position receives a different amount</option>
+        </select>
+      </div>
+
+      <div id="equalPrizeFields" class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label for="winnerCount">Number of winners *</label>
+          <input id="winnerCount" type="number" min="1" max="100" value="3">
+        </div>
+        <div class="field">
+          <label for="prizeEach">Prize amount per winner (₦) *</label>
+          <input id="prizeEach" type="number" min="0" step="0.01" value="10000">
+        </div>
+      </div>
+
+      <div id="differentPrizeFields" style="display:none;margin-top:13px">
+        <div class="toolbar">
+          <h2>Winning positions and prizes</h2>
+          <button type="button" class="secondary" onclick="addPrizeRow()">+ ADD POSITION</button>
+        </div>
+        <div id="prizeRows"></div>
+        <div class="help">Enter the prize amount for each position. The total prize budget is calculated automatically.</div>
+      </div>
+
+      <div class="detail-stats">
+        <div class="stat">
+          <span>Total prize budget</span>
+          <strong id="prizeTotal">₦30,000</strong>
+        </div>
+        <div class="stat">
+          <span>Number of winners</span>
+          <strong id="prizeWinnerTotal">3</strong>
+        </div>
+        <div class="stat">
+          <span>Prize arrangement</span>
+          <strong id="prizeModeLabel">Equal</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>COMPETITION DURATION</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="openingAt">Opening date and time *</label>
+          <input id="openingAt" type="datetime-local" required>
+        </div>
+
+        <div class="field">
+          <label for="durationDays">How long should it last? *</label>
+          <select id="durationDays">
+            <option value="3">3 days</option>
+            <option value="5">5 days</option>
+            <option value="7" selected>7 days</option>
+            <option value="14">14 days</option>
+            <option value="21">21 days</option>
+            <option value="30">30 days</option>
+            <option value="custom">Custom deadline</option>
+          </select>
+        </div>
+
+        <div class="field full" id="customDeadlineField" style="display:none">
+          <label for="customDeadline">Exact closing date and time *</label>
+          <input id="customDeadline" type="datetime-local">
+        </div>
+
+        <div class="field full">
+          <label>Calculated submission deadline</label>
+          <input id="deadlinePreview" readonly>
+          <div class="help">Submissions will close automatically at this deadline once the backend deadline enforcement is connected.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>PUBLICATION STATUS</h3>
+      <div class="field">
+        <label for="competitionStatus">Competition status</label>
+        <select id="competitionStatus">
+          <option value="draft">Draft — not visible to members</option>
+          <option value="upcoming">Upcoming — announced before opening</option>
+          <option value="active">Active — accepting entries</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="formMessage" class="message"></div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary" id="saveButton">SAVE COMPETITION</button>
+      <button type="button" class="secondary" onclick="showScreen('listScreen')">CANCEL</button>
+    </div>
+  </form>
+</section>
+
+<!-- DETAILS SCREEN -->
+<section id="detailsScreen" class="screen">
+  <button class="secondary" onclick="showScreen('listScreen')">← Back to Competitions</button>
+
+  <div class="toolbar">
+    <h2>Competition Details</h2>
+    <button class="secondary" id="editButton">EDIT</button>
+  </div>
+
+  <div id="competitionDetails"></div>
+
+  <div class="toolbar">
+    <h2>Member Submissions</h2>
+    <span id="submissionCount" class="pill">0 entries</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Member ID</th>
+          <th>Submission method</th>
+          <th>Submitted</th>
+          <th>Entry</th>
+          <th>Review status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="submissionRows">
+        <tr><td colspan="7">Select a competition to load submissions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form-card" style="margin-top:15px">
+    <h3>COMPETITION ACTIONS</h3>
+    <div class="form-actions">
+      <button class="secondary" id="closeCompetitionButton">CLOSE SUBMISSIONS</button>
+      <button class="secondary" id="completeCompetitionButton">MARK COMPLETED</button>
+      <button class="secondary" id="publishResultsButton">PUBLISH RESULTS</button>
+    </div>
+    <p class="help">Winner selection and prize publishing will be connected to the secure Admin service.</p>
+  </div>
+</section>
+
+<div class="footer">AHRUH ADMINISTRATION · COMPETITION CONTROL</div>
+</div>
+
+<script>
+const API_URL =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-competitions";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+const username = sessionStorage.getItem("ahruh_admin_username");
+
+if (!token || username !== "supervisor") {
+  window.location.replace("admin-login.html");
+}
+
+let competitions = [];
+let currentCompetition = null;
+let currentFilter = "all";
+let prizePositionCounter = 0;
+
+function goDashboard() {
+  window.location.href = "admin.html";
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function money(value) {
+  return new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN",
+    maximumFractionDigits:2
+  }).format(Number(value || 0));
+}
+
+function formatDate(value) {
+  if (!value) return "Not set";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "Not set";
+
+  return date.toLocaleString("en-NG", {
+    dateStyle:"medium",
+    timeStyle:"short"
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showMessage(elementId, message, type="error") {
+  const el = document.getElementById(elementId);
+  el.className = "message " + type;
+  el.textContent = message;
+}
+
+async function apiRequest(path="", options={}) {
+  let response;
+
+  try {
+    response = await fetch(API_URL + path, {
+      ...options,
+      headers:{
+        "Authorization":"Bearer " + token,
+        ...(options.body ? {"Content-Type":"application/json"} : {}),
+        ...(options.headers || {})
+      }
+    });
+  } catch {
+    throw new Error("Could not connect to the Competition service.");
+  }
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The Competition service returned an invalid response.");
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Competition request failed.");
+  }
+
+  return data;
+}
+
+async function loadCompetitions() {
+  const grid = document.getElementById("competitionGrid");
+  grid.innerHTML = '<div class="empty">Loading competitions...</div>';
+
+  try {
+    const result = await apiRequest("?action=list");
+    competitions = result.competitions || [];
+    renderCompetitions();
+  } catch(error) {
+    grid.innerHTML = "";
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = error.message;
+    grid.appendChild(empty);
+  }
+}
+
+function statusClass(status) {
+  if (status === "active") return "active";
+  if (status === "closed" || status === "cancelled") return "closed";
+  if (status === "completed") return "completed";
+  return "";
+}
+
+function renderCompetitions() {
+  const grid = document.getElementById("competitionGrid");
+
+  const filtered = currentFilter === "all"
+    ? competitions
+    : competitions.filter(item => item.status === currentFilter);
+
+  grid.innerHTML = "";
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No competitions in this section yet.</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "comp-card";
+
+    const image = document.createElement("img");
+    image.className = "comp-image";
+    image.src = item.image_url || fallbackImage();
+    image.alt = item.title || "Competition";
+    image.onerror = () => image.src = fallbackImage();
+
+    const info = document.createElement("div");
+    info.className = "comp-info";
+
+    const title = document.createElement("div");
+    title.className = "comp-title";
+    title.textContent = item.title;
+
+    const category = document.createElement("div");
+    category.className = "comp-category";
+    category.textContent = item.category || "Competition";
+
+    const meta = document.createElement("div");
+    meta.className = "comp-meta";
+
+    const prize = document.createElement("span");
+    prize.className = "prize";
+    prize.textContent = money(item.total_prize_amount);
+
+    const status = document.createElement("span");
+    status.className = "pill " + statusClass(item.status);
+    status.textContent = String(item.status || "draft").toUpperCase();
+
+    const submissions = document.createElement("div");
+    submissions.className = "comp-category";
+    submissions.textContent =
+      (item.submission_count ?? 0) + " submissions · " +
+      formatDate(item.deadline_at);
+
+    const button = document.createElement("button");
+    button.className = "card-button";
+    button.textContent = "OPEN DETAILS";
+    button.addEventListener("click", () => openDetails(item.id));
+
+    meta.append(prize,status);
+    info.append(title,category,meta,submissions,button);
+    card.append(image,info);
+    grid.appendChild(card);
+  });
+}
+
+function fallbackImage() {
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="220">
+        <rect width="100%" height="100%" fill="#102746"/>
+        <text x="50%" y="50%" fill="#ffe3a0" font-size="25"
+          text-anchor="middle" dominant-baseline="middle">AHRUH</text>
+      </svg>
+    `);
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
+    currentFilter = button.dataset.filter;
+    renderCompetitions();
+  });
+});
+
+function openCreate() {
+  document.getElementById("competitionForm").reset();
+  document.getElementById("competitionId").value = "";
+  document.getElementById("formHeading").textContent = "Create Competition";
+  document.getElementById("saveButton").textContent = "SAVE COMPETITION";
+  document.getElementById("openingAt").value = localDateTime(new Date());
+  document.getElementById("durationDays").value = "7";
+  document.getElementById("competitionStatus").value = "draft";
+  document.getElementById("prizeMode").value = "equal";
+  document.getElementById("winnerCount").value = "3";
+  document.getElementById("prizeEach").value = "10000";
+  document.getElementById("fileTypes").value = "pdf";
+  document.getElementById("maxFileSize").value = "10";
+  document.getElementById("allowResubmission").checked = false;
+  document.getElementById("prizeRows").innerHTML = "";
+  prizePositionCounter = 0;
+  updatePrizeMode();
+  updateDeadline();
+  showScreen("formScreen");
+}
+
+function localDateTime(date) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0,16);
+}
+
+function updatePrizeMode() {
+  const different =
+    document.getElementById("prizeMode").value === "different";
+
+  document.getElementById("equalPrizeFields").style.display =
+    different ? "none" : "grid";
+
+  document.getElementById("differentPrizeFields").style.display =
+    different ? "block" : "none";
+
+  document.getElementById("prizeModeLabel").textContent =
+    different ? "Different" : "Equal";
+
+  updatePrizeTotal();
+}
+
+function addPrizeRow(position="", amount="") {
+  prizePositionCounter++;
+
+  const row = document.createElement("div");
+  row.className = "prize-row";
+
+  row.innerHTML = `
+    <input class="prize-position" type="number" min="1"
+      placeholder="Position (e.g. 1)" value="${escapeHtml(position)}">
+    <input class="prize-amount" type="number" min="0" step="0.01"
+      placeholder="Prize amount (₦)" value="${escapeHtml(amount)}">
+    <button type="button" class="remove-prize">REMOVE</button>
+  `;
+
+  row.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", updatePrizeTotal);
+  });
+
+  row.querySelector(".remove-prize").addEventListener("click", () => {
+    row.remove();
+    updatePrizeTotal();
+  });
+
+  document.getElementById("prizeRows").appendChild(row);
+  updatePrizeTotal();
+}
+
+function getPrizeRows() {
+  return [...document.querySelectorAll("#prizeRows .prize-row")].map(row => ({
+    position:Number(row.querySelector(".prize-position").value),
+    prize_amount:Number(row.querySelector(".prize-amount").value)
+  }));
+}
+
+function updatePrizeTotal() {
+  const different =
+    document.getElementById("prizeMode").value === "different";
+
+  let total = 0;
+  let winners = 0;
+
+  if (different) {
+    const prizes = getPrizeRows();
+    total = prizes.reduce((sum,item) => sum + (item.prize_amount || 0),0);
+    winners = prizes.length;
+  } else {
+    winners = Number(document.getElementById("winnerCount").value || 0);
+    total = winners * Number(document.getElementById("prizeEach").value || 0);
+  }
+
+  document.getElementById("prizeTotal").textContent = money(total);
+  document.getElementById("prizeWinnerTotal").textContent = winners;
+}
+
+function updateDeadline() {
+  const openingValue = document.getElementById("openingAt").value;
+  const duration = document.getElementById("durationDays").value;
+  const custom = duration === "custom";
+
+  document.getElementById("customDeadlineField").style.display =
+    custom ? "block" : "none";
+
+  const opening = openingValue ? new Date(openingValue) : null;
+  let deadline = null;
+
+  if (custom) {
+    const customValue = document.getElementById("customDeadline").value;
+    if (customValue) deadline = new Date(customValue);
+  } else if (opening && !Number.isNaN(opening.getTime())) {
+    deadline = new Date(opening.getTime() + Number(duration) * 86400000);
+  }
+
+  document.getElementById("deadlinePreview").value =
+    deadline && !Number.isNaN(deadline.getTime())
+      ? deadline.toLocaleString("en-NG")
+      : "Choose opening date and duration";
+}
+
+document.getElementById("prizeMode").addEventListener("change", updatePrizeMode);
+document.getElementById("winnerCount").addEventListener("input", updatePrizeTotal);
+document.getElementById("prizeEach").addEventListener("input", updatePrizeTotal);
+document.getElementById("openingAt").addEventListener("change", updateDeadline);
+document.getElementById("durationDays").addEventListener("change", updateDeadline);
+document.getElementById("customDeadline").addEventListener("change", updateDeadline);
+
+document.getElementById("submissionMethod").addEventListener("change", () => {
+  const method = document.getElementById("submissionMethod").value;
+  const needsFile = method === "file" || method === "multiple";
+
+  document.getElementById("fileTypesField").style.display =
+    needsFile ? "block" : "none";
+
+  document.getElementById("fileSizeField").style.display =
+    needsFile ? "block" : "none";
+});
+
+function getDeadline() {
+  const opening = new Date(document.getElementById("openingAt").value);
+  const duration = document.getElementById("durationDays").value;
+
+  if (!document.getElementById("openingAt").value) {
+    throw new Error("Please select an opening date and time.");
+  }
+
+  let deadline;
+
+  if (duration === "custom") {
+    const value = document.getElementById("customDeadline").value;
+
+    if (!value) throw new Error("Please select a custom closing date and time.");
+
+    deadline = new Date(value);
+  } else {
+    deadline = new Date(
+      opening.getTime() + Number(duration) * 86400000
+    );
+  }
+
+  if (deadline <= opening) {
+    throw new Error("The closing deadline must be after the opening date.");
+  }
+
+  return deadline;
+}
+
+function buildCompetitionPayload() {
+  const mode = document.getElementById("prizeMode").value;
+  const opening = new Date(document.getElementById("openingAt").value);
+  const deadline = getDeadline();
+
+  let prizes = [];
+  let totalPrize = 0;
+  let winners = 0;
+
+  if (mode === "equal") {
+    winners = Number(document.getElementById("winnerCount").value);
+    const amount = Number(document.getElementById("prizeEach").value);
+
+    if (!Number.isInteger(winners) || winners < 1 || winners > 100) {
+      throw new Error("Enter a valid number of winners.");
+    }
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new Error("Enter a valid prize amount.");
+    }
+
+    totalPrize = winners * amount;
+
+    prizes = Array.from({length:winners},(_,index) => ({
+      position:index + 1,
+      prize_amount:amount
+    }));
+  } else {
+    prizes = getPrizeRows();
+
+    if (!prizes.length) {
+      throw new Error("Add at least one winning position.");
+    }
+
+    const positions = new Set();
+
+    for (const prize of prizes) {
+      if (!Number.isInteger(prize.position) || prize.position < 1) {
+        throw new Error("Enter a valid winning position.");
+      }
+
+      if (positions.has(prize.position)) {
+        throw new Error("Each winning position must be unique.");
+      }
+
+      if (!Number.isFinite(prize.prize_amount) || prize.prize_amount < 0) {
+        throw new Error("Enter a valid prize amount for every position.");
+      }
+
+      positions.add(prize.position);
+      totalPrize += prize.prize_amount;
+    }
+
+    prizes.sort((a,b) => a.position - b.position);
+    winners = prizes.length;
+  }
+
+  const method = document.getElementById("submissionMethod").value;
+
+  const acceptedTypes = document.getElementById("fileTypes").value
+    .split(",")
+    .map(value => value.trim().toLowerCase().replace(/^\./,""))
+    .filter(Boolean);
+
+  return {
+    id:document.getElementById("competitionId").value || null,
+    title:document.getElementById("title").value.trim(),
+    category:document.getElementById("category").value,
+    description:document.getElementById("description").value.trim(),
+    instructions:document.getElementById("instructions").value.trim(),
+    image_url:document.getElementById("imageUrl").value.trim() || null,
+
+    submission_method:method,
+    accepted_file_types:acceptedTypes,
+    max_file_size_mb:Number(document.getElementById("maxFileSize").value || 10),
+    allow_resubmission:document.getElementById("allowResubmission").checked,
+
+    prize_mode:mode,
+    total_prize_amount:totalPrize,
+    number_of_winners:winners,
+    prizes,
+
+    opening_at:opening.toISOString(),
+    deadline_at:deadline.toISOString(),
+    duration_days:Math.ceil((deadline - opening) / 86400000),
+
+    status:document.getElementById("competitionStatus").value
+  };
+}
+
+document.getElementById("competitionForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("saveButton");
+  button.disabled = true;
+  button.textContent = "SAVING...";
+
+  try {
+    const payload = buildCompetitionPayload();
+    const isEdit = Boolean(payload.id);
+
+    await apiRequest("", {
+      method:"POST",
+      body:JSON.stringify({
+        action:isEdit ? "update" : "create",
+        competition:payload
+      })
+    });
+
+    showMessage(
+      "formMessage",
+      isEdit ? "Competition updated successfully." : "Competition created successfully.",
+      "success"
+    );
+
+    await loadCompetitions();
+
+    setTimeout(() => showScreen("listScreen"),800);
+
+  } catch(error) {
+    showMessage("formMessage",error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = document.getElementById("competitionId").value
+      ? "SAVE CHANGES"
+      : "SAVE COMPETITION";
+  }
+});
+
+async function editCompetition(id) {
+  const item = competitions.find(comp => comp.id === id);
+  if (!item) return;
+
+  document.getElementById("competitionForm").reset();
+  document.getElementById("competitionId").value = item.id;
+  document.getElementById("formHeading").textContent = "Edit Competition";
+  document.getElementById("saveButton").textContent = "SAVE CHANGES";
+
+  document.getElementById("title").value = item.title || "";
+  document.getElementById("category").value = item.category || "";
+  document.getElementById("imageUrl").value = item.image_url || "";
+  document.getElementById("description").value = item.description || "";
+  document.getElementById("instructions").value = item.instructions || "";
+  document.getElementById("submissionMethod").value = item.submission_method || "file";
+  document.getElementById("fileTypes").value =
+    (item.accepted_file_types || ["pdf"]).join(",");
+  document.getElementById("maxFileSize").value = item.max_file_size_mb || 10;
+  document.getElementById("allowResubmission").checked = Boolean(item.allow_resubmission);
+  document.getElementById("prizeMode").value = item.prize_mode || "equal";
+  document.getElementById("competitionStatus").value = item.status || "draft";
+
+  document.getElementById("openingAt").value =
+    item.opening_at ? localDateTime(new Date(item.opening_at)) : "";
+
+  const duration = Number(item.duration_days || 7);
+  const allowed = ["3","5","7","14","21","30"];
+
+  document.getElementById("durationDays").value =
+    allowed.includes(String(duration)) ? String(duration) : "custom";
+
+  if (document.getElementById("durationDays").value === "custom") {
+    document.getElementById("customDeadline").value =
+      item.deadline_at ? localDateTime(new Date(item.deadline_at)) : "";
+  }
+
+  document.getElementById("prizeRows").innerHTML = "";
+
+  if (item.prize_mode === "different") {
+    const result = await apiRequest(
+      "?action=details&id=" + encodeURIComponent(item.id)
+    );
+
+    (result.prizes || []).forEach(prize => {
+      addPrizeRow(prize.position,prize.prize_amount);
+    });
+  } else {
+    const result = await apiRequest(
+      "?action=details&id=" + encodeURIComponent(item.id)
+    );
+
+    const firstPrize = (result.prizes || [])[0];
+
+    document.getElementById("winnerCount").value =
+      item.number_of_winners || 1;
+
+    document.getElementById("prizeEach").value =
+      firstPrize?.prize_amount ?? (
+        item.number_of_winners
+          ? Number(item.total_prize_amount || 0) / item.number_of_winners
+          : 0
+      );
+  }
+
+  updatePrizeMode();
+  updateDeadline();
+
+  document.getElementById("submissionMethod").dispatchEvent(new Event("change"));
+
+  showScreen("formScreen");
+}
+
+async function openDetails(id) {
+  try {
+    const result = await apiRequest(
+      "?action=details&id=" + encodeURIComponent(id)
+    );
+
+    currentCompetition = result.competition;
+    renderDetails(result.competition,result.prizes || []);
+    await loadSubmissions(id);
+    showScreen("detailsScreen");
+
+    document.getElementById("editButton").onclick = () => {
+      editCompetition(id).catch(error => alert(error.message));
+    };
+
+    document.getElementById("closeCompetitionButton").onclick =
+      () => changeCompetitionStatus(id,"closed");
+
+    document.getElementById("completeCompetitionButton").onclick =
+      () => changeCompetitionStatus(id,"completed");
+
+    document.getElementById("publishResultsButton").onclick =
+      () => publishResults(id);
+
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+function renderDetails(item,prizes) {
+  const container = document.getElementById("competitionDetails");
+
+  const prizeRows = prizes.length
+    ? prizes.map(prize =>
+        `<div class="detail-stats">
+          <div class="stat"><span>Winning position</span><strong>${escapeHtml(prize.position)}</strong></div>
+          <div class="stat"><span>Prize amount</span><strong>${money(prize.prize_amount)}</strong></div>
+          <div class="stat"><span>Arrangement</span><strong>${item.prize_mode === "equal" ? "Equal" : "Different"}</strong></div>
+        </div>`
+      ).join("")
+    : "";
+
+  container.innerHTML = `
+    <div class="detail-card">
+      ${item.image_url
+        ? `<img class="detail-image" src="${escapeHtml(item.image_url)}" alt="Competition image">`
+        : ""}
+      <span class="pill ${statusClass(item.status)}">${escapeHtml(String(item.status || "").toUpperCase())}</span>
+      <h2 class="detail-title">${escapeHtml(item.title)}</h2>
+      <div class="comp-category">${escapeHtml(item.category)}</div>
+      <div class="detail-stats">
+        <div class="stat"><span>Total prize</span><strong>${money(item.total_prize_amount)}</strong></div>
+        <div class="stat"><span>Winners</span><strong>${escapeHtml(item.number_of_winners)}</strong></div>
+        <div class="stat"><span>Submission method</span><strong>${escapeHtml(item.submission_method)}</strong></div>
+      </div>
+      <h3>Description</h3>
+      <p class="detail-description">${escapeHtml(item.description)}</p>
+      <h3 style="margin-top:15px">Rules and instructions</h3>
+      <p class="detail-description">${escapeHtml(item.instructions || "No additional instructions provided.")}</p>
+      <div class="detail-stats">
+        <div class="stat"><span>Opening</span><strong>${escapeHtml(formatDate(item.opening_at))}</strong></div>
+        <div class="stat"><span>Deadline</span><strong>${escapeHtml(formatDate(item.deadline_at))}</strong></div>
+        <div class="stat"><span>Duration</span><strong>${escapeHtml(item.duration_days || "—")} days</strong></div>
+      </div>
+      <h3>Prize breakdown</h3>
+      ${prizeRows || '<p class="help">Prize breakdown has not been returned.</p>'}
+    </div>
+  `;
+}
+
+async function loadSubmissions(id) {
+  const tbody = document.getElementById("submissionRows");
+  tbody.innerHTML = '<tr><td colspan="7">Loading submissions...</td></tr>';
+
+  try {
+    const result = await apiRequest(
+      "?action=submissions&competition_id=" + encodeURIComponent(id)
+    );
+
+    const entries = result.submissions || [];
+
+    document.getElementById("submissionCount").textContent =
+      entries.length + (entries.length === 1 ? " entry" : " entries");
+
+    tbody.innerHTML = "";
+
+    if (!entries.length) {
+      tbody.innerHTML = '<tr><td colspan="7">No submissions received yet.</td></tr>';
+      return;
+    }
+
+    entries.forEach((entry,index) => {
+      const tr = document.createElement("tr");
+
+      const values = [
+        index + 1,
+        entry.member_id,
+        entry.submission_method,
+        formatDate(entry.submitted_at)
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value ?? "—";
+        tr.appendChild(td);
+      });
+
+      const entryCell = document.createElement("td");
+
+      if (entry.file_url) {
+        const link = document.createElement("a");
+        link.href = entry.file_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = entry.file_name || "OPEN FILE";
+        link.style.color = "#ffe3a0";
+        entryCell.appendChild(link);
+      } else if (entry.submission_link) {
+        const link = document.createElement("a");
+        link.href = entry.submission_link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "OPEN LINK";
+        link.style.color = "#ffe3a0";
+        entryCell.appendChild(link);
+      } else if (entry.submission_text) {
+        const text = document.createElement("span");
+        text.textContent = entry.submission_text.slice(0,70);
+        entryCell.appendChild(text);
+      } else {
+        entryCell.textContent = "—";
+      }
+
+      tr.appendChild(entryCell);
+
+      const statusCell = document.createElement("td");
+      const select = document.createElement("select");
+      select.className = "small-select";
+
+      [
+        "submitted",
+        "under_review",
+        "shortlisted",
+        "winner",
+        "not_selected",
+        "disqualified"
+      ].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status.replaceAll("_"," ").toUpperCase();
+        option.selected = entry.status === status;
+        select.appendChild(option);
+      });
+
+      statusCell.appendChild(select);
+      tr.appendChild(statusCell);
+
+      const actionCell = document.createElement("td");
+      const save = document.createElement("button");
+      save.className = "secondary";
+      save.textContent = "SAVE STATUS";
+
+      save.addEventListener("click",async () => {
+        save.disabled = true;
+
+        try {
+          await apiRequest("",{
+            method:"POST",
+            body:JSON.stringify({
+              action:"review_submission",
+              submission_id:entry.id,
+              status:select.value
+            })
+          });
+
+          save.textContent = "SAVED";
+        } catch(error) {
+          alert(error.message);
+          save.disabled = false;
+        }
+      });
+
+      actionCell.appendChild(save);
+      tr.appendChild(actionCell);
+
+      tbody.appendChild(tr);
+    });
+
+  } catch(error) {
+    tbody.innerHTML = "";
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7;
+    td.textContent = error.message;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+}
+
+async function changeCompetitionStatus(id,status) {
+  const message = status === "closed"
+    ? "Close submissions for this competition?"
+    : "Mark this competition as completed?";
+
+  if (!confirm(message)) return;
+
+  try {
+    await apiRequest("",{
+      method:"POST",
+      body:JSON.stringify({
+        action:"update_status",
+        competition_id:id,
+        status
+      })
+    });
+
+    alert("Competition status updated.");
+    await loadCompetitions();
+    await openDetails(id);
+
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+async function publishResults(id) {
+  if (!confirm("Publish the competition results to members?")) return;
+
+  try {
+    await apiRequest("",{
+      method:"POST",
+      body:JSON.stringify({
+        action:"publish_results",
+        competition_id:id
+      })
+    });
+
+    alert("Competition results published.");
+    await openDetails(id);
+    await loadCompetitions();
+
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+loadCompetitions();
+</script>
+</body>
+</html>

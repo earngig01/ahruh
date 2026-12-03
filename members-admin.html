@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Members Management</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --line:rgba(255,255,255,.09);
+  --green:#40d99a;
+  --red:#ff8585;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:16px}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 2px 18px;
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:27px;font-weight:950;letter-spacing:3px}
+.brand span{color:var(--gold)}
+.admin-label{font-size:10px;color:var(--gold-light);font-weight:800}
+.back-button{
+  margin:20px 0;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:white;
+  background:rgba(255,255,255,.04);
+  font-size:10px;
+  font-weight:800;
+}
+.heading{margin-bottom:20px}
+.eyebrow{
+  color:var(--gold);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.heading h1{font-size:25px;margin:9px 0 7px}
+.heading p{font-size:11px;color:var(--muted);line-height:1.6}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:20px 0;
+}
+.stat{
+  padding:14px;
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
+  border:1px solid var(--line);
+}
+.stat strong{
+  display:block;
+  color:var(--gold-light);
+  font-size:21px;
+}
+.stat span{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+.search-box{margin:18px 0 12px}
+.search-box input{
+  width:100%;
+  padding:14px;
+  color:white;
+  outline:none;
+  border:1px solid rgba(232,184,78,.25);
+  border-radius:11px;
+  background:rgba(255,255,255,.045);
+  font-size:12px;
+}
+.search-box input:focus{border-color:var(--gold)}
+.search-box input::placeholder{color:#8295ad}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.result-count{font-size:10px;color:var(--muted)}
+.refresh-button,.page-button{
+  padding:9px 12px;
+  border:1px solid rgba(232,184,78,.3);
+  border-radius:8px;
+  background:rgba(232,184,78,.07);
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:800;
+}
+.member-list{display:flex;flex-direction:column;gap:9px}
+.member-card{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  text-align:left;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+}
+.member-card:hover{border-color:rgba(232,184,78,.45)}
+.avatar{
+  flex-shrink:0;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:var(--gold-light);
+  background:rgba(232,184,78,.12);
+  border:1px solid rgba(232,184,78,.2);
+  font-size:15px;
+  font-weight:900;
+}
+.member-info{flex:1;min-width:0}
+.member-name{font-size:12px;font-weight:900}
+.member-id{
+  margin-top:5px;
+  font-size:9px;
+  color:var(--gold-light);
+}
+.member-contact{
+  margin-top:4px;
+  font-size:9px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.member-right{text-align:right;flex-shrink:0}
+.status{
+  display:inline-block;
+  padding:5px 7px;
+  border-radius:6px;
+  border:1px solid rgba(232,184,78,.35);
+  background:rgba(232,184,78,.08);
+  color:var(--gold-light);
+  font-size:8px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.status.paid,.status.active{
+  color:#76edb7;
+  border-color:rgba(64,217,154,.35);
+  background:rgba(64,217,154,.08);
+}
+.status.cancelled{
+  color:var(--red);
+  border-color:rgba(255,133,133,.3);
+  background:rgba(255,133,133,.08);
+}
+.agent-tag{
+  display:block;
+  margin-top:6px;
+  color:var(--gold-light);
+  font-size:8px;
+  font-weight:800;
+}
+.arrow{color:var(--gold);font-size:19px}
+.empty{
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed rgba(255,255,255,.15);
+  border-radius:12px;
+  font-size:11px;
+  line-height:1.7;
+}
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  margin:20px 0;
+}
+.page-label{font-size:10px;color:var(--muted)}
+.detail-panel{
+  display:none;
+  padding:17px;
+  border:1px solid rgba(232,184,78,.2);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+}
+.detail-panel.active{display:block}
+.detail-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.detail-top .avatar{width:49px;height:49px;font-size:18px}
+.detail-top h2{font-size:16px}
+.detail-top p{font-size:10px;color:var(--gold-light);margin-top:5px}
+.detail-title{
+  margin:19px 0 12px;
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.detail-item{
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:rgba(255,255,255,.025);
+  min-width:0;
+}
+.detail-item span{
+  display:block;
+  color:var(--muted);
+  font-size:8px;
+  margin-bottom:6px;
+}
+.detail-item strong{
+  display:block;
+  font-size:10px;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+.detail-actions{margin-top:18px}
+.detail-actions button{
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:white;
+  background:rgba(255,255,255,.05);
+  font-size:10px;
+  font-weight:800;
+}
+.footer{
+  margin-top:28px;
+  text-align:center;
+  color:#7187a2;
+  font-size:9px;
+}
+@media(max-width:480px){
+  .app{padding:12px}
+  .heading h1{font-size:22px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .stat strong{font-size:18px}
+  .member-card{padding:11px;gap:9px}
+  .member-contact{max-width:190px}
+  .detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="admin-label">SUPERVISOR · ADMIN</div>
+</header>
+
+<button class="back-button" id="backButton">← Back to Admin Dashboard</button>
+
+<section id="listScreen">
+  <div class="heading">
+    <div class="eyebrow">MEMBER MANAGEMENT</div>
+    <h1>Registered Members</h1>
+    <p>View registered accounts, membership status and Agent information.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalMembers">—</strong>
+      <span>Matching Members</span>
+    </div>
+    <div class="stat">
+      <strong id="paidMembers">—</strong>
+      <span>Paid Members on Page</span>
+    </div>
+    <div class="stat">
+      <strong id="agentMembers">—</strong>
+      <span>Approved Agents on Page</span>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search name, Member ID, email or phone..."
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="toolbar">
+    <div class="result-count" id="resultCount">Loading members...</div>
+    <button class="refresh-button" id="refreshButton">↻ Refresh</button>
+  </div>
+
+  <div class="member-list" id="memberList">
+    <div class="empty">Loading registered members...</div>
+  </div>
+
+  <div class="pagination">
+    <button class="page-button" id="previousButton" disabled>← Previous</button>
+    <span class="page-label" id="pageLabel">Page 1</span>
+    <button class="page-button" id="nextButton" disabled>Next →</button>
+  </div>
+</section>
+
+<section id="detailScreen" style="display:none">
+  <button class="back-button" id="backToList">← Back to Members</button>
+
+  <div class="heading">
+    <div class="eyebrow">MEMBER RECORD</div>
+    <h1>Member Details</h1>
+    <p>Account information retrieved from the registration records.</p>
+  </div>
+
+  <div class="detail-panel active" id="detailPanel">
+    <div class="empty">Select a member to view details.</div>
+  </div>
+</section>
+
+<div class="footer">AHRUH ADMINISTRATION · SECURE MEMBER RECORDS</div>
+</div>
+
+<script>
+const API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-members";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+const username = sessionStorage.getItem("ahruh_admin_username");
+
+if (!token || username !== "supervisor") {
+  window.location.replace("admin-login.html");
+}
+
+let currentPage = 1;
+let totalPages = 1;
+let currentSearch = "";
+let searchTimer = null;
+
+const listScreen = document.getElementById("listScreen");
+const detailScreen = document.getElementById("detailScreen");
+const memberList = document.getElementById("memberList");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Not available";
+
+  return date.toLocaleDateString("en-NG", {
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+}
+
+function displayName(member) {
+  return `${member.first_name || ""} ${member.last_name || ""}`.trim()
+    || "Unnamed Member";
+}
+
+function initials(member) {
+  const first = (member.first_name || "").charAt(0);
+  const last = (member.last_name || "").charAt(0);
+  return (first + last).toUpperCase() || "M";
+}
+
+function statusClass(status) {
+  const value = String(status || "").toLowerCase();
+
+  if (value === "paid" || value === "active") return value;
+  if (value === "cancelled") return "cancelled";
+
+  return "";
+}
+
+async function apiRequest(parameters = {}) {
+  const query = new URLSearchParams(parameters);
+
+  const response = await fetch(`${API}?${query.toString()}`, {
+    method:"GET",
+    headers:{
+      "Authorization":`Bearer ${token}`
+    }
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Unable to retrieve member records.");
+  }
+
+  return result;
+}
+
+function showListError(message) {
+  memberList.innerHTML = `
+    <div class="empty">${escapeHTML(message)}</div>
+  `;
+}
+
+async function loadMembers() {
+  memberList.innerHTML = `
+    <div class="empty">Loading member records...</div>
+  `;
+
+  document.getElementById("resultCount").textContent =
+    "Retrieving member records...";
+
+  try {
+    const result = await apiRequest({
+      action:"list",
+      search:currentSearch,
+      page:String(currentPage),
+      limit:"20"
+    });
+
+    const members = result.members || [];
+
+    totalPages = Math.max(1, result.total_pages || 1);
+
+    document.getElementById("totalMembers").textContent =
+      Number(result.total || 0).toLocaleString("en-NG");
+
+    document.getElementById("paidMembers").textContent =
+      members.filter(m => m.status === "paid" || m.status === "active").length;
+
+    document.getElementById("agentMembers").textContent =
+      members.filter(m => m.is_agent === true).length;
+
+    document.getElementById("resultCount").textContent =
+      `${members.length} records displayed · ${Number(result.total || 0).toLocaleString("en-NG")} matching`;
+
+    document.getElementById("pageLabel").textContent =
+      `Page ${currentPage} of ${totalPages}`;
+
+    document.getElementById("previousButton").disabled =
+      currentPage <= 1;
+
+    document.getElementById("nextButton").disabled =
+      currentPage >= totalPages;
+
+    memberList.replaceChildren();
+
+    if (!members.length) {
+      showListError("No matching member records were found.");
+      return;
+    }
+
+    members.forEach(member => {
+      const button = document.createElement("button");
+      button.className = "member-card";
+      button.type = "button";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = initials(member);
+
+      const info = document.createElement("div");
+      info.className = "member-info";
+
+      const name = document.createElement("div");
+      name.className = "member-name";
+      name.textContent = displayName(member);
+
+      const id = document.createElement("div");
+      id.className = "member-id";
+      id.textContent = member.member_id || "Member ID unavailable";
+
+      const contact = document.createElement("div");
+      contact.className = "member-contact";
+      contact.textContent = member.email || member.phone || "No contact details";
+
+      info.append(name,id,contact);
+
+      const right = document.createElement("div");
+      right.className = "member-right";
+
+      const status = document.createElement("span");
+      status.className = `status ${statusClass(member.status)}`;
+      status.textContent = member.status || "Unknown";
+
+      right.appendChild(status);
+
+      if (member.is_agent) {
+        const agent = document.createElement("span");
+        agent.className = "agent-tag";
+        agent.textContent = "APPROVED AGENT";
+        right.appendChild(agent);
+      }
+
+      const arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.textContent = "›";
+
+      button.append(avatar,info,right,arrow);
+
+      button.addEventListener("click",() => {
+        openMember(member.id);
+      });
+
+      memberList.appendChild(button);
+    });
+
+  } catch(error) {
+    showListError(error.message || "Unable to load members.");
+    document.getElementById("resultCount").textContent =
+      "Member records could not be loaded.";
+  }
+}
+
+async function openMember(id) {
+  listScreen.style.display = "none";
+  detailScreen.style.display = "block";
+
+  const panel = document.getElementById("detailPanel");
+  panel.innerHTML = `<div class="empty">Loading member details...</div>`;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try {
+    const result = await apiRequest({
+      action:"detail",
+      id
+    });
+
+    const member = result.member;
+
+    if (!member) {
+      throw new Error("Member record not found.");
+    }
+
+    const agentStatus = member.is_agent
+      ? "Approved Agent"
+      : "Regular Member";
+
+    panel.innerHTML = `
+      <div class="detail-top">
+        <div class="avatar">${escapeHTML(initials(member))}</div>
+        <div>
+          <h2>${escapeHTML(displayName(member))}</h2>
+          <p>${escapeHTML(member.member_id || "Member ID unavailable")}</p>
+        </div>
+      </div>
+
+      <div class="detail-title">PERSONAL INFORMATION</div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span>First Name</span>
+          <strong>${escapeHTML(member.first_name || "—")}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Last Name</span>
+          <strong>${escapeHTML(member.last_name || "—")}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Email Address</span>
+          <strong>${escapeHTML(member.email || "—")}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Phone Number</span>
+          <strong>${escapeHTML(member.phone || "—")}</strong>
+        </div>
+      </div>
+
+      <div class="detail-title">ACCOUNT INFORMATION</div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span>Account Status</span>
+          <strong>${escapeHTML(member.status || "Unknown")}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Member Type</span>
+          <strong>${escapeHTML(agentStatus)}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Registration Date</span>
+          <strong>${escapeHTML(formatDate(member.created_at))}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Payment Date</span>
+          <strong>${escapeHTML(formatDate(member.paid_at))}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Last Updated</span>
+          <strong>${escapeHTML(formatDate(member.updated_at))}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Agent Approval Date</span>
+          <strong>${escapeHTML(formatDate(member.agent_approved_at))}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Personal Referral Code</span>
+          <strong>${escapeHTML(member.personal_referral_code || "—")}</strong>
+        </div>
+        <div class="detail-item">
+          <span>Referral Code Used</span>
+          <strong>${escapeHTML(member.referral_code || "—")}</strong>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button type="button" id="detailBackButton">← Back to Members</button>
+      </div>
+    `;
+
+    document.getElementById("detailBackButton")
+      .addEventListener("click",backToMembers);
+
+  } catch(error) {
+    panel.innerHTML = `
+      <div class="empty">${escapeHTML(error.message)}</div>
+      <div class="detail-actions">
+        <button type="button" id="detailBackButton">← Back to Members</button>
+      </div>
+    `;
+
+    document.getElementById("detailBackButton")
+      .addEventListener("click",backToMembers);
+  }
+}
+
+function backToMembers() {
+  detailScreen.style.display = "none";
+  listScreen.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("backButton").addEventListener("click",() => {
+  window.location.href = "admin.html";
+});
+
+document.getElementById("backToList").addEventListener("click",backToMembers);
+
+document.getElementById("refreshButton").addEventListener("click",() => {
+  loadMembers();
+});
+
+document.getElementById("previousButton").addEventListener("click",() => {
+  if (currentPage > 1) {
+    currentPage--;
+    loadMembers();
+  }
+});
+
+document.getElementById("nextButton").addEventListener("click",() => {
+  if (currentPage < totalPages) {
+    currentPage++;
+    loadMembers();
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input",event => {
+  clearTimeout(searchTimer);
+
+  searchTimer = setTimeout(() => {
+    currentSearch = event.target.value.trim();
+    currentPage = 1;
+    loadMembers();
+  },350);
+});
+
+loadMembers();
+</script>
+</body>
+</html>

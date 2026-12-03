@@ -17,176 +17,117 @@
   --line:rgba(255,255,255,.09);
   --green:#40d99a;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-
-body {
-  min-height:100vh;
-  color:var(--white);
+body{
+  min-height:100vh;color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
-    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+  background:radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),linear-gradient(150deg,#081a34,#061329 70%,#030a17);
 }
-
 button{font:inherit;cursor:pointer}
 .app{max-width:1150px;margin:auto;padding:17px 16px 40px}
 .screen{display:none}
 .screen.active{display:block}
-
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:10px 2px 20px;
-  border-bottom:1px solid var(--line);
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 2px 20px;border-bottom:1px solid var(--line);
 }
-
 .brand{font-size:27px;font-weight:950;letter-spacing:3px}
 .brand span{color:var(--gold)}
-
 .admin-profile{display:flex;align-items:center;gap:10px}
-
-.admin-avatar {
-  width:39px;height:39px;border-radius:50%;
-  display:grid;place-items:center;color:var(--gold-light);
-  background:linear-gradient(145deg,#304967,#12243e);
-  border:1px solid rgba(232,184,78,.5);
-  font-size:19px;
+.admin-avatar{
+  width:39px;height:39px;border-radius:50%;display:grid;place-items:center;
+  color:var(--gold-light);background:linear-gradient(145deg,#304967,#12243e);
+  border:1px solid rgba(232,184,78,.5);font-size:19px;
 }
-
 .admin-label{font-size:11px;font-weight:800}
 .admin-role{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
-
-.logout {
-  border:1px solid rgba(255,255,255,.13);
-  background:rgba(255,255,255,.04);
-  color:#d9e5f3;border-radius:9px;
-  padding:9px 11px;font-size:10px;
+.logout{
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);
+  color:#d9e5f3;border-radius:9px;padding:9px 11px;font-size:10px;
   font-weight:800;margin-left:5px;
 }
-
 .welcome{padding:25px 2px 19px}
 .eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
 .welcome h1{font-size:25px;margin:9px 0 7px}
 .welcome p{font-size:12px;color:var(--muted);line-height:1.6}
-
-.statusbar {
-  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-  margin-top:17px;padding:11px 13px;border-radius:11px;
-  border:1px solid rgba(232,184,78,.18);
-  background:rgba(232,184,78,.055);
-  color:#e7d5ad;font-size:10px;
+.statusbar{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px;
+  padding:11px 13px;border-radius:11px;border:1px solid rgba(232,184,78,.18);
+  background:rgba(232,184,78,.055);color:#e7d5ad;font-size:10px;
 }
-
-.status-dot {
-  width:7px;height:7px;border-radius:50%;
-  background:var(--green);box-shadow:0 0 10px rgba(64,217,154,.7);
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px rgba(64,217,154,.7);
 }
-
-.section-title {
+.section-title{
   display:flex;align-items:center;justify-content:space-between;
   margin:24px 0 13px;
 }
 .section-title h2{font-size:14px}
 .section-title span{font-size:9px;color:var(--muted)}
-
-.overview {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;
-}
-
-.stat {
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.stat{
   min-height:102px;padding:15px 13px;border-radius:15px;
   background:linear-gradient(145deg,rgba(24,53,87,.92),rgba(10,28,52,.96));
   border:1px solid var(--line);
 }
-
 .stat-icon{font-size:18px;color:var(--gold-light)}
 .stat-value{font-size:23px;font-weight:900;margin-top:12px}
 .stat-label{font-size:9px;color:var(--muted);margin-top:5px}
-
-.modules {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-}
-
-.module {
-  min-height:125px;text-align:left;padding:16px;
-  border:1px solid var(--line);border-radius:16px;
-  color:white;
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.module{
+  min-height:125px;text-align:left;padding:16px;border:1px solid var(--line);
+  border-radius:16px;color:white;
   background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
   transition:transform .2s,border-color .2s;
 }
 .module:hover{transform:translateY(-3px);border-color:rgba(232,184,78,.45)}
-
-.module-icon {
-  width:37px;height:37px;border-radius:11px;
-  display:grid;place-items:center;font-size:18px;
-  color:var(--gold-light);
-  background:rgba(232,184,78,.09);
-  border:1px solid rgba(232,184,78,.17);
-  margin-bottom:13px;
+.module-icon{
+  width:37px;height:37px;border-radius:11px;display:grid;place-items:center;
+  font-size:18px;color:var(--gold-light);background:rgba(232,184,78,.09);
+  border:1px solid rgba(232,184,78,.17);margin-bottom:13px;
 }
 .module h3{font-size:12px;margin-bottom:5px}
 .module p{font-size:9px;color:var(--muted);line-height:1.5}
 .module-arrow{float:right;color:var(--gold);font-size:15px}
-
-.notice {
+.notice{
   margin-top:23px;padding:16px;border-radius:14px;
-  background:rgba(232,184,78,.055);
-  border:1px solid rgba(232,184,78,.17);
+  background:rgba(232,184,78,.055);border:1px solid rgba(232,184,78,.17);
 }
 .notice h3{font-size:11px;color:var(--gold-light);margin-bottom:7px}
 .notice p{font-size:10px;line-height:1.7;color:var(--muted)}
-
-.back-button {
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.04);
-  color:white;border-radius:9px;
-  padding:10px 13px;font-size:10px;
-  font-weight:800;margin:22px 0 18px;
+.back-button{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:white;border-radius:9px;
+  padding:10px 13px;font-size:10px;font-weight:800;margin:22px 0 18px;
 }
-
 .screen-heading{margin-bottom:20px}
 .screen-heading .eyebrow{margin-bottom:8px}
 .screen-heading h1{font-size:23px;margin-bottom:7px}
 .screen-heading p{font-size:11px;color:var(--muted);line-height:1.6}
-
-.subsection-title {
-  font-size:12px;color:var(--gold-light);
-  font-weight:900;letter-spacing:.7px;margin:24px 0 12px;
+.subsection-title{
+  font-size:12px;color:var(--gold-light);font-weight:900;
+  letter-spacing:.7px;margin:24px 0 12px;
 }
-
-.payment-options {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
-}
-
-.option-card {
-  display:flex;align-items:center;gap:13px;
-  width:100%;min-height:84px;text-align:left;padding:15px;
-  border:1px solid var(--line);border-radius:14px;
-  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
-  color:white;
+.payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option-card{
+  display:flex;align-items:center;gap:13px;width:100%;min-height:84px;
+  text-align:left;padding:15px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));color:white;
 }
 .option-card:hover{border-color:rgba(232,184,78,.5)}
-
-.option-icon {
-  width:39px;height:39px;flex-shrink:0;
-  display:grid;place-items:center;border-radius:11px;
-  background:rgba(232,184,78,.1);
+.option-icon{
+  width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:11px;background:rgba(232,184,78,.1);
   color:var(--gold-light);font-size:19px;
 }
 .option-card h3{font-size:12px;margin-bottom:5px}
 .option-card p{font-size:9px;color:var(--muted);line-height:1.5}
 .option-arrow{margin-left:auto;color:var(--gold);font-size:18px}
-
 .session-list{display:flex;flex-direction:column;gap:9px}
-
-.session-row {
-  width:100%;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;
-  padding:14px;border-radius:12px;
-  border:1px solid var(--line);
+.session-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px;border-radius:12px;border:1px solid var(--line);
   background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.97));
   color:white;text-align:left;
 }
@@ -197,83 +138,50 @@ button{font:inherit;cursor:pointer}
 .session-count{font-size:10px;color:#d9e5f3}
 .session-total{font-size:14px;color:var(--gold-light);font-weight:900;margin-top:5px}
 .session-arrow{color:var(--gold);font-size:19px;margin-left:4px}
-
-.empty-state {
-  padding:25px 15px;text-align:center;
-  border:1px dashed rgba(255,255,255,.15);
-  border-radius:12px;color:var(--muted);
-  font-size:11px;line-height:1.8;
+.empty-state{
+  padding:25px 15px;text-align:center;border:1px dashed rgba(255,255,255,.15);
+  border-radius:12px;color:var(--muted);font-size:11px;line-height:1.8;
 }
-
-.summary-strip {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;margin-bottom:16px;
+.summary-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px;
 }
-
-.summary-item {
-  padding:11px 9px;border-radius:10px;
-  background:rgba(232,184,78,.055);
+.summary-item{
+  padding:11px 9px;border-radius:10px;background:rgba(232,184,78,.055);
   border:1px solid rgba(232,184,78,.13);
 }
 .summary-item span{display:block;font-size:8px;color:var(--muted);margin-bottom:7px}
 .summary-item strong{font-size:13px;color:var(--gold-light)}
-
 .list-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-
-.payment-table {
-  width:100%;min-width:850px;border-collapse:collapse;
-}
-
-.payment-table th {
-  text-align:left;padding:11px 8px;
-  font-size:9px;color:var(--gold-light);
+.payment-table{width:100%;min-width:850px;border-collapse:collapse}
+.payment-table th{
+  text-align:left;padding:11px 8px;font-size:9px;color:var(--gold-light);
   background:#102746;white-space:nowrap;
 }
-
-.payment-table td {
+.payment-table td{
   padding:10px 8px;border-top:1px solid var(--line);
   font-size:9px;color:#e3eaf3;white-space:nowrap;
 }
-
 .payment-table tr.is-paid td{background:rgba(64,217,154,.055)}
 .payment-table tr.is-paid td:first-child{border-left:2px solid var(--green)}
-
-.payment-status {
-  display:inline-block;
-  border:1px solid rgba(232,184,78,.4);
-  background:rgba(232,184,78,.08);
-  color:var(--gold-light);border-radius:6px;
-  padding:6px 8px;font-size:9px;font-weight:800;
+.payment-status{
+  display:inline-block;border:1px solid rgba(232,184,78,.4);
+  background:rgba(232,184,78,.08);color:var(--gold-light);
+  border-radius:6px;padding:6px 8px;font-size:9px;font-weight:800;
   min-width:62px;text-align:center;
 }
-.payment-status.paid {
-  color:#76edb7;border-color:rgba(64,217,154,.4);
-  background:rgba(64,217,154,.1);
+.payment-status.paid{
+  color:#76edb7;border-color:rgba(64,217,154,.4);background:rgba(64,217,154,.1);
 }
-
-.mark-paid-btn {
-  display:inline-block;
-  margin-top:7px;
-  padding:7px 9px;
-  border:1px solid rgba(64,217,154,.45);
-  border-radius:6px;
-  background:rgba(64,217,154,.12);
-  color:#76edb7;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:.3px;
+.mark-paid-btn{
+  display:inline-block;margin-top:7px;padding:7px 9px;
+  border:1px solid rgba(64,217,154,.45);border-radius:6px;
+  background:rgba(64,217,154,.12);color:#76edb7;
+  font-size:9px;font-weight:900;letter-spacing:.3px;
 }
-.mark-paid-btn:hover {
-  background:rgba(64,217,154,.22);
-}
-.mark-paid-btn:disabled {
-  opacity:.55;
-  cursor:not-allowed;
-}
-
+.mark-paid-btn:hover{background:rgba(64,217,154,.22)}
+.mark-paid-btn:disabled{opacity:.55;cursor:not-allowed}
 .status-note{font-size:9px;color:var(--muted);line-height:1.7;margin-top:12px}
 .footer{text-align:center;color:#7187a2;font-size:9px;margin-top:27px}
-
 @media(max-width:700px){
   .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -377,13 +285,11 @@ button{font:inherit;cursor:pointer}
     <h1>Payment Management</h1>
     <p>Manage registration income, mining session payments and withdrawals separately.</p>
   </div>
-
   <div class="subsection-title">INCOME</div>
   <div class="payment-options">
     <button class="option-card" data-screen="registrationScreen"><div class="option-icon">♙</div><div><h3>Registration Payments</h3><p>Registration payment records and total fees received.</p></div><span class="option-arrow">›</span></button>
     <button class="option-card" data-screen="miningPaymentsScreen"><div class="option-icon">◈</div><div><h3>Mining Session Payments</h3><p>Payments received for each mining session.</p></div><span class="option-arrow">›</span></button>
   </div>
-
   <div class="subsection-title">WITHDRAWALS</div>
   <div class="payment-options">
     <button class="option-card" data-screen="raffleSessionsScreen"><div class="option-icon">🎟</div><div><h3>Raffle Payments</h3><p>Raffle winner withdrawal records.</p></div><span class="option-arrow">›</span></button>
@@ -444,31 +350,23 @@ button{font:inherit;cursor:pointer}
 
 <section id="withdrawalDetailsScreen" class="screen">
   <button class="back-button" id="withdrawalBackButton">← Back to Sessions</button>
-
   <div class="screen-heading">
     <div class="eyebrow" id="withdrawalTypeLabel">WITHDRAWAL RECORDS</div>
     <h1 id="withdrawalSessionTitle">Session Payments</h1>
     <p id="withdrawalSessionSubtitle">Individual payment records for this session.</p>
   </div>
-
   <div class="summary-strip">
     <div class="summary-item"><span>Recipients</span><strong id="detailRecipients">—</strong></div>
     <div class="summary-item"><span>Paid</span><strong id="detailPaid">—</strong></div>
     <div class="summary-item"><span>Outstanding</span><strong id="detailOutstanding">—</strong></div>
   </div>
-
   <div class="list-scroll">
     <table class="payment-table">
       <thead id="withdrawalHead">
         <tr>
-          <th>No.</th>
-          <th>Platform ID</th>
-          <th>Member name</th>
-          <th>Bank name</th>
-          <th>Account name</th>
-          <th>Account number</th>
-          <th>Amount</th>
-          <th>Status / Action</th>
+          <th>No.</th><th>Platform ID</th><th>Member name</th>
+          <th>Bank name</th><th>Account name</th><th>Account number</th>
+          <th>Amount</th><th>Status / Action</th>
         </tr>
       </thead>
       <tbody id="withdrawalRows">
@@ -476,10 +374,7 @@ button{font:inherit;cursor:pointer}
       </tbody>
     </table>
   </div>
-
-  <p class="status-note" id="detailStatusNote">
-    Payment status is displayed from the saved records.
-  </p>
+  <p class="status-note" id="detailStatusNote">Payment status is displayed from the saved records.</p>
 </section>
 
 <div class="footer">AHRUH ADMINISTRATION · SECURE CONTROL CENTRE</div>
@@ -503,40 +398,29 @@ const screens = document.querySelectorAll(".screen");
 
 function showScreen(id) {
   screens.forEach(screen => screen.classList.remove("active"));
-
   const target = document.getElementById(id);
-
   if (target) {
     target.classList.add("active");
     window.scrollTo({top:0,behavior:"smooth"});
   }
 }
 
-async function getPaymentData(type, parameters = {}) {
-  const query = new URLSearchParams({type, ...parameters});
-
-  const response = await fetch(
-    `${ADMIN_API}?${query.toString()}`,
-    {
-      method:"GET",
-      headers:{"Authorization":`Bearer ${token}`}
-    }
-  );
-
+async function getPaymentData(type,parameters={}) {
+  const query = new URLSearchParams({type,...parameters});
+  const response = await fetch(`${ADMIN_API}?${query.toString()}`,{
+    method:"GET",
+    headers:{"Authorization":`Bearer ${token}`}
+  });
   const result = await response.json();
-
   if (!response.ok || !result.success) {
     throw new Error(result.message || "Unable to retrieve payment records.");
   }
-
   return result;
 }
 
 function money(value) {
-  return new Intl.NumberFormat("en-NG", {
-    style:"currency",
-    currency:"NGN",
-    maximumFractionDigits:2
+  return new Intl.NumberFormat("en-NG",{
+    style:"currency",currency:"NGN",maximumFractionDigits:2
   }).format(Number(value || 0));
 }
 
@@ -546,14 +430,14 @@ function number(value) {
 
 function formatSession(session) {
   const date = session.session_date
-    ? new Date(session.session_date + "T12:00:00").toLocaleDateString("en-NG", {
+    ? new Date(session.session_date+"T12:00:00").toLocaleDateString("en-NG",{
         day:"numeric",month:"short",year:"numeric"
       })
     : "Date unavailable";
 
-  const name = Number(session.session_number) === 1
+  const name = Number(session.session_number)===1
     ? "Morning Mining"
-    : Number(session.session_number) === 2
+    : Number(session.session_number)===2
       ? "Afternoon Mining"
       : "Mining Session";
 
@@ -562,11 +446,9 @@ function formatSession(session) {
 
 function showError(container,error) {
   container.replaceChildren();
-
   const box = document.createElement("div");
   box.className = "empty-state";
   box.textContent = error.message || "Unable to load records.";
-
   container.appendChild(box);
 }
 
@@ -575,7 +457,6 @@ function addSessionRow(container,session,count,amount,type) {
   button.className = "session-row";
 
   const left = document.createElement("div");
-
   const name = document.createElement("div");
   name.className = "session-name";
   name.textContent = formatSession(session);
@@ -583,12 +464,10 @@ function addSessionRow(container,session,count,amount,type) {
   const date = document.createElement("div");
   date.className = "session-date";
 
-  if (type === "raffle") {
-    date.textContent =
-      `${session.successful_miners || 0} miners · ${count} selected winners`;
-  } else if (type === "agent") {
-    date.textContent =
-      `${count} Agent withdrawal requests · ${session.paid_agents || 0} paid`;
+  if (type==="raffle") {
+    date.textContent = `${session.successful_miners || 0} miners · ${count} selected winners`;
+  } else if (type==="agent") {
+    date.textContent = `${count} Agent withdrawal requests · ${session.paid_agents || 0} paid`;
   } else {
     date.textContent = `${count} successful mining payments`;
   }
@@ -615,34 +494,24 @@ function addSessionRow(container,session,count,amount,type) {
   button.append(left,right,arrow);
 
   button.addEventListener("click",async () => {
-    const selectedId = type === "raffle"
-      ? session.draw_id
-      : session.session_id;
+    const selectedId = type==="raffle" ? session.draw_id : session.session_id;
 
-    sessionStorage.setItem("ahruh_selected_payment_session", selectedId || "");
+    sessionStorage.setItem("ahruh_selected_payment_session",selectedId || "");
     sessionStorage.setItem("ahruh_payment_type",type);
 
-    document.getElementById("withdrawalSessionTitle").textContent =
-      formatSession(session);
-
+    document.getElementById("withdrawalSessionTitle").textContent = formatSession(session);
     document.getElementById("withdrawalTypeLabel").textContent =
-      type === "raffle" ? "RAFFLE PAYOUTS" :
-      type === "agent" ? "AGENT PAYOUTS" : "MINING PAYMENTS";
+      type==="raffle" ? "RAFFLE PAYOUTS" :
+      type==="agent" ? "AGENT PAYOUTS" : "MINING PAYMENTS";
 
     document.getElementById("withdrawalSessionSubtitle").textContent =
-      "Individual records for " + formatSession(session);
+      "Individual records for "+formatSession(session);
 
     showScreen("withdrawalDetailsScreen");
 
-    if (type === "raffle") {
-      await loadRaffleDetails(selectedId);
-    } else if (type === "agent") {
-      await loadAgentDetails(selectedId);
-    } else {
-      showDetailMessage(
-        "Individual mining payment records will be connected separately."
-      );
-    }
+    if (type==="raffle") await loadRaffleDetails(selectedId);
+    else if (type==="agent") await loadAgentDetails(selectedId);
+    else showDetailMessage("Individual mining payment records will be connected separately.");
   });
 
   container.appendChild(button);
@@ -651,43 +520,28 @@ function addSessionRow(container,session,count,amount,type) {
 function showDetailMessage(message) {
   const rows = document.getElementById("withdrawalRows");
   rows.replaceChildren();
-
   const tr = document.createElement("tr");
   const td = document.createElement("td");
-
   td.colSpan = 8;
   td.textContent = message;
-
   tr.appendChild(td);
   rows.appendChild(tr);
 }
 
 function addCell(row,value) {
   const cell = document.createElement("td");
-
-  cell.textContent =
-    value === null || value === undefined || value === ""
-      ? "—"
-      : String(value);
-
+  cell.textContent = value===null || value===undefined || value==="" ? "—" : String(value);
   row.appendChild(cell);
 }
 
 function addPayoutStatus(row,status) {
   const cell = document.createElement("td");
   const label = document.createElement("span");
-
-  const paid = status === "paid";
-
-  label.className = paid
-    ? "payment-status paid"
-    : "payment-status";
-
+  const paid = status==="paid";
+  label.className = paid ? "payment-status paid" : "payment-status";
   label.textContent = paid ? "PAID" : "PENDING";
-
   cell.appendChild(label);
   row.appendChild(cell);
-
   if (paid) row.classList.add("is-paid");
 }
 
@@ -699,32 +553,20 @@ function updateDetailSummary(total,paid,outstanding) {
 
 async function loadRaffleDetails(drawId) {
   const rows = document.getElementById("withdrawalRows");
-
   updateDetailSummary("…","…","…");
   showDetailMessage("Loading individual raffle winner records...");
 
   document.getElementById("withdrawalHead").innerHTML = `
     <tr>
-      <th>No.</th>
-      <th>Platform ID</th>
-      <th>Member name</th>
-      <th>Bank name</th>
-      <th>Account name</th>
-      <th>Account number</th>
-      <th>Amount</th>
-      <th>Status</th>
-    </tr>
-  `;
+      <th>No.</th><th>Platform ID</th><th>Member name</th>
+      <th>Bank name</th><th>Account name</th><th>Account number</th>
+      <th>Amount</th><th>Status</th>
+    </tr>`;
 
   try {
-    if (!drawId) {
-      throw new Error("The selected raffle draw ID is missing.");
-    }
+    if (!drawId) throw new Error("The selected raffle draw ID is missing.");
 
-    const result = await getPaymentData("raffle_details", {
-      draw_id:drawId
-    });
-
+    const result = await getPaymentData("raffle_details",{draw_id:drawId});
     const winners = result.winners || [];
 
     updateDetailSummary(
@@ -742,7 +584,6 @@ async function loadRaffleDetails(drawId) {
 
     winners.forEach(winner => {
       const tr = document.createElement("tr");
-
       addCell(tr,winner.number);
       addCell(tr,winner.member_id);
       addCell(tr,winner.full_name);
@@ -751,13 +592,11 @@ async function loadRaffleDetails(drawId) {
       addCell(tr,winner.account_number);
       addCell(tr,money(winner.amount));
       addPayoutStatus(tr,winner.payout_status);
-
       rows.appendChild(tr);
     });
 
     document.getElementById("detailStatusNote").textContent =
       "Raffle payout statuses are displayed from saved records. Agent payment confirmation is available separately.";
-
   } catch(error) {
     showDetailMessage(error.message || "Unable to load raffle winner records.");
     updateDetailSummary("—","—","—");
@@ -771,7 +610,7 @@ async function markAgentPaid(participationId,button) {
   }
 
   const confirmed = window.confirm(
-    "Have you completed the bank transfer to this Agent?\n\n" +
+    "Have you completed the bank transfer to this Agent?\n\n"+
     "Only confirm if the money has actually been transferred."
   );
 
@@ -782,30 +621,24 @@ async function markAgentPaid(participationId,button) {
   button.textContent = "UPDATING...";
 
   try {
-    const response = await fetch(MARK_AGENT_PAID_API, {
+    const response = await fetch(MARK_AGENT_PAID_API,{
       method:"POST",
       headers:{
         "Authorization":`Bearer ${token}`,
         "Content-Type":"application/json"
       },
-      body:JSON.stringify({
-        participation_id:participationId
-      })
+      body:JSON.stringify({participation_id:participationId})
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to update this Agent payment."
-      );
+      throw new Error(result.message || "Unable to update this Agent payment.");
     }
 
     alert("Agent payment successfully marked as PAID.");
 
-    const sessionId =
-      sessionStorage.getItem("ahruh_selected_payment_session");
-
+    const sessionId = sessionStorage.getItem("ahruh_selected_payment_session");
     await loadAgentDetails(sessionId);
     await loadAgentSessions();
 
@@ -818,32 +651,20 @@ async function markAgentPaid(participationId,button) {
 
 async function loadAgentDetails(sessionId) {
   const rows = document.getElementById("withdrawalRows");
-
   updateDetailSummary("…","…","…");
   showDetailMessage("Loading individual Agent withdrawal records...");
 
   document.getElementById("withdrawalHead").innerHTML = `
     <tr>
-      <th>No.</th>
-      <th>Platform ID</th>
-      <th>Member name</th>
-      <th>Bank name</th>
-      <th>Account name</th>
-      <th>Account number</th>
-      <th>Amount</th>
-      <th>Status / Action</th>
-    </tr>
-  `;
+      <th>No.</th><th>Platform ID</th><th>Member name</th>
+      <th>Bank name</th><th>Account name</th><th>Account number</th>
+      <th>Amount</th><th>Status / Action</th>
+    </tr>`;
 
   try {
-    if (!sessionId) {
-      throw new Error("The selected mining session ID is missing.");
-    }
+    if (!sessionId) throw new Error("The selected mining session ID is missing.");
 
-    const result = await getPaymentData("agent_details", {
-      session_id:sessionId
-    });
-
+    const result = await getPaymentData("agent_details",{session_id:sessionId});
     const agents = result.agents || [];
 
     updateDetailSummary(
@@ -871,13 +692,10 @@ async function loadAgentDetails(sessionId) {
       addCell(tr,money(agent.amount));
 
       const statusCell = document.createElement("td");
-      const paid = agent.payout_status === "paid";
-
+      const paid = agent.payout_status==="paid";
       const statusLabel = document.createElement("span");
-      statusLabel.className = paid
-        ? "payment-status paid"
-        : "payment-status";
 
+      statusLabel.className = paid ? "payment-status paid" : "payment-status";
       statusLabel.textContent = paid ? "PAID" : "PENDING";
       statusCell.appendChild(statusLabel);
 
@@ -888,11 +706,9 @@ async function loadAgentDetails(sessionId) {
         payButton.type = "button";
         payButton.className = "mark-paid-btn";
         payButton.textContent = "MARK AS PAID";
-
         payButton.addEventListener("click",() => {
           markAgentPaid(agent.participation_id,payButton);
         });
-
         statusCell.appendChild(document.createElement("br"));
         statusCell.appendChild(payButton);
       }
@@ -916,15 +732,11 @@ async function loadRegistrationSummary() {
 
   try {
     const result = await getPaymentData("registration_summary");
-
     document.getElementById("registrationCount").textContent =
       number(result.successful_payments);
-
     document.getElementById("registrationTotal").textContent =
       money(result.total_received);
-
     message.textContent = "Registration payment summary loaded successfully.";
-
   } catch(error) {
     message.textContent = error.message;
   }
@@ -932,30 +744,20 @@ async function loadRegistrationSummary() {
 
 async function loadMiningSessions() {
   const container = document.getElementById("miningSessionList");
-
-  container.innerHTML =
-    '<div class="empty-state">Loading mining payment sessions...</div>';
+  container.innerHTML = '<div class="empty-state">Loading mining payment sessions...</div>';
 
   try {
     const result = await getPaymentData("mining_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML =
-        '<div class="empty-state">No mining payment sessions found yet.</div>';
+      container.innerHTML = '<div class="empty-state">No mining payment sessions found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
-      addSessionRow(
-        container,
-        session,
-        session.successful_payments,
-        session.total_amount_received,
-        "mining"
-      );
+      addSessionRow(container,session,session.successful_payments,session.total_amount_received,"mining");
     });
-
   } catch(error) {
     showError(container,error);
   }
@@ -963,30 +765,20 @@ async function loadMiningSessions() {
 
 async function loadRaffleSessions() {
   const container = document.getElementById("raffleSessionList");
-
-  container.innerHTML =
-    '<div class="empty-state">Loading raffle withdrawal sessions...</div>';
+  container.innerHTML = '<div class="empty-state">Loading raffle withdrawal sessions...</div>';
 
   try {
     const result = await getPaymentData("raffle_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML =
-        '<div class="empty-state">No completed raffle draws found yet.</div>';
+      container.innerHTML = '<div class="empty-state">No completed raffle draws found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
-      addSessionRow(
-        container,
-        session,
-        session.winner_records,
-        session.total_amount_to_pay,
-        "raffle"
-      );
+      addSessionRow(container,session,session.winner_records,session.total_amount_to_pay,"raffle");
     });
-
   } catch(error) {
     showError(container,error);
   }
@@ -994,30 +786,20 @@ async function loadRaffleSessions() {
 
 async function loadAgentSessions() {
   const container = document.getElementById("agentSessionList");
-
-  container.innerHTML =
-    '<div class="empty-state">Loading Agent withdrawal sessions...</div>';
+  container.innerHTML = '<div class="empty-state">Loading Agent withdrawal sessions...</div>';
 
   try {
     const result = await getPaymentData("agent_sessions");
     container.replaceChildren();
 
     if (!result.sessions || !result.sessions.length) {
-      container.innerHTML =
-        '<div class="empty-state">No Agent withdrawal requests found yet.</div>';
+      container.innerHTML = '<div class="empty-state">No Agent withdrawal requests found yet.</div>';
       return;
     }
 
     result.sessions.forEach(session => {
-      addSessionRow(
-        container,
-        session,
-        session.agent_requests,
-        session.total_amount_to_pay,
-        "agent"
-      );
+      addSessionRow(container,session,session.agent_requests,session.total_amount_to_pay,"agent");
     });
-
   } catch(error) {
     showError(container,error);
   }
@@ -1026,29 +808,19 @@ async function loadAgentSessions() {
 // LIVE PLATFORM OVERVIEW
 async function loadPlatformOverview() {
   const status = document.getElementById("overviewStatus");
-
   status.textContent = "LOADING LIVE DATA...";
 
   try {
     const result = await getPaymentData("platform_overview");
 
-    document.getElementById("overviewMembers").textContent =
-      number(result.total_members);
-
-    document.getElementById("overviewParticipants").textContent =
-      number(result.mining_participants);
-
-    document.getElementById("overviewAgents").textContent =
-      number(result.approved_agents);
-
-    document.getElementById("overviewIncome").textContent =
-      money(result.total_income);
+    document.getElementById("overviewMembers").textContent = number(result.total_members);
+    document.getElementById("overviewParticipants").textContent = number(result.mining_participants);
+    document.getElementById("overviewAgents").textContent = number(result.approved_agents);
+    document.getElementById("overviewIncome").textContent = money(result.total_income);
 
     status.textContent = "LIVE DATA CONNECTED";
-
   } catch(error) {
     status.textContent = "DATA CONNECTION ERROR";
-
     document.getElementById("overviewIncome").textContent = "Unavailable";
     console.error("Platform overview error:",error);
   }
@@ -1063,13 +835,12 @@ document.querySelectorAll("[data-back]").forEach(button => {
 document.querySelectorAll("[data-screen]").forEach(button => {
   button.addEventListener("click",async () => {
     const target = button.dataset.screen;
-
     showScreen(target);
 
-    if (target === "registrationScreen") await loadRegistrationSummary();
-    if (target === "miningPaymentsScreen") await loadMiningSessions();
-    if (target === "raffleSessionsScreen") await loadRaffleSessions();
-    if (target === "agentSessionsScreen") await loadAgentSessions();
+    if (target==="registrationScreen") await loadRegistrationSummary();
+    if (target==="miningPaymentsScreen") await loadMiningSessions();
+    if (target==="raffleSessionsScreen") await loadRaffleSessions();
+    if (target==="agentSessionsScreen") await loadAgentSessions();
   });
 });
 
@@ -1078,12 +849,14 @@ document.querySelectorAll(".module").forEach(button => {
   button.addEventListener("click",() => {
     const module = button.dataset.module;
 
-    if (module === "Payment Management") {
+    if (module==="Payment Management") {
       showScreen("paymentHomeScreen");
-    } else if (module === "Gift Draw") {
+    } else if (module==="Gift Draw") {
       window.location.href = "gift-draw-admin.html";
+    } else if (module==="Competitions") {
+      window.location.href = "competition-admin.html";
     } else {
-      alert(module + " management will be connected in its own development step.");
+      alert(module+" management will be connected in its own development step.");
     }
   });
 });
@@ -1092,8 +865,8 @@ document.querySelectorAll(".module").forEach(button => {
 document.getElementById("withdrawalBackButton").addEventListener("click",() => {
   const type = sessionStorage.getItem("ahruh_payment_type");
 
-  if (type === "raffle") showScreen("raffleSessionsScreen");
-  else if (type === "agent") showScreen("agentSessionsScreen");
+  if (type==="raffle") showScreen("raffleSessionsScreen");
+  else if (type==="agent") showScreen("agentSessionsScreen");
   else showScreen("miningPaymentsScreen");
 });
 
@@ -1103,7 +876,6 @@ document.getElementById("logoutButton").addEventListener("click",() => {
   sessionStorage.removeItem("ahruh_admin_username");
   sessionStorage.removeItem("ahruh_selected_payment_session");
   sessionStorage.removeItem("ahruh_payment_type");
-
   window.location.replace("admin-login.html");
 });
 
@@ -1116,15 +888,13 @@ function updateClock() {
       minute:"2-digit",
       second:"2-digit",
       hour12:true
-    }).format(new Date()) + " WAT";
+    }).format(new Date())+" WAT";
 }
-
 updateClock();
 setInterval(updateClock,1000);
 
 // LOAD LIVE DASHBOARD DATA
 loadPlatformOverview();
 </script>
-
 </body>
 </html>

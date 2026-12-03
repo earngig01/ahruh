@@ -45,9 +45,77 @@ button{cursor:pointer}
 .eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
 .hero h1{font-size:26px;margin:9px 0}
 .hero p{font-size:11px;color:var(--muted);line-height:1.7;max-width:600px}
-.tabs{
-  display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;
+
+/* ELIGIBILITY PROGRESS */
+.eligibility-panel{
+  margin:0 0 20px;
+  padding:16px;
+  border:1px solid rgba(232,184,78,.23);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.96));
 }
+.eligibility-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:8px;
+}
+.eligibility-heading h2{font-size:13px}
+.eligibility-badge{
+  font-size:8px;font-weight:900;letter-spacing:.5px;
+  padding:6px 8px;border-radius:20px;
+  color:var(--goldLight);
+  background:rgba(232,184,78,.1);
+  border:1px solid rgba(232,184,78,.25);
+}
+.eligibility-badge.eligible{
+  color:#8df0c0;
+  background:rgba(64,217,154,.1);
+  border-color:rgba(64,217,154,.3);
+}
+.eligibility-intro{
+  color:var(--muted);font-size:10px;line-height:1.7;
+  margin-bottom:15px;
+}
+.progress-item{margin:14px 0}
+.progress-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-bottom:8px;
+}
+.progress-top span:first-child{
+  font-size:10px;font-weight:800;color:#e3ebf6;
+}
+.progress-number{
+  color:var(--goldLight);font-size:10px;font-weight:900;
+  white-space:nowrap;
+}
+.progress-track{
+  height:8px;border-radius:20px;overflow:hidden;
+  background:rgba(255,255,255,.09);
+}
+.progress-fill{
+  height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,#c58d2d,#ffe3a0);
+  transition:width .5s ease;
+}
+.progress-fill.complete{
+  background:linear-gradient(90deg,#1eae78,#70edb5);
+}
+.eligibility-note{
+  margin-top:14px;padding:11px;
+  border-radius:8px;font-size:10px;line-height:1.7;
+  color:#e4d5b4;
+  background:rgba(232,184,78,.07);
+  border:1px solid rgba(232,184,78,.15);
+}
+.eligibility-note.good{
+  color:#a5f3ce;
+  background:rgba(64,217,154,.08);
+  border-color:rgba(64,217,154,.2);
+}
+.eligibility-loading{
+  color:var(--muted);font-size:10px;line-height:1.7;
+}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
 .tab{
   flex-shrink:0;border:1px solid var(--line);
   background:rgba(255,255,255,.035);color:var(--muted);
@@ -83,7 +151,9 @@ button{cursor:pointer}
   border:1px solid rgba(64,217,154,.25);font-weight:800;
 }
 .status.upcoming{color:var(--goldLight);background:rgba(232,184,78,.08);border-color:rgba(232,184,78,.25)}
-.status.closed,.status.completed,.status.cancelled{color:#b7c3d2;background:rgba(255,255,255,.06);border-color:var(--line)}
+.status.closed,.status.completed,.status.cancelled{
+  color:#b7c3d2;background:rgba(255,255,255,.06);border-color:var(--line)
+}
 .card-title{font-size:14px;line-height:1.4;margin:10px 0 7px}
 .card-description{
   color:var(--muted);font-size:10px;line-height:1.6;
@@ -117,8 +187,7 @@ button{cursor:pointer}
 }
 .detail-image{
   width:100%;max-height:240px;object-fit:cover;
-  border-radius:13px;margin:12px 0;
-  background:#102746;
+  border-radius:13px;margin:12px 0;background:#102746;
 }
 .detail-title{font-size:22px;margin:10px 0}
 .detail-description{font-size:11px;color:var(--muted);line-height:1.8}
@@ -128,21 +197,17 @@ button{cursor:pointer}
   border:1px solid rgba(232,184,78,.16);
 }
 .info-panel h3{font-size:11px;color:var(--goldLight);margin-bottom:9px}
-.info-panel p,.info-panel li{
-  font-size:10px;color:#d2ddec;line-height:1.8;
-}
+.info-panel p,.info-panel li{font-size:10px;color:#d2ddec;line-height:1.8}
 .info-panel ul{padding-left:17px}
 .prize-row{
   display:flex;justify-content:space-between;gap:12px;
-  padding:9px 0;border-bottom:1px solid var(--line);
-  font-size:10px;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:10px;
 }
 .prize-row:last-child{border:0}
 .prize-row strong{color:var(--goldLight)}
 .form-panel{
   margin-top:18px;padding:15px;border-radius:13px;
-  border:1px solid var(--line);
-  background:rgba(16,39,70,.65);
+  border:1px solid var(--line);background:rgba(16,39,70,.65);
 }
 .form-panel h2{font-size:14px;margin-bottom:6px}
 .form-help{font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:14px}
@@ -179,6 +244,7 @@ button{cursor:pointer}
 .submission-status h3{font-size:11px;margin-bottom:7px}
 .submission-status p{font-size:10px;color:var(--muted);line-height:1.7}
 .footer{text-align:center;color:#7187a2;font-size:9px;margin-top:30px}
+
 @media(max-width:600px){
   .competition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .competition-image{height:105px}
@@ -208,6 +274,10 @@ button{cursor:pointer}
     <h1>Competitions</h1>
     <p>Discover competitions, showcase your talent and creativity, and submit your entries before the deadline.</p>
   </div>
+
+  <section class="eligibility-panel" id="eligibilityPanel">
+    <div class="eligibility-loading">Checking your competition eligibility...</div>
+  </section>
 
   <div class="tabs">
     <button class="tab active" data-tab="ongoing">Ongoing</button>
@@ -242,6 +312,7 @@ const token = sessionStorage.getItem("ahruh_token");
 let competitions = [];
 let currentTab = "ongoing";
 let selectedCompetition = null;
+let eligibility = null;
 
 const grid = document.getElementById("competitionGrid");
 const listScreen = document.getElementById("listScreen");
@@ -270,7 +341,16 @@ async function apiRequest(url, options={}) {
     }
   });
 
-  const result = await response.json();
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The server returned an unreadable response. Please try again.");
+  }
+
+  if (response.status === 401) {
+    throw new Error("Your login session could not be verified. Please return to the dashboard and try again.");
+  }
 
   if (!response.ok || !result.success) {
     throw new Error(result.message || "Unable to complete your request.");
@@ -321,7 +401,7 @@ function tabFor(competition) {
   const status = statusOf(competition);
 
   if (status === "upcoming") return "upcoming";
-  if (["active"].includes(status)) return "ongoing";
+  if (status === "active") return "ongoing";
 
   return "past";
 }
@@ -336,6 +416,126 @@ function prizeSummary(competition) {
   }
 
   return money(competition.total_prize_amount);
+}
+
+/* Read eligibility values supplied by the backend */
+function getEligibilityValues(data) {
+  const e = data || {};
+
+  const completedSessions = Number(
+    e.completed_sessions ??
+    e.qualifying_sessions ??
+    e.sessions_completed ??
+    e.sessions ??
+    0
+  );
+
+  const requiredSessions = Number(
+    e.required_sessions ?? 20
+  );
+
+  const completedDays = Number(
+    e.completed_days ??
+    e.qualifying_days ??
+    e.days_completed ??
+    e.days ??
+    0
+  );
+
+  const requiredDays = Number(
+    e.required_days ?? 10
+  );
+
+  const eligible = Boolean(
+    e.eligible ??
+    (completedSessions >= requiredSessions &&
+     completedDays >= requiredDays)
+  );
+
+  return {
+    completedSessions:Math.min(completedSessions,requiredSessions),
+    requiredSessions,
+    completedDays:Math.min(completedDays,requiredDays),
+    requiredDays,
+    eligible
+  };
+}
+
+function renderEligibility(data) {
+  const panel = document.getElementById("eligibilityPanel");
+
+  if (!data) {
+    panel.innerHTML = `
+      <div class="eligibility-heading">
+        <h2>Competition Eligibility</h2>
+        <span class="eligibility-badge">NOT AVAILABLE</span>
+      </div>
+      <p class="eligibility-intro">
+        We could not load your mining progress. Please refresh the page to try again.
+      </p>
+    `;
+    return;
+  }
+
+  const e = getEligibilityValues(data);
+  eligibility = e;
+
+  const sessionPercent = Math.min(
+    100,
+    Math.round((e.completedSessions / e.requiredSessions) * 100)
+  );
+
+  const dayPercent = Math.min(
+    100,
+    Math.round((e.completedDays / e.requiredDays) * 100)
+  );
+
+  const sessionDone = e.completedSessions >= e.requiredSessions;
+  const dayDone = e.completedDays >= e.requiredDays;
+
+  panel.innerHTML = `
+    <div class="eligibility-heading">
+      <h2>Your Competition Progress</h2>
+      <span class="eligibility-badge ${e.eligible ? "eligible" : ""}">
+        ${e.eligible ? "ELIGIBLE" : "IN PROGRESS"}
+      </span>
+    </div>
+
+    <p class="eligibility-intro">
+      You need at least 20 qualifying completed mining sessions across 10 different days before you can submit competition entries.
+      You can still view competitions while working towards eligibility.
+    </p>
+
+    <div class="progress-item">
+      <div class="progress-top">
+        <span>Completed Mining Sessions</span>
+        <span class="progress-number">${e.completedSessions} / ${e.requiredSessions}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${sessionDone ? "complete" : ""}"
+             style="width:${sessionPercent}%"></div>
+      </div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-top">
+        <span>Different Mining Days</span>
+        <span class="progress-number">${e.completedDays} / ${e.requiredDays}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${dayDone ? "complete" : ""}"
+             style="width:${dayPercent}%"></div>
+      </div>
+    </div>
+
+    <div class="eligibility-note ${e.eligible ? "good" : ""}">
+      ${
+        e.eligible
+        ? "You have met both requirements. You can now submit entries to eligible competitions."
+        : `You still need ${Math.max(0,e.requiredSessions-e.completedSessions)} qualifying session(s) and ${Math.max(0,e.requiredDays-e.completedDays)} qualifying mining day(s) to become eligible.`
+      }
+    </div>
+  `;
 }
 
 function renderList() {
@@ -416,7 +616,15 @@ async function loadCompetitions() {
 
   try {
     const result = await apiRequest(API + "?action=list");
+
     competitions = result.competitions || [];
+
+    if (result.eligibility) {
+      renderEligibility(result.eligibility);
+    } else {
+      renderEligibility(null);
+    }
+
     renderList();
   } catch(error) {
     grid.innerHTML = "";
@@ -425,6 +633,7 @@ async function loadCompetitions() {
     box.textContent = error.message;
     grid.appendChild(box);
     document.getElementById("competitionCount").textContent = "UNAVAILABLE";
+    renderEligibility(null);
   }
 }
 
@@ -446,6 +655,11 @@ async function openCompetition(id) {
     );
 
     selectedCompetition = result.competition;
+
+    if (result.eligibility) {
+      renderEligibility(result.eligibility);
+    }
+
     renderDetails(result.competition,result.submission);
   } catch(error) {
     container.innerHTML = "";
@@ -461,6 +675,7 @@ function renderDetails(item,submission) {
   const status = statusOf(item);
   const open = status === "active";
   const prizes = item.prizes || [];
+  const canParticipate = Boolean(eligibility && eligibility.eligible);
 
   let prizeHTML = "";
 
@@ -497,14 +712,23 @@ function renderDetails(item,submission) {
     submissionHTML = `
       <div class="submission-status">
         <h3>Your Submission</h3>
-        <p>Status: <strong>${escapeHTML(submission.status.replaceAll("_"," ").toUpperCase())}</strong></p>
+        <p>Status: <strong>${escapeHTML(String(submission.status || "").replaceAll("_"," ").toUpperCase())}</strong></p>
         <p>Submitted: ${escapeHTML(formatDate(submission.created_at))}</p>
         ${submission.admin_notes ? `<p>Admin note: ${escapeHTML(submission.admin_notes)}</p>` : ""}
       </div>
     `;
   }
 
-  if (open && (!submission || item.allow_resubmission)) {
+  if (open && !canParticipate) {
+    submissionHTML += `
+      <div class="info-panel">
+        <h3>ELIGIBILITY REQUIRED</h3>
+        <p>You can view this competition, but you must complete at least 20 qualifying mining sessions across 10 different days before you can submit an entry.</p>
+        <p>Your current progress: ${eligibility ? eligibility.completedSessions : 0}/${eligibility ? eligibility.requiredSessions : 20} sessions and ${eligibility ? eligibility.completedDays : 0}/${eligibility ? eligibility.requiredDays : 10} days.</p>
+        <p>Return to the top of the Competitions page to view your progress.</p>
+      </div>
+    `;
+  } else if (open && (!submission || item.allow_resubmission)) {
     submissionHTML += submissionForm(item);
   } else if (open && submission) {
     submissionHTML += `
@@ -543,7 +767,7 @@ function renderDetails(item,submission) {
       <p>Opening: ${escapeHTML(formatDate(item.opening_at))}</p>
       <p>Deadline: ${escapeHTML(formatDate(item.deadline_at))}</p>
       <p>Number of winners: ${escapeHTML(item.number_of_winners || 0)}</p>
-      <p>Submission method: ${escapeHTML(item.submission_method.toUpperCase())}</p>
+      <p>Submission method: ${escapeHTML(String(item.submission_method || "").toUpperCase())}</p>
       <p>Resubmission: ${item.allow_resubmission ? "Allowed" : "Not allowed"}</p>
     </div>
 
@@ -610,6 +834,11 @@ function submissionForm(item) {
 
 async function submitEntry(event) {
   event.preventDefault();
+
+  if (!eligibility || !eligibility.eligible) {
+    alert("You must complete 20 qualifying mining sessions across 10 different days before submitting.");
+    return;
+  }
 
   const form = event.currentTarget;
   const button = document.getElementById("submitButton");

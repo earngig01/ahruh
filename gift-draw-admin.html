@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152d">
+<title>AHRUH | Gift Draw Management</title>
+
+<style>
+:root {
+  --navy:#07152d;
+  --gold:#e8b84e;
+  --gold-light:#ffe3a0;
+  --white:#fff;
+  --muted:#9fb1c9;
+  --line:rgba(255,255,255,.1);
+  --green:#40d99a;
+  --red:#ff7777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(37,103,166,.2),transparent 40%),
+    linear-gradient(150deg,#081a34,#061329 70%,#030a17);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:15px 14px 40px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 2px 17px;border-bottom:1px solid var(--line);
+}
+.brand{font-size:25px;font-weight:950;letter-spacing:3px}
+.brand span{color:var(--gold)}
+.back{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:white;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;
+}
+.heading{padding:23px 2px 16px}
+.eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
+.heading h1{font-size:23px;margin:8px 0}
+.heading p{font-size:11px;color:var(--muted);line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.tab{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:#dce6f3;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;
+}
+.tab.active{background:rgba(232,184,78,.13);border-color:rgba(232,184,78,.55);color:var(--gold-light)}
+.panel{display:none}
+.panel.active{display:block}
+.card{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(20,47,79,.92),rgba(8,25,47,.98));
+  padding:13px;margin-bottom:12px;
+}
+.card h2{font-size:13px;margin-bottom:12px;color:var(--gold-light)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:9px;color:var(--muted);font-weight:800}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid rgba(255,255,255,.13);
+  background:#091a31;color:white;border-radius:8px;
+  padding:11px;font-size:11px;outline:none;
+}
+.field textarea{min-height:65px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.field select option{background:#091a31}
+.primary,.secondary,.danger,.fulfilled-btn{
+  border:0;border-radius:8px;padding:10px 13px;
+  font-size:10px;font-weight:900;
+}
+.primary{background:linear-gradient(110deg,#c99332,#ffe3a0);color:#17243a}
+.secondary{background:rgba(255,255,255,.07);border:1px solid var(--line);color:white}
+.danger{background:rgba(255,119,119,.1);border:1px solid rgba(255,119,119,.35);color:#ffaaaa}
+.fulfilled-btn{background:rgba(64,217,154,.12);border:1px solid rgba(64,217,154,.4);color:#76edb7}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.message{font-size:10px;line-height:1.6;color:var(--muted);margin:10px 0}
+.message.error{color:#ffaaaa}
+.message.success{color:#76edb7}
+.session-list{display:flex;flex-direction:column;gap:8px}
+.session-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px;border:1px solid var(--line);border-radius:9px;
+  background:rgba(255,255,255,.035);
+}
+.session-row strong{font-size:11px}
+.session-row small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.gift-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.gift-card{
+  overflow:hidden;border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(145deg,rgba(20,47,79,.95),rgba(8,25,47,.98));
+}
+.gift-card img{width:100%;height:95px;object-fit:cover;background:#102746;display:block}
+.gift-info{padding:9px}
+.gift-info h3{font-size:11px;line-height:1.4;margin-bottom:5px}
+.gift-info p{font-size:9px;color:var(--muted);line-height:1.5}
+.gift-info .actions{margin-top:8px;gap:5px}
+.gift-info button{padding:7px 8px;font-size:8px}
+.pill{
+  display:inline-block;padding:4px 6px;border-radius:5px;
+  font-size:8px;font-weight:900;margin:5px 4px 0 0;
+  background:rgba(232,184,78,.1);color:var(--gold-light);
+}
+.pill.green{background:rgba(64,217,154,.1);color:#76edb7}
+.pill.red{background:rgba(255,119,119,.1);color:#ffaaaa}
+.empty{
+  padding:22px 12px;text-align:center;border:1px dashed var(--line);
+  border-radius:10px;color:var(--muted);font-size:10px;line-height:1.7;
+}
+.summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;margin-bottom:12px;
+}
+.summary div{
+  padding:10px;border-radius:8px;background:rgba(232,184,78,.06);
+  border:1px solid rgba(232,184,78,.13);
+}
+.summary span{display:block;font-size:8px;color:var(--muted);margin-bottom:5px}
+.summary strong{font-size:13px;color:var(--gold-light)}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;min-width:780px;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:9px;white-space:nowrap}
+th{color:var(--gold-light);background:#102746}
+td{color:#e3eaf3}
+tr:last-child td{border-bottom:0}
+.hidden{display:none!important}
+.section-label{font-size:11px;font-weight:900;color:var(--gold-light);margin:20px 0 10px}
+.preview{width:85px;height:65px;object-fit:cover;border-radius:7px;border:1px solid var(--line);display:none}
+@media(max-width:650px){
+  .gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gift-card img{height:82px}
+  .gift-info{padding:8px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+}
+@media(max-width:350px){
+  .gift-grid{gap:6px}
+  .gift-card img{height:70px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">AHRU<span>H</span></div>
+  <button class="back" id="backDashboard">← ADMIN DASHBOARD</button>
+</header>
+
+<div class="heading">
+  <div class="eyebrow">ADMINISTRATION · GIFT MANAGEMENT</div>
+  <h1>Gift Draw</h1>
+  <p>Create Gift Draw sessions, publish gifts and manage member claims.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="sessionsPanel">Sessions</button>
+  <button class="tab" data-tab="createPanel">Create Gift</button>
+  <button class="tab" data-tab="giftsPanel">All Gifts</button>
+  <button class="tab" data-tab="detailsPanel">Claimants</button>
+</div>
+
+<!-- SESSIONS -->
+<section class="panel active" id="sessionsPanel">
+  <div class="card">
+    <h2>Create a Gift Draw Session</h2>
+    <div class="field">
+      <label>SESSION NAME</label>
+      <input id="sessionName" placeholder="e.g. December Gift Draw">
+    </div>
+    <div class="actions">
+      <button class="primary" id="createSessionButton">CREATE SESSION</button>
+      <button class="secondary" id="refreshButton">REFRESH</button>
+    </div>
+    <div class="message" id="sessionMessage"></div>
+  </div>
+
+  <div class="section-label">GIFT DRAW SESSIONS</div>
+  <div id="sessionList" class="session-list">
+    <div class="empty">Loading sessions...</div>
+  </div>
+</section>
+
+<!-- CREATE GIFT -->
+<section class="panel" id="createPanel">
+  <div class="card">
+    <h2>Add a Gift</h2>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label>GIFT DRAW SESSION</label>
+        <select id="giftSession">
+          <option value="">Select an active session</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>GIFT NAME</label>
+        <input id="giftName" placeholder="e.g. Android Tablet">
+      </div>
+
+      <div class="field">
+        <label>GIFT TYPE</label>
+        <select id="giftType">
+          <option value="physical">Physical gift</option>
+          <option value="cash">Cash gift</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="cashAmountField">
+        <label>CASH AMOUNT (₦)</label>
+        <input id="cashAmount" type="number" min="1" step="0.01" placeholder="e.g. 10000">
+      </div>
+
+      <div class="field">
+        <label>QUANTITY AVAILABLE</label>
+        <input id="giftQuantity" type="number" min="1" step="1" placeholder="e.g. 5">
+      </div>
+
+      <div class="field full">
+        <label>DESCRIPTION (OPTIONAL)</label>
+        <textarea id="giftDescription" placeholder="Enter a short gift description"></textarea>
+      </div>
+
+      <div class="field full">
+        <label>GIFT IMAGE</label>
+        <input id="giftImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <img id="imagePreview" class="preview" alt="Gift image preview">
+        <small style="font-size:9px;color:var(--muted)">Maximum image size: 5 MB.</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="createGiftButton">PUBLISH GIFT</button>
+    </div>
+    <div class="message" id="createGiftMessage"></div>
+  </div>
+</section>
+
+<!-- ALL GIFTS -->
+<section class="panel" id="giftsPanel">
+  <div class="section-label">ACTIVE GIFTS</div>
+  <div class="gift-grid" id="activeGifts">
+    <div class="empty">Loading gifts...</div>
+  </div>
+
+  <div class="section-label">PAST / CONCLUDED GIFTS</div>
+  <div class="gift-grid" id="pastGifts">
+    <div class="empty">No concluded gifts yet.</div>
+  </div>
+</section>
+
+<!-- CLAIMANT DETAILS -->
+<section class="panel" id="detailsPanel">
+  <button class="secondary" id="backToGifts" style="margin-bottom:12px">← BACK TO GIFTS</button>
+
+  <div class="heading" style="padding:5px 0 13px">
+    <div class="eyebrow">CLAIM RECORDS</div>
+    <h1 id="detailGiftName">Gift Claimants</h1>
+    <p id="detailGiftDescription">Individual member claim details.</p>
+  </div>
+
+  <div class="summary">
+    <div><span>CLAIMS</span><strong id="claimCount">—</strong></div>
+    <div><span>QUANTITY</span><strong id="claimQuantity">—</strong></div>
+    <div><span>REMAINING</span><strong id="claimRemaining">—</strong></div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Platform ID</th>
+          <th>Full name</th>
+          <th>Claim details</th>
+          <th>Claim date</th>
+          <th>Status / Action</th>
+        </tr>
+      </thead>
+      <tbody id="claimRows">
+        <tr><td colspan="6">Select a gift to view its claimants.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button class="danger" id="concludeGiftButton">CONCLUDE THIS GIFT</button>
+    <button class="danger" id="concludeSessionButton">CONCLUDE ENTIRE SESSION</button>
+  </div>
+  <div class="message" id="detailMessage"></div>
+</section>
+
+</div>
+
+<script>
+const API =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-gift-draw";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+const username = sessionStorage.getItem("ahruh_admin_username");
+
+if (!token || username !== "supervisor") {
+  window.location.replace("admin-login.html");
+}
+
+const $ = id => document.getElementById(id);
+
+let sessions = [];
+let gifts = [];
+let selectedGift = null;
+let selectedSession = null;
+
+function headers() {
+  return { "Authorization": `Bearer ${token}` };
+}
+
+function showMessage(id, message, type = "") {
+  const element = $(id);
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+
+  const tab = document.querySelector(`[data-tab="${id}"]`);
+  if (tab) tab.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => switchTab(button.dataset.tab));
+});
+
+$("backDashboard").addEventListener("click", () => {
+  window.location.href = "admin.html";
+});
+
+$("backToGifts").addEventListener("click", () => switchTab("giftsPanel"));
+
+async function apiGet(action, params = {}) {
+  const query = new URLSearchParams({ action, ...params });
+  const response = await fetch(`${API}?${query}`, {
+    headers: headers()
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Unable to retrieve Gift Draw data.");
+  }
+  return result;
+}
+
+async function apiPost(data) {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {
+      ...headers(),
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Gift Draw request failed.");
+  }
+  return result;
+}
+
+function money(value) {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 2
+  }).format(Number(value || 0));
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+  return new Date(value).toLocaleString("en-NG", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url);
+    return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+async function loadAll() {
+  $("sessionList").innerHTML = '<div class="empty">Loading sessions...</div>';
+  $("activeGifts").innerHTML = '<div class="empty">Loading gifts...</div>';
+
+  try {
+    const result = await apiGet("list");
+    sessions = result.sessions || [];
+    gifts = result.gifts || [];
+
+    renderSessions();
+    renderSessionOptions();
+    renderGifts();
+  } catch (error) {
+    $("sessionList").innerHTML = "";
+    $("activeGifts").innerHTML = "";
+    showMessage("sessionMessage", error.message, "error");
+  }
+}
+
+function renderSessions() {
+  const container = $("sessionList");
+  container.replaceChildren();
+
+  if (!sessions.length) {
+    container.innerHTML = '<div class="empty">No Gift Draw sessions have been created.</div>';
+    return;
+  }
+
+  sessions.forEach(session => {
+    const row = document.createElement("div");
+    row.className = "session-row";
+
+    const left = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = session.session_name;
+
+    const info = document.createElement("small");
+    const count = gifts.filter(gift => gift.session_id === session.id).length;
+    info.textContent = `${count} gifts · ${formatDate(session.created_at)}`;
+
+    left.append(title, info);
+
+    const right = document.createElement("div");
+    const status = document.createElement("span");
+    status.className = session.status === "active" ? "pill green" : "pill red";
+    status.textContent = session.status.toUpperCase();
+
+    const view = document.createElement("button");
+    view.className = "secondary";
+    view.textContent = "VIEW GIFTS";
+    view.addEventListener("click", () => {
+      selectedSession = session;
+      switchTab("giftsPanel");
+      renderGifts(session.id);
+    });
+
+    right.append(status, view);
+    row.append(left, right);
+    container.appendChild(row);
+  });
+}
+
+function renderSessionOptions() {
+  const select = $("giftSession");
+  select.innerHTML = '<option value="">Select an active session</option>';
+
+  sessions.filter(session => session.status === "active").forEach(session => {
+    const option = document.createElement("option");
+    option.value = session.id;
+    option.textContent = session.session_name;
+    select.appendChild(option);
+  });
+}
+
+function createGiftCard(gift) {
+  const card = document.createElement("article");
+  card.className = "gift-card";
+
+  const img = document.createElement("img");
+  img.src = safeImage(gift.image_url);
+  img.alt = gift.gift_name;
+  img.onerror = () => {
+    img.style.display = "none";
+  };
+
+  const info = document.createElement("div");
+  info.className = "gift-info";
+
+  const title = document.createElement("h3");
+  title.textContent = gift.gift_name;
+
+  const remaining = Math.max(0, gift.quantity_total - gift.quantity_claimed);
+  const description = document.createElement("p");
+  description.textContent =
+    `${gift.gift_type === "cash" ? money(gift.cash_amount) + " · " : ""}` +
+    `${gift.quantity_claimed}/${gift.quantity_total} claimed · ${remaining} remaining`;
+
+  const session = sessions.find(item => item.id === gift.session_id);
+  const sessionName = document.createElement("p");
+  sessionName.textContent = session?.session_name || "Session unavailable";
+
+  const status = document.createElement("span");
+  status.className = gift.status === "active" ? "pill green" : "pill red";
+  status.textContent = gift.status.toUpperCase();
+
+  const buttonRow = document.createElement("div");
+  buttonRow.className = "actions";
+
+  const details = document.createElement("button");
+  details.className = "secondary";
+  details.textContent = "CLAIMANTS";
+  details.addEventListener("click", () => loadGiftDetails(gift.id));
+
+  buttonRow.appendChild(details);
+
+  if (gift.status === "active") {
+    const conclude = document.createElement("button");
+    conclude.className = "danger";
+    conclude.textContent = "CONCLUDE";
+    conclude.addEventListener("click", () => concludeGift(gift.id));
+    buttonRow.appendChild(conclude);
+  }
+
+  info.append(title, description, sessionName, status, buttonRow);
+  card.append(img, info);
+  return card;
+}
+
+function renderGifts(sessionFilter = null) {
+  const active = $("activeGifts");
+  const past = $("pastGifts");
+  active.replaceChildren();
+  past.replaceChildren();
+
+  const filtered = sessionFilter
+    ? gifts.filter(gift => gift.session_id === sessionFilter)
+    : gifts;
+
+  const activeItems = filtered.filter(gift => gift.status === "active");
+  const pastItems = filtered.filter(gift => gift.status !== "active");
+
+  if (!activeItems.length) {
+    active.innerHTML = '<div class="empty">No active gifts in this selection.</div>';
+  } else {
+    activeItems.forEach(gift => active.appendChild(createGiftCard(gift)));
+  }
+
+  if (!pastItems.length) {
+    past.innerHTML = '<div class="empty">No concluded gifts yet.</div>';
+  } else {
+    pastItems.forEach(gift => past.appendChild(createGiftCard(gift)));
+  }
+}
+
+$("createSessionButton").addEventListener("click", async () => {
+  const name = $("sessionName").value.trim();
+
+  if (!name) {
+    showMessage("sessionMessage", "Enter a session name.", "error");
+    return;
+  }
+
+  const button = $("createSessionButton");
+  button.disabled = true;
+  button.textContent = "CREATING...";
+
+  try {
+    const result = await apiPost({
+      action: "create_session",
+      session_name: name
+    });
+
+    $("sessionName").value = "";
+    showMessage("sessionMessage", result.message, "success");
+    await loadAll();
+  } catch (error) {
+    showMessage("sessionMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE SESSION";
+  }
+});
+
+$("giftType").addEventListener("change", () => {
+  $("cashAmountField").classList.toggle(
+    "hidden",
+    $("giftType").value !== "cash"
+  );
+});
+
+$("giftImage").addEventListener("change", () => {
+  const file = $("giftImage").files[0];
+  const preview = $("imagePreview");
+
+  if (!file) {
+    preview.style.display = "none";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image must be 5 MB or smaller.");
+    $("giftImage").value = "";
+    preview.style.display = "none";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+async function uploadGiftImage(file) {
+  const form = new FormData();
+  form.append("image", file);
+
+  const response = await fetch(API, {
+    method: "POST",
+    headers: headers(),
+    body: form
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Image upload failed.");
+  }
+
+  return result.image_url;
+}
+
+$("createGiftButton").addEventListener("click", async () => {
+  const sessionId = $("giftSession").value;
+  const name = $("giftName").value.trim();
+  const type = $("giftType").value;
+  const quantity = Number($("giftQuantity").value);
+  const file = $("giftImage").files[0];
+
+  if (!sessionId || !name || !Number.isInteger(quantity) || quantity < 1 || !file) {
+    showMessage(
+      "createGiftMessage",
+      "Select a session, enter the gift name and quantity, and choose an image.",
+      "error"
+    );
+    return;
+  }
+
+  if (type === "cash" && Number($("cashAmount").value) <= 0) {
+    showMessage("createGiftMessage", "Enter a valid cash amount.", "error");
+    return;
+  }
+
+  const button = $("createGiftButton");
+  button.disabled = true;
+
+  try {
+    showMessage("createGiftMessage", "Uploading gift image...");
+    const imageUrl = await uploadGiftImage(file);
+
+    showMessage("createGiftMessage", "Publishing gift...");
+    const result = await apiPost({
+      action: "create_gift",
+      session_id: sessionId,
+      gift_name: name,
+      gift_type: type,
+      cash_amount: type === "cash" ? Number($("cashAmount").value) : null,
+      quantity,
+      description: $("giftDescription").value.trim(),
+      image_url: imageUrl
+    });
+
+    $("giftName").value = "";
+    $("cashAmount").value = "";
+    $("giftQuantity").value = "";
+    $("giftDescription").value = "";
+    $("giftImage").value = "";
+    $("imagePreview").style.display = "none";
+
+    showMessage("createGiftMessage", result.message, "success");
+    await loadAll();
+  } catch (error) {
+    showMessage("createGiftMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadGiftDetails(giftId) {
+  switchTab("detailsPanel");
+  $("claimRows").innerHTML = '<tr><td colspan="6">Loading claimants...</td></tr>';
+  $("detailMessage").textContent = "";
+
+  try {
+    const result = await apiGet("details", { gift_id: giftId });
+    const gift = result.gift;
+    const claims = result.claims || [];
+
+    selectedGift = gift;
+    selectedSession = sessions.find(session => session.id === gift.session_id) || null;
+
+    $("detailGiftName").textContent = gift.gift_name;
+    $("detailGiftDescription").textContent =
+      `${gift.gift_type === "cash" ? money(gift.cash_amount) + " · " : ""}` +
+      `${selectedSession?.session_name || "Gift Draw session"}`;
+
+    $("claimCount").textContent = claims.length;
+    $("claimQuantity").textContent = gift.quantity_total;
+    $("claimRemaining").textContent =
+      Math.max(0, gift.quantity_total - gift.quantity_claimed);
+
+    const rows = $("claimRows");
+    rows.replaceChildren();
+
+    if (!claims.length) {
+      rows.innerHTML = '<tr><td colspan="6">No members have claimed this gift yet.</td></tr>';
+    } else {
+      claims.forEach((claim, index) => {
+        const row = document.createElement("tr");
+
+        function cell(value) {
+          const td = document.createElement("td");
+          td.textContent = value || "—";
+          row.appendChild(td);
+        }
+
+        cell(String(index + 1));
+        cell(claim.member_id);
+        cell(claim.full_name);
+
+        let submitted = "";
+
+        if (claim.gift_type === "cash") {
+          submitted =
+            `Bank: ${claim.bank_name || "—"} · ` +
+            `Account: ${claim.account_name || "—"} · ` +
+            `No: ${claim.account_number || "—"}`;
+        } else {
+          submitted =
+            `Recipient: ${claim.recipient_name || "—"} · ` +
+            `Phone: ${claim.phone || "—"} · ` +
+            `State: ${claim.state || "—"} · ` +
+            `Address: ${claim.delivery_address || "—"}`;
+        }
+
+        cell(submitted);
+        cell(formatDate(claim.claimed_at));
+
+        const statusCell = document.createElement("td");
+
+        const label = document.createElement("span");
+        label.className = claim.status === "fulfilled"
+          ? "pill green"
+          : "pill";
+        label.textContent = claim.status.toUpperCase();
+        statusCell.appendChild(label);
+
+        if (claim.status !== "fulfilled") {
+          const button = document.createElement("button");
+          button.className = "fulfilled-btn";
+          button.style.marginTop = "6px";
+          button.textContent = "MARK FULFILLED";
+
+          button.addEventListener("click", () => markFulfilled(claim.id, button));
+          statusCell.appendChild(document.createElement("br"));
+          statusCell.appendChild(button);
+        }
+
+        row.appendChild(statusCell);
+        rows.appendChild(row);
+      });
+    }
+
+    $("concludeGiftButton").classList.toggle("hidden", gift.status !== "active");
+    $("concludeSessionButton").classList.toggle(
+      "hidden",
+      !selectedSession || selectedSession.status !== "active"
+    );
+  } catch (error) {
+    $("claimRows").innerHTML = "";
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 6;
+    cell.textContent = error.message;
+    row.appendChild(cell);
+    $("claimRows").appendChild(row);
+  }
+}
+
+async function markFulfilled(claimId, button) {
+  if (!confirm("Confirm that this gift has actually been delivered or cash paid?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "UPDATING...";
+
+  try {
+    const result = await apiPost({
+      action: "mark_fulfilled",
+      claim_id: claimId
+    });
+
+    showMessage("detailMessage", result.message, "success");
+    await loadGiftDetails(selectedGift.id);
+  } catch (error) {
+    showMessage("detailMessage", error.message, "error");
+    button.disabled = false;
+    button.textContent = "MARK FULFILLED";
+  }
+}
+
+async function concludeGift(giftId) {
+  if (!confirm("Conclude this gift? Members will no longer be able to claim it.")) {
+    return;
+  }
+
+  try {
+    const result = await apiPost({
+      action: "conclude_gift",
+      gift_id: giftId
+    });
+
+    alert(result.message);
+    await loadAll();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function concludeSelectedGift() {
+  if (!selectedGift) return;
+  await concludeGift(selectedGift.id);
+  await loadGiftDetails(selectedGift.id);
+}
+
+async function concludeSelectedSession() {
+  if (!selectedSession) return;
+
+  if (!confirm(
+    "Conclude the entire Gift Draw session? All active gifts in this session will also be concluded."
+  )) return;
+
+  try {
+    const result = await apiPost({
+      action: "conclude_session",
+      session_id: selectedSession.id
+    });
+
+    alert(result.message);
+    await loadAll();
+    await loadGiftDetails(selectedGift.id);
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+$("concludeGiftButton").addEventListener("click", concludeSelectedGift);
+$("concludeSessionButton").addEventListener("click", concludeSelectedSession);
+$("refreshButton").addEventListener("click", loadAll);
+
+loadAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Status | AHRUH</title>
+  <style>
+    :root {
+      --navy: #071426;
+      --navy2: #0d2038;
+      --gold: #d9ad50;
+      --white: #f7f8fb;
+      --muted: #9ba9bb;
+      --green: #37c98a;
+      --red: #f07878;
+      --orange: #eab45c;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--navy);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 560px;
+      margin: auto;
+      min-height: 100vh;
+      padding: 22px 17px 40px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 25px;
+    }
+
+    .back {
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      background: var(--navy2);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .heading {
+      font-size: 25px;
+      font-weight: 750;
+      margin: 0 0 7px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card {
+      background: linear-gradient(145deg, #112945, #0b1b30);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      min-width: 0;
+    }
+
+    .summary-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 9px;
+    }
+
+    .summary-card strong {
+      font-size: 21px;
+      color: var(--gold);
+      overflow-wrap: anywhere;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      margin-bottom: 13px;
+    }
+
+    .filter {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 13px;
+      color: var(--muted);
+      background: var(--navy2);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      color: var(--navy);
+      background: var(--gold);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .payment {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .payment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .payment-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .payment-description {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status {
+      flex-shrink: 0;
+      border-radius: 20px;
+      padding: 6px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status.successful {
+      color: var(--green);
+      background: rgba(55,201,138,.12);
+    }
+
+    .status.pending {
+      color: var(--orange);
+      background: rgba(234,180,92,.12);
+    }
+
+    .status.failed {
+      color: var(--red);
+      background: rgba(240,120,120,.12);
+    }
+
+    .status.other {
+      color: var(--muted);
+      background: rgba(155,169,187,.12);
+    }
+
+    .payment-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 13px;
+      padding-top: 11px;
+    }
+
+    .amount {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .payment-date {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .reference {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .retry {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 17px;
+      font-weight: 700;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 20px;
+      padding: 13px;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,.025);
+      border-radius: 0 9px 9px 0;
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-left: 12px; padding-right: 12px; }
+      .summary-card { padding: 12px; }
+      .summary-card strong { font-size: 18px; }
+      .payment { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <button class="back" onclick="goBack()" aria-label="Go back">‹</button>
+      <div class="brand">AHRU<span>H</span></div>
+    </header>
+
+    <h1 class="heading">Payment Status</h1>
+    <p class="subtitle">View your registration and mining-session payment records.</p>
+
+    <section class="summary">
+      <div class="summary-card">
+        <small>Total successful payments</small>
+        <strong id="successfulCount">—</strong>
+      </div>
+      <div class="summary-card">
+        <small>Total amount paid</small>
+        <strong id="totalPaid">—</strong>
+      </div>
+      <div class="summary-card">
+        <small>Pending payments</small>
+        <strong id="pendingCount">—</strong>
+      </div>
+      <div class="summary-card">
+        <small>Failed payments</small>
+        <strong id="failedCount">—</strong>
+      </div>
+    </section>
+
+    <h2 class="section-title">Payment Records</h2>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="successful">Successful</button>
+      <button class="filter" data-filter="pending">Pending</button>
+      <button class="filter" data-filter="failed">Failed</button>
+    </div>
+
+    <div id="paymentList">
+      <div class="loading">Loading your payment records...</div>
+    </div>
+
+    <div class="note">
+      This page displays payment records linked to your AHRUH account.
+      If a payment appears incorrect, contact AHRUH Support with its transaction reference.
+    </div>
+  </main>
+
+  <script>
+    const API_URL =
+      "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-payment-history";
+
+    const token = localStorage.getItem("ahruh_token");
+
+    let allPayments = [];
+    let currentFilter = "all";
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+
+    function formatMoney(amount, currency = "NGN") {
+      const number = Number(amount || 0);
+
+      try {
+        return new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: currency || "NGN",
+          maximumFractionDigits: 2
+        }).format(number);
+      } catch {
+        return "₦" + number.toLocaleString("en-NG");
+      }
+    }
+
+    function formatDate(value) {
+      if (!value) return "Date unavailable";
+
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+      return date.toLocaleString("en-NG", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function showMessage(message, retry = false) {
+      document.getElementById("paymentList").innerHTML = `
+        <div class="message">
+          ${escapeHTML(message)}
+          ${retry ? '<br><button class="retry" onclick="loadPayments()">Try Again</button>' : ""}
+        </div>
+      `;
+    }
+
+    function updateSummary(summary = {}) {
+      document.getElementById("successfulCount").textContent =
+        Number(summary.successful || 0);
+
+      document.getElementById("pendingCount").textContent =
+        Number(summary.pending || 0);
+
+      document.getElementById("failedCount").textContent =
+        Number(summary.failed || 0);
+
+      document.getElementById("totalPaid").textContent =
+        formatMoney(summary.total_successful_amount || 0);
+    }
+
+    function renderPayments() {
+      const container = document.getElementById("paymentList");
+
+      const filtered = currentFilter === "all"
+        ? allPayments
+        : allPayments.filter(payment =>
+            String(payment.status || "").toLowerCase() === currentFilter
+          );
+
+      if (!filtered.length) {
+        showMessage(
+          currentFilter === "all"
+            ? "No payment records are available yet."
+            : `No ${currentFilter} payments found.`
+        );
+        return;
+      }
+
+      container.innerHTML = filtered.map(payment => {
+        const status = String(payment.status || "unknown").toLowerCase();
+        const statusClass = ["successful", "pending", "failed"].includes(status)
+          ? status
+          : "other";
+
+        return `
+          <article class="payment">
+            <div class="payment-top">
+              <div>
+                <div class="payment-title">
+                  ${escapeHTML(payment.type || "Payment")}
+                </div>
+                <div class="payment-description">
+                  ${escapeHTML(payment.description || "AHRUH payment")}
+                </div>
+              </div>
+              <span class="status ${statusClass}">
+                ${escapeHTML(status)}
+              </span>
+            </div>
+
+            <div class="payment-bottom">
+              <div class="amount">
+                ${formatMoney(payment.amount, payment.currency)}
+              </div>
+              <div class="payment-date">
+                ${escapeHTML(formatDate(payment.payment_date))}
+              </div>
+            </div>
+
+            ${payment.transaction_reference ? `
+              <div class="reference">
+                Reference: ${escapeHTML(payment.transaction_reference)}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadPayments() {
+      if (!token) {
+        showMessage("Your login session has expired. Please log in again.");
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1600);
+        return;
+      }
+
+      document.getElementById("paymentList").innerHTML =
+        '<div class="loading">Loading your payment records...</div>';
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+          }
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+          showMessage("Your login session has expired. Please log in again.");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1600);
+          return;
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Unable to load payment records.");
+        }
+
+        allPayments = Array.isArray(result.payments)
+          ? result.payments
+          : [];
+
+        updateSummary(result.summary || {});
+        renderPayments();
+
+      } catch (error) {
+        console.error("Payment history error:", error);
+        showMessage(
+          error.message || "Unable to load payment records. Please try again.",
+          true
+        );
+      }
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+        renderPayments();
+      });
+    });
+
+    loadPayments();
+  </script>
+</body>
+</html>

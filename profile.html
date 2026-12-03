@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b49">
+<title>AHRUH | My Profile</title>
+
+<style>
+:root{
+  --navy:#082b49;
+  --navy-deep:#041d34;
+  --gold:#e5bd61;
+  --gold-dark:#b98725;
+  --paper:#f5f7fa;
+  --ink:#10243a;
+  --muted:#687789;
+  --line:#e5eaf0;
+  --green:#16865c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#e9eef3;
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+.app{
+  max-width:520px;
+  min-height:100vh;
+  margin:auto;
+  background:var(--paper);
+  padding-bottom:35px;
+  box-shadow:0 0 30px rgba(0,0,0,.1);
+}
+.topbar{
+  height:68px;
+  padding:0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--navy-deep);
+  color:white;
+}
+.back{
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);
+  color:white;
+  padding:10px 13px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:bold;
+}
+.brand{
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.brand span{color:var(--gold)}
+.hero{
+  padding:25px 20px 28px;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 40%,rgba(45,94,135,.5),transparent 42%),
+    linear-gradient(125deg,#0b3558,#061f38);
+  border-radius:0 0 22px 22px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.hero h1{
+  margin:9px 0;
+  font-size:26px;
+}
+.hero p{
+  color:#d4dfeb;
+  font-size:11px;
+  line-height:1.7;
+}
+.profile-avatar{
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  margin-bottom:14px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ffe3a0,#c58d2d);
+  color:#172b40;
+  font-size:25px;
+  font-weight:900;
+  border:3px solid rgba(255,255,255,.2);
+}
+.member-id{
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 11px;
+  border-radius:20px;
+  background:rgba(229,189,97,.14);
+  border:1px solid rgba(229,189,97,.3);
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+}
+main{padding:18px 15px}
+.section-title{
+  font-size:15px;
+  font-weight:900;
+  margin:5px 2px 13px;
+}
+.profile-card{
+  background:white;
+  border:1px solid #e8edf2;
+  border-radius:15px;
+  padding:16px;
+  box-shadow:0 5px 16px rgba(7,35,59,.055);
+  margin-bottom:15px;
+}
+.field{margin-bottom:15px}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.field input{
+  width:100%;
+  border:1px solid var(--line);
+  background:#f8fafc;
+  border-radius:9px;
+  padding:12px;
+  color:var(--ink);
+  font-size:12px;
+  outline:none;
+}
+.field input:focus{
+  border-color:var(--gold-dark);
+  background:white;
+}
+.field input:disabled{
+  color:#718096;
+  background:#edf1f5;
+  cursor:not-allowed;
+}
+.field small{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.5;
+}
+.status-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+.status-row:last-child{border:0}
+.status-label{color:var(--muted)}
+.status-value{font-weight:800;text-align:right}
+.status-badge{
+  color:var(--green);
+  background:#e6f7ef;
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:900;
+}
+.button{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  background:linear-gradient(110deg,#d6a33c,#ffe3a0,#d6a33c);
+  color:#15243a;
+  font-size:11px;
+  font-weight:950;
+  cursor:pointer;
+}
+.button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.secondary{
+  width:100%;
+  margin-top:9px;
+  padding:12px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:bold;
+}
+.message{
+  display:none;
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:14px;
+  font-size:11px;
+  line-height:1.6;
+}
+.message.show{display:block}
+.message.error{
+  background:#fff0f0;
+  color:#a52d2d;
+  border:1px solid #f1caca;
+}
+.message.success{
+  background:#eaf8f0;
+  color:#14764c;
+  border:1px solid #c5ead5;
+}
+.loading{
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer{
+  text-align:center;
+  color:#8794a3;
+  font-size:9px;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <button class="back" id="backButton">← BACK</button>
+  <div class="brand">AHRU<span>H</span></div>
+  <div style="width:55px"></div>
+</header>
+
+<section class="hero">
+  <div class="profile-avatar" id="avatar">M</div>
+  <div class="eyebrow">MEMBER ACCOUNT</div>
+  <h1 id="heroName">My Profile</h1>
+  <p>View and manage your AHRUH member information.</p>
+  <div class="member-id" id="heroMemberId">Loading Member ID...</div>
+</section>
+
+<main>
+  <div class="message" id="message"></div>
+
+  <h2 class="section-title">Personal Information</h2>
+
+  <form id="profileForm" class="profile-card" style="display:none">
+    <div class="field">
+      <label for="firstName">FIRST NAME</label>
+      <input id="firstName" name="first_name" type="text" maxlength="60" required>
+    </div>
+
+    <div class="field">
+      <label for="lastName">LAST NAME</label>
+      <input id="lastName" name="last_name" type="text" maxlength="60" required>
+    </div>
+
+    <div class="field">
+      <label for="email">EMAIL ADDRESS</label>
+      <input id="email" type="email" disabled>
+      <small>Your registered email address cannot be changed here.</small>
+    </div>
+
+    <div class="field">
+      <label for="phone">PHONE NUMBER</label>
+      <input id="phone" name="phone" type="tel" maxlength="25" required>
+    </div>
+
+    <button class="button" id="saveButton" type="submit">
+      SAVE CHANGES
+    </button>
+
+    <button class="secondary" type="button" id="cancelButton">
+      CANCEL
+    </button>
+  </form>
+
+  <div class="loading" id="loading">Loading your profile...</div>
+
+  <h2 class="section-title">Account Information</h2>
+
+  <section class="profile-card" id="accountCard" style="display:none">
+    <div class="status-row">
+      <span class="status-label">Member ID</span>
+      <span class="status-value" id="accountMemberId">—</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Account Status</span>
+      <span class="status-badge" id="accountStatus">—</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Referral Code</span>
+      <span class="status-value" id="referralCode">—</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Registration Date</span>
+      <span class="status-value" id="registrationDate">—</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Payment Date</span>
+      <span class="status-value" id="paymentDate">—</span>
+    </div>
+  </section>
+</main>
+
+<div class="footer">AHRUH · MEMBER PROFILE</div>
+</div>
+
+<script>
+const API="https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-profile";
+const token=localStorage.getItem("ahruh_token");
+
+let originalProfile=null;
+
+const form=document.getElementById("profileForm");
+const loading=document.getElementById("loading");
+const message=document.getElementById("message");
+const saveButton=document.getElementById("saveButton");
+
+if(!token){
+  window.location.replace("login.html");
+}
+
+function showMessage(text,type){
+  message.textContent=text;
+  message.className="message show "+type;
+}
+
+function formatDate(value){
+  if(!value)return "Not available";
+
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "Not available";
+
+  return date.toLocaleDateString("en-NG",{
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+async function apiRequest(method="GET",body=null){
+  const options={
+    method,
+    headers:{
+      "Authorization":"Bearer "+token
+    }
+  };
+
+  if(body){
+    options.headers["Content-Type"]="application/json";
+    options.body=JSON.stringify(body);
+  }
+
+  const response=await fetch(API,options);
+
+  let result;
+  try{
+    result=await response.json();
+  }catch{
+    throw new Error("The server returned an unreadable response.");
+  }
+
+  if(response.status===401){
+    throw new Error("Your login session has expired or could not be verified. Please sign in again.");
+  }
+
+  if(!response.ok||!result.success){
+    throw new Error(result.message||"Unable to complete your request.");
+  }
+
+  return result;
+}
+
+function displayProfile(profile){
+  originalProfile={...profile};
+
+  document.getElementById("firstName").value=profile.first_name||"";
+  document.getElementById("lastName").value=profile.last_name||"";
+  document.getElementById("email").value=profile.email||"";
+  document.getElementById("phone").value=profile.phone||"";
+
+  const fullName=profile.full_name||
+    `${profile.first_name||""} ${profile.last_name||""}`.trim();
+
+  document.getElementById("heroName").textContent=fullName||"My Profile";
+
+  document.getElementById("avatar").textContent=
+    (profile.first_name||"M").charAt(0).toUpperCase();
+
+  document.getElementById("heroMemberId").textContent=
+    "MEMBER ID: "+(profile.member_id||"Not available");
+
+  document.getElementById("accountMemberId").textContent=
+    profile.member_id||"Not available";
+
+  document.getElementById("accountStatus").textContent=
+    String(profile.account_status||"Unknown").toUpperCase();
+
+  document.getElementById("referralCode").textContent=
+    profile.referral_code||"Not available";
+
+  document.getElementById("registrationDate").textContent=
+    formatDate(profile.registration_date);
+
+  document.getElementById("paymentDate").textContent=
+    formatDate(profile.paid_at);
+
+  form.style.display="block";
+  document.getElementById("accountCard").style.display="block";
+  loading.style.display="none";
+}
+
+async function loadProfile(){
+  try{
+    const result=await apiRequest("GET");
+    displayProfile(result.profile);
+  }catch(error){
+    loading.textContent=error.message;
+    showMessage(error.message,"error");
+  }
+}
+
+form.addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const firstName=document.getElementById("firstName").value.trim();
+  const lastName=document.getElementById("lastName").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+
+  if(!firstName||!lastName||!phone){
+    showMessage("Please complete all required fields.","error");
+    return;
+  }
+
+  saveButton.disabled=true;
+  saveButton.textContent="SAVING...";
+
+  try{
+    const result=await apiRequest("POST",{
+      first_name:firstName,
+      last_name:lastName,
+      phone:phone
+    });
+
+    displayProfile(result.profile);
+    showMessage(result.message||"Your profile has been updated.","success");
+
+    localStorage.setItem("ahruh_first_name",result.profile.first_name);
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }finally{
+    saveButton.disabled=false;
+    saveButton.textContent="SAVE CHANGES";
+  }
+});
+
+document.getElementById("cancelButton").addEventListener("click",()=>{
+  if(originalProfile){
+    displayProfile(originalProfile);
+    message.className="message";
+  }
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+  window.location.href="dashboard.html";
+});
+
+loadProfile();
+</script>
+</body>
+</html>

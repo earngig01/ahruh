@@ -1080,6 +1080,8 @@ document.querySelectorAll(".module").forEach(button => {
 
     if (module === "Payment Management") {
       showScreen("paymentHomeScreen");
+    } else if (module === "Gift Draw") {
+      window.location.href = "gift-draw-admin.html";
     } else {
       alert(module + " management will be connected in its own development step.");
     }

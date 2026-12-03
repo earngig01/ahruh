@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHRUH | Agent Management</title>
+<style>
+:root{
+  --navy:#071426;
+  --navy2:#0d2039;
+  --gold:#d8b45b;
+  --gold2:#f0d58b;
+  --white:#f7f8fc;
+  --muted:#aab6c8;
+  --line:rgba(255,255,255,.10);
+  --green:#55d6a0;
+  --red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(145deg,#06101f,#0b1d34 60%,#071426);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  background:rgba(4,13,26,.7);
+}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--gold)}
+.header-right{font-size:12px;color:var(--muted)}
+main{width:min(1100px,92%);margin:30px auto 70px}
+.topline{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:22px
+}
+h1{font-size:28px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6}
+button{
+  border:0;cursor:pointer;font-weight:700;
+  border-radius:9px;padding:12px 16px;
+}
+.gold-btn{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#172033}
+.dark-btn{background:#1a304d;color:white;border:1px solid var(--line)}
+.danger-btn{background:rgba(255,90,90,.13);color:#ff9292;border:1px solid rgba(255,90,90,.3)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin:24px 0
+}
+.stat{
+  padding:20px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(145deg,rgba(20,43,70,.85),rgba(8,24,43,.9))
+}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:30px;color:var(--gold);margin-top:8px}
+.panel{
+  border:1px solid var(--line);border-radius:15px;
+  background:rgba(12,30,51,.88);padding:20px;margin:18px 0;
+  box-shadow:0 15px 45px rgba(0,0,0,.12)
+}
+.panel h2{font-size:18px;margin:0 0 7px}
+.panel-desc{font-size:12px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{
+  background:#142b46;color:#b9c6d8;border:1px solid var(--line)
+}
+.tab.active{background:var(--gold);color:#172033}
+.section{display:none}
+.section.active{display:block}
+input,textarea{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.14);
+  background:#07182b;color:white;outline:none;font-size:14px
+}
+input:focus,textarea:focus{border-color:var(--gold)}
+label{display:block;font-size:12px;color:var(--muted);margin:13px 0 7px}
+.app-card,.agent-card{
+  border:1px solid var(--line);background:rgba(5,19,35,.7);
+  padding:16px;border-radius:12px;margin:12px 0
+}
+.card-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.person{font-size:15px;font-weight:700}
+.member-id{font-size:12px;color:var(--gold);margin-top:5px}
+.meta{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.note{
+  margin-top:12px;padding:11px;border-radius:8px;
+  background:rgba(255,255,255,.04);font-size:12px;line-height:1.6
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions button{font-size:12px;padding:10px 13px}
+.pill{
+  border-radius:20px;padding:6px 10px;font-size:10px;
+  background:rgba(85,214,160,.12);color:var(--green);
+  height:max-content
+}
+.empty{
+  text-align:center;padding:30px 12px;color:var(--muted);
+  font-size:13px;border:1px dashed var(--line);border-radius:10px
+}
+.message{font-size:12px;margin-top:12px;line-height:1.5}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.form-row button{height:44px}
+.refresh{font-size:12px}
+.loading{color:var(--muted);font-size:13px;padding:15px 0}
+@media(max-width:600px){
+  header{padding:17px 4%}
+  main{width:92%;margin-top:23px}
+  h1{font-size:23px}
+  .panel{padding:15px}
+  .form-row{grid-template-columns:1fr}
+  .form-row button{width:100%}
+  .stats{gap:9px}
+  .stat{padding:15px}
+  .stat strong{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="header-right">ADMIN CONTROL PANEL</div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <h1>Agent Management</h1>
+      <div class="subtitle">Review applications, appoint Agents and manage existing Agent accounts.</div>
+    </div>
+    <button class="dark-btn refresh" onclick="loadAll()">↻ Refresh</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Pending Applications</small>
+      <strong id="pendingCount">—</strong>
+    </div>
+    <div class="stat">
+      <small>Approved Agents</small>
+      <strong id="agentCount">—</strong>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="applications">Applications</button>
+    <button class="tab" data-tab="agents">Approved Agents</button>
+    <button class="tab" data-tab="appoint">Appoint Agent</button>
+  </div>
+
+  <section class="section active" id="applications">
+    <div class="panel">
+      <h2>Pending Agent Applications</h2>
+      <div class="panel-desc">Review members who have applied and decide whether to approve or reject each application.</div>
+      <div id="applicationsList" class="loading">Loading applications...</div>
+    </div>
+  </section>
+
+  <section class="section" id="agents">
+    <div class="panel">
+      <h2>Approved Agents</h2>
+      <div class="panel-desc">View all currently appointed Agents. You can revoke Agent status when necessary.</div>
+      <div id="agentsList" class="loading">Loading Agents...</div>
+    </div>
+  </section>
+
+  <section class="section" id="appoint">
+    <div class="panel">
+      <h2>Directly Appoint an Agent</h2>
+      <div class="panel-desc">
+        Enter the member's AHRUH ID to appoint them directly.
+        This Admin action does not require an application or 100 referrals.
+        The member must have a paid account.
+      </div>
+
+      <form id="appointForm">
+        <label for="memberId">Member AHRUH ID</label>
+        <div class="form-row">
+          <input id="memberId" placeholder="Example: AHRD2B251FB2B" required autocomplete="off">
+          <button class="gold-btn" id="appointBtn" type="submit">Appoint Agent</button>
+        </div>
+      </form>
+      <div id="appointMessage" class="message"></div>
+    </div>
+  </section>
+
+  <div id="pageMessage" class="message"></div>
+</main>
+
+<script>
+const API = "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-agents";
+
+const token = sessionStorage.getItem("ahruh_admin_token");
+
+if (!token) {
+  document.getElementById("pageMessage").innerHTML =
+    '<span class="error">Admin session not found. Please sign in again.</span>';
+}
+
+async function apiRequest(url, options = {}) {
+  if (!token) throw new Error("Admin session expired. Please sign in again.");
+
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (response.status === 401) {
+    throw new Error("Admin session expired. Please sign in again.");
+  }
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "Request failed.");
+  }
+
+  return result;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showMessage(elementId, message, success = false) {
+  const element = document.getElementById(elementId);
+  element.className = "message " + (success ? "success" : "error");
+  element.textContent = message;
+}
+
+function memberName(member) {
+  if (!member) return "Unknown member";
+  return [member.first_name, member.last_name].filter(Boolean).join(" ") || "Member";
+}
+
+function formatDate(value) {
+  if (!value) return "Not available";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Not available" :
+    date.toLocaleString("en-NG", { timeZone:"Africa/Lagos" });
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});
+
+async function loadAll() {
+  document.getElementById("applicationsList").innerHTML =
+    '<div class="loading">Loading applications...</div>';
+  document.getElementById("agentsList").innerHTML =
+    '<div class="loading">Loading Agents...</div>';
+
+  try {
+    const [applicationsResult, agentsResult] = await Promise.all([
+      apiRequest(API + "?action=applications"),
+      apiRequest(API + "?action=agents")
+    ]);
+
+    const applications = applicationsResult.applications || [];
+    const agents = agentsResult.agents || [];
+
+    document.getElementById("pendingCount").textContent = applications.length;
+    document.getElementById("agentCount").textContent = agents.length;
+
+    renderApplications(applications);
+    renderAgents(agents);
+
+  } catch (error) {
+    document.getElementById("applicationsList").innerHTML =
+      '<div class="empty">' + escapeHTML(error.message) + '</div>';
+    document.getElementById("agentsList").innerHTML =
+      '<div class="empty">' + escapeHTML(error.message) + '</div>';
+  }
+}
+
+function renderApplications(applications) {
+  const container = document.getElementById("applicationsList");
+
+  if (!applications.length) {
+    container.innerHTML = '<div class="empty">There are no pending Agent applications.</div>';
+    return;
+  }
+
+  container.innerHTML = applications.map(application => {
+    const member = application.registrations || {};
+
+    return `
+      <article class="app-card">
+        <div class="card-head">
+          <div>
+            <div class="person">${escapeHTML(memberName(member))}</div>
+            <div class="member-id">${escapeHTML(member.member_id || "No Member ID")}</div>
+          </div>
+          <span class="pill">PENDING</span>
+        </div>
+
+        <div class="meta">
+          Email: ${escapeHTML(member.email || "—")}<br>
+          Phone: ${escapeHTML(member.phone || "—")}<br>
+          Verified referrals: ${Number(application.verified_referral_count || 0)}<br>
+          Applied: ${escapeHTML(formatDate(application.created_at))}
+        </div>
+
+        ${application.application_note ? `
+          <div class="note">
+            <strong>Application note:</strong><br>
+            ${escapeHTML(application.application_note)}
+          </div>` : ""}
+
+        <label>Admin note (optional)</label>
+        <textarea id="note-${escapeHTML(application.id)}" rows="2"
+          placeholder="Enter a review note..."></textarea>
+
+        <div class="actions">
+          <button class="gold-btn" onclick="reviewApplication('${escapeHTML(application.id)}','approve')">
+            Approve Application
+          </button>
+          <button class="danger-btn" onclick="reviewApplication('${escapeHTML(application.id)}','reject')">
+            Reject Application
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderAgents(agents) {
+  const container = document.getElementById("agentsList");
+
+  if (!agents.length) {
+    container.innerHTML = '<div class="empty">There are no approved Agents yet.</div>';
+    return;
+  }
+
+  container.innerHTML = agents.map(agent => `
+    <article class="agent-card">
+      <div class="card-head">
+        <div>
+          <div class="person">${escapeHTML(memberName(agent))}</div>
+          <div class="member-id">${escapeHTML(agent.member_id || "")}</div>
+        </div>
+        <span class="pill">ACTIVE AGENT</span>
+      </div>
+
+      <div class="meta">
+        Email: ${escapeHTML(agent.email || "—")}<br>
+        Phone: ${escapeHTML(agent.phone || "—")}<br>
+        Referral code: ${escapeHTML(agent.personal_referral_code || "—")}<br>
+        Agent approval date: ${escapeHTML(formatDate(agent.agent_approved_at))}
+      </div>
+
+      <div class="actions">
+        <button class="danger-btn" onclick="revokeAgent('${escapeHTML(agent.id)}','${escapeHTML(agent.member_id || "")}')">
+          Revoke Agent Status
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+async function reviewApplication(applicationId, decision) {
+  const noteElement = document.getElementById("note-" + applicationId);
+  const adminNote = noteElement ? noteElement.value.trim() : "";
+
+  const actionText = decision === "approve" ? "approve" : "reject";
+
+  if (!confirm("Are you sure you want to " + actionText + " this application?")) {
+    return;
+  }
+
+  try {
+    const result = await apiRequest(API, {
+      method: "POST",
+      body: JSON.stringify({
+        action: decision === "approve"
+          ? "approve_application"
+          : "reject_application",
+        application_id: applicationId,
+        admin_note: adminNote
+      })
+    });
+
+    alert(result.message || "Application updated.");
+    await loadAll();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function revokeAgent(registrationId, memberId) {
+  const note = prompt(
+    "Optional: enter a reason for revoking Agent status for " + memberId + "."
+  );
+
+  if (note === null) return;
+
+  if (!confirm("Confirm revocation of Agent status for " + memberId + "?")) {
+    return;
+  }
+
+  try {
+    const result = await apiRequest(API, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "revoke_agent",
+        registration_id: registrationId,
+        admin_note: note.trim()
+      })
+    });
+
+    alert(result.message || "Agent status revoked.");
+    await loadAll();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+document.getElementById("appointForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const memberId = document.getElementById("memberId").value.trim().toUpperCase();
+  const button = document.getElementById("appointBtn");
+
+  if (!memberId) return;
+
+  if (!confirm("Appoint member " + memberId + " as an Agent?")) return;
+
+  button.disabled = true;
+  button.textContent = "Appointing...";
+
+  try {
+    const result = await apiRequest(API, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "appoint_agent",
+        member_id: memberId
+      })
+    });
+
+    showMessage("appointMessage", result.message, true);
+    document.getElementById("memberId").value = "";
+    await loadAll();
+
+  } catch (error) {
+    showMessage("appointMessage", error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Appoint Agent";
+  }
+});
+
+loadAll();
+</script>
+</body>
+</html>

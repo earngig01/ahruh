@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHRUH | Platform Setup</title>
+<style>
+:root{
+  --navy:#071426;
+  --gold:#d8b45b;
+  --gold2:#f0d58b;
+  --white:#f7f8fc;
+  --muted:#aab6c8;
+  --line:rgba(255,255,255,.10);
+  --green:#55d6a0;
+  --red:#ff8585;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(145deg,#06101f,#0b1d34 60%,#071426);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  background:rgba(4,13,26,.75);
+}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--gold)}
+.header-right{font-size:11px;color:var(--muted)}
+main{width:min(850px,92%);margin:30px auto 70px}
+.topline{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;margin-bottom:24px
+}
+h1{font-size:27px;margin:0 0 8px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.6}
+button{
+  border:0;cursor:pointer;font-weight:700;
+  border-radius:9px;padding:12px 16px
+}
+.gold-btn{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#172033}
+.dark-btn{background:#18304d;color:white;border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.panel{
+  border:1px solid var(--line);border-radius:15px;
+  background:rgba(12,30,51,.9);padding:22px;margin:18px 0;
+  box-shadow:0 15px 45px rgba(0,0,0,.12)
+}
+.panel h2{font-size:18px;margin:0 0 7px}
+.panel-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.status-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:16px 0;border-bottom:1px solid var(--line)
+}
+.status-row:last-child{border-bottom:0}
+.status-title{font-size:14px;font-weight:700}
+.status-desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.switch{position:relative;width:52px;height:29px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.track{
+  position:absolute;inset:0;border-radius:20px;
+  background:#34445a;cursor:pointer;transition:.2s
+}
+.track:before{
+  content:"";position:absolute;width:21px;height:21px;
+  left:4px;top:4px;border-radius:50%;background:white;transition:.2s
+}
+.switch input:checked + .track{background:#1c9b70}
+.switch input:checked + .track:before{transform:translateX(23px)}
+label.field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 8px}
+input[type="datetime-local"]{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.14);
+  background:#07182b;color:white;outline:none;font-size:14px
+}
+input:focus{border-color:var(--gold)}
+.launch-status{
+  padding:13px 15px;border-radius:9px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  font-size:12px;margin:16px 0;line-height:1.6
+}
+.status-on{color:var(--green);font-weight:700}
+.status-off{color:var(--red);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.message{font-size:12px;line-height:1.6;margin-top:14px}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.info{color:var(--muted)}
+.warning{
+  padding:12px;border-radius:9px;
+  background:rgba(216,180,91,.08);
+  border:1px solid rgba(216,180,91,.2);
+  color:var(--gold2);font-size:11px;line-height:1.6;margin-top:14px
+}
+@media(max-width:600px){
+  header{padding:17px 4%}
+  main{margin-top:23px}
+  h1{font-size:23px}
+  .panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">AHRU<span>H</span></div>
+  <div class="header-right">ADMIN CONTROL PANEL</div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <h1>Platform Setup</h1>
+      <div class="subtitle">Manage official launch, registration and global mining availability.</div>
+    </div>
+    <button class="dark-btn" onclick="loadSettings()">↻ Refresh</button>
+  </div>
+
+  <div class="panel">
+    <h2>Official Platform Launch</h2>
+    <div class="panel-desc">
+      Set the official launch date and control whether the platform is officially launched.
+    </div>
+
+    <label class="field-label" for="launchAt">Official launch date and time</label>
+    <input type="datetime-local" id="launchAt">
+
+    <div class="status-row">
+      <div>
+        <div class="status-title">Platform Launch Switch</div>
+        <div class="status-desc">Turn ON when the official launch date has arrived.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="platformLaunched">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div id="launchStatus" class="launch-status">Loading launch status...</div>
+
+    <div class="warning">
+      The launch switch is a global setting. This page saves the setting, but member access must also be connected to it before it can enforce launch restrictions across the platform.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Registration Control</h2>
+    <div class="panel-desc">
+      Control whether new members can register on AHRUH.
+    </div>
+
+    <div class="status-row">
+      <div>
+        <div class="status-title">Allow New Registrations</div>
+        <div class="status-desc">When OFF, new registrations should be blocked by the registration backend.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="registrationEnabled">
+        <span class="track"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Global Mining Control</h2>
+    <div class="panel-desc">
+      This switch controls the overall mining availability. It is separate from the daily session schedule.
+    </div>
+
+    <div class="status-row">
+      <div>
+        <div class="status-title">Allow Mining Platform-Wide</div>
+        <div class="status-desc">When OFF, mining should remain unavailable even if an individual session is scheduled.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="miningEnabled">
+        <span class="track"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Save Platform Settings</h2>
+    <div class="panel-desc">
+      Save your changes to the Supabase platform settings record.
+    </div>
+
+    <div class="actions">
+      <button class="gold-btn" id="saveButton" onclick="saveSettings()">Save Settings</button>
+      <button class="dark-btn" onclick="loadSettings()">Discard Changes</button>
+    </div>
+
+    <div id="message" class="message"></div>
+  </div>
+</main>
+
+<script>
+const API = "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/admin-platform-settings";
+const token = sessionStorage.getItem("ahruh_admin_token");
+
+let savedSettings = null;
+
+function showMessage(message, type) {
+  const element = document.getElementById("message");
+  element.className = "message " + type;
+  element.textContent = message;
+}
+
+function localDateTimeValue(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+async function apiRequest(method = "GET", body = null) {
+  if (!token) {
+    throw new Error("Admin session not found. Please sign in again.");
+  }
+
+  const options = {
+    method,
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (body) options.body = JSON.stringify(body);
+
+  const response = await fetch(API, options);
+  const result = await response.json().catch(() => ({}));
+
+  if (response.status === 401) {
+    throw new Error("Admin session expired. Please sign in again.");
+  }
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "Unable to complete request.");
+  }
+
+  return result;
+}
+
+function updateLaunchStatus(settings) {
+  const status = document.getElementById("launchStatus");
+
+  const launched = settings.platform_launched;
+  const launchDate = settings.launch_at
+    ? new Date(settings.launch_at)
+    : null;
+
+  if (launched) {
+    status.innerHTML =
+      '<span class="status-on">PLATFORM LAUNCHED</span><br>Official launch switch is ON.';
+  } else if (launchDate && launchDate.getTime() > Date.now()) {
+    status.innerHTML =
+      '<span class="status-off">NOT YET LAUNCHED</span><br>Scheduled launch: ' +
+      launchDate.toLocaleString("en-NG", {timeZone:"Africa/Lagos"});
+  } else {
+    status.innerHTML =
+      '<span class="status-off">LAUNCH SWITCH OFF</span><br>The platform has not been marked as officially launched.';
+  }
+}
+
+async function loadSettings() {
+  showMessage("Loading platform settings...", "info");
+
+  try {
+    const result = await apiRequest("GET");
+    const settings = result.settings;
+
+    savedSettings = settings;
+
+    document.getElementById("launchAt").value =
+      localDateTimeValue(settings.launch_at);
+
+    document.getElementById("platformLaunched").checked =
+      !!settings.platform_launched;
+
+    document.getElementById("registrationEnabled").checked =
+      !!settings.registration_enabled;
+
+    document.getElementById("miningEnabled").checked =
+      !!settings.mining_enabled;
+
+    updateLaunchStatus(settings);
+    showMessage("Platform settings loaded.", "success");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+async function saveSettings() {
+  const button = document.getElementById("saveButton");
+  const launchInput = document.getElementById("launchAt").value;
+
+  let launchAt = null;
+
+  if (launchInput) {
+    const date = new Date(launchInput);
+
+    if (Number.isNaN(date.getTime())) {
+      showMessage("Please enter a valid launch date and time.", "error");
+      return;
+    }
+
+    launchAt = date.toISOString();
+  }
+
+  const settings = {
+    platform_launched: document.getElementById("platformLaunched").checked,
+    launch_at: launchAt,
+    registration_enabled: document.getElementById("registrationEnabled").checked,
+    mining_enabled: document.getElementById("miningEnabled").checked
+  };
+
+  if (
+    settings.platform_launched &&
+    (!settings.launch_at || new Date(settings.launch_at).getTime() > Date.now())
+  ) {
+    showMessage(
+      "The launch date and time must be set and must have arrived before you can switch the platform launch ON.",
+      "error"
+    );
+    return;
+  }
+
+  if (!confirm("Save these platform settings?")) return;
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const result = await apiRequest("POST", settings);
+
+    savedSettings = result.settings;
+    updateLaunchStatus(savedSettings);
+
+    showMessage(
+      result.message || "Platform settings saved successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Settings";
+  }
+}
+
+loadSettings();
+</script>
+</body>
+</html>

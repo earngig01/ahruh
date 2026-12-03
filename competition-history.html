@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHRUH | Competition History</title>
+
+<style>
+:root {
+  --navy: #071426;
+  --navy-light: #10243d;
+  --gold: #d8ad52;
+  --gold-light: #f0d38c;
+  --white: #ffffff;
+  --muted: #a9b5c5;
+  --panel: #102039;
+  --line: rgba(216,173,82,.19);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(216,173,82,.12), transparent 38%),
+    var(--navy);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 16px 45px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.back {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--gold-light);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.top-label {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.heading {
+  margin-bottom: 19px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 21px 0 25px;
+}
+
+.summary-card {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #122844, #0c1b30);
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.summary-value {
+  margin-top: 8px;
+  color: var(--gold-light);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.entry {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #12243c, #0c1a2d);
+}
+
+.entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.entry-title {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.entry-category {
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  color: #d5deea;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status.winner {
+  background: rgba(216,173,82,.16);
+  color: var(--gold-light);
+}
+
+.status.not-selected {
+  background: rgba(255,255,255,.08);
+  color: #c2cad5;
+}
+
+.entry-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  color: #edf2f8;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 11px;
+  border-radius: 10px;
+  background: rgba(216,173,82,.08);
+  border: 1px solid rgba(216,173,82,.17);
+}
+
+.result-title {
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.result-text {
+  color: #e6eaf0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-note {
+  margin-top: 11px;
+  padding: 10px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.045);
+  color: #d5deea;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-note strong {
+  color: var(--gold-light);
+}
+
+.empty,
+.loading,
+.error {
+  padding: 27px 18px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+}
+
+.empty-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.empty h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.empty p,
+.loading p,
+.error p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.retry {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #101a29;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #718198;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .entry {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <header class="topbar">
+    <button class="back" onclick="goBack()" aria-label="Go back">‹</button>
+
+    <div class="brand">AHRU<span>H</span></div>
+
+    <div class="top-label">MEMBER AREA</div>
+  </header>
+
+  <section class="heading">
+    <div class="eyebrow">YOUR ACTIVITY</div>
+    <h1>Competition History</h1>
+    <p class="subtitle">
+      Keep track of the competitions you have entered,
+      your submission status and published results.
+    </p>
+  </section>
+
+  <section class="summary">
+    <div class="summary-card">
+      <div class="summary-label">Total Entries</div>
+      <div class="summary-value" id="totalEntries">—</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">Winning Entries</div>
+      <div class="summary-value" id="winningEntries">—</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>MY ENTRIES</h2>
+      <span id="entryCount">Loading...</span>
+    </div>
+
+    <div class="entries" id="entries">
+      <div class="loading">
+        <p>Loading your competition history...</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    AHRUH · COMPETITION RECORDS
+  </div>
+
+</main>
+
+<script>
+const API_URL =
+  "https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-competition-history";
+
+const token = localStorage.getItem("ahruh_token");
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function formatDate(value) {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function formatMoney(value) {
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount)) {
+    return "Not available";
+  }
+
+  return "₦" + amount.toLocaleString("en-NG");
+}
+
+function displayStatus(entry) {
+  if (
+    entry.results_published &&
+    entry.result?.selected === true
+  ) {
+    return {
+      label: "Winner",
+      className: "winner"
+    };
+  }
+
+  if (
+    entry.results_published &&
+    entry.result?.selected === false
+  ) {
+    return {
+      label: "Not Selected",
+      className: "not-selected"
+    };
+  }
+
+  const status = String(
+    entry.submission_status || "submitted"
+  ).toLowerCase();
+
+  const labels = {
+    submitted: "Submitted",
+    under_review: "Under Review",
+    shortlisted: "Shortlisted",
+    winner: "Results Pending",
+    not_selected: "Not Selected",
+    disqualified: "Disqualified"
+  };
+
+  return {
+    label: labels[status] || status.replaceAll("_", " "),
+    className: ""
+  };
+}
+
+function renderEntry(entry) {
+  const status = displayStatus(entry);
+
+  let resultHTML = "";
+
+  if (entry.results_published) {
+    if (entry.result?.selected === true) {
+      resultHTML = `
+        <div class="result">
+          <div class="result-title">CONGRATULATIONS</div>
+          <div class="result-text">
+            Your entry was selected as a winner.
+            ${entry.result.position
+              ? `<br>Position: ${escapeHTML(entry.result.position)}`
+              : ""}
+            ${entry.result.prize_amount !== null &&
+              entry.result.prize_amount !== undefined
+              ? `<br>Prize: ${formatMoney(entry.result.prize_amount)}`
+              : ""}
+          </div>
+        </div>
+      `;
+    } else {
+      resultHTML = `
+        <div class="result">
+          <div class="result-title">RESULT PUBLISHED</div>
+          <div class="result-text">
+            The results for this competition have been published.
+            Your entry was not selected as a winner.
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    resultHTML = `
+      <div class="result">
+        <div class="result-title">RESULT UPDATE</div>
+        <div class="result-text">
+          Competition results have not yet been published.
+        </div>
+      </div>
+    `;
+  }
+
+  const noteHTML = entry.admin_notes
+    ? `
+      <div class="admin-note">
+        <strong>Admin note:</strong>
+        ${escapeHTML(entry.admin_notes)}
+      </div>
+    `
+    : "";
+
+  const method = entry.submission_method
+    ? entry.submission_method.replaceAll("_", " ")
+    : "Not available";
+
+  return `
+    <article class="entry">
+
+      <div class="entry-top">
+        <div>
+          <div class="entry-title">
+            ${escapeHTML(entry.competition_title)}
+          </div>
+
+          <div class="entry-category">
+            ${escapeHTML(entry.competition_category || "Competition")}
+          </div>
+        </div>
+
+        <span class="status ${status.className}">
+          ${escapeHTML(status.label)}
+        </span>
+      </div>
+
+      <div class="entry-details">
+
+        <div>
+          <div class="detail-label">SUBMITTED</div>
+          <div class="detail-value">
+            ${escapeHTML(formatDate(entry.submitted_at))}
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-label">SUBMISSION TYPE</div>
+          <div class="detail-value">
+            ${escapeHTML(method)}
+          </div>
+        </div>
+
+      </div>
+
+      ${entry.file_name
+        ? `<div class="admin-note">
+            <strong>File:</strong> ${escapeHTML(entry.file_name)}
+          </div>`
+        : ""}
+
+      ${entry.submission_link
+        ? `<div class="admin-note">
+            <strong>Submitted link:</strong>
+            ${escapeHTML(entry.submission_link)}
+          </div>`
+        : ""}
+
+      ${resultHTML}
+      ${noteHTML}
+
+    </article>
+  `;
+}
+
+function showError(message) {
+  document.getElementById("entries").innerHTML = `
+    <div class="error">
+      <p>${escapeHTML(message)}</p>
+      <button class="retry" onclick="loadHistory()">
+        TRY AGAIN
+      </button>
+    </div>
+  `;
+
+  document.getElementById("entryCount").textContent =
+    "Unable to load";
+}
+
+async function loadHistory() {
+  const container = document.getElementById("entries");
+
+  if (!token) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="loading">
+      <p>Loading your competition history...</p>
+    </div>
+  `;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "apikey": "feihiswrariohtdxmfkl"
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showError(
+          "Your login session could not be verified. Please sign in again."
+        );
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to load competition history."
+      );
+    }
+
+    const entries = Array.isArray(result.entries)
+      ? result.entries
+      : [];
+
+    const wins = entries.filter(entry =>
+      entry.results_published &&
+      entry.result?.selected === true
+    ).length;
+
+    document.getElementById("totalEntries").textContent =
+      entries.length;
+
+    document.getElementById("winningEntries").textContent =
+      wins;
+
+    document.getElementById("entryCount").textContent =
+      `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
+
+    if (entries.length === 0) {
+      container.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">🏆</div>
+          <h3>No Competition Entries Yet</h3>
+          <p>
+            When you enter an AHRUH competition,
+            your submission and results will appear here.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = entries
+      .map(renderEntry)
+      .join("");
+
+  } catch (error) {
+    console.error("Competition history error:", error);
+
+    showError(
+      error.message || "Something went wrong. Please try again."
+    );
+  }
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

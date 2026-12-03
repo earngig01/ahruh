@@ -30,12 +30,9 @@ button{cursor:pointer}
 .eyebrow{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px}
 .hero h1{font-size:26px;margin:9px 0}
 .hero p{font-size:11px;color:var(--muted);line-height:1.7;max-width:600px}
-
-/* Eligibility progress */
 .eligibility-panel{
-  margin:0 0 20px;padding:16px;
-  border:1px solid rgba(232,184,78,.23);border-radius:13px;
-  background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.96));
+  margin:0 0 20px;padding:16px;border:1px solid rgba(232,184,78,.23);
+  border-radius:13px;background:linear-gradient(145deg,rgba(20,47,79,.9),rgba(8,25,47,.96));
 }
 .eligibility-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .eligibility-heading h2{font-size:13px}
@@ -52,7 +49,6 @@ button{cursor:pointer}
 .eligibility-note{margin-top:14px;padding:11px;border-radius:8px;font-size:10px;line-height:1.7;color:#e4d5b4;background:rgba(232,184,78,.07);border:1px solid rgba(232,184,78,.15)}
 .eligibility-note.good{color:#a5f3ce;background:rgba(64,217,154,.08);border-color:rgba(64,217,154,.2)}
 .eligibility-loading{color:var(--muted);font-size:10px;line-height:1.7}
-
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
 .tab{flex-shrink:0;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);padding:10px 14px;border-radius:9px;font-size:10px;font-weight:800}
 .tab.active{color:var(--goldLight);border-color:rgba(232,184,78,.55);background:rgba(232,184,78,.1)}
@@ -86,9 +82,19 @@ button{cursor:pointer}
 .info-panel h3{font-size:11px;color:var(--goldLight);margin-bottom:9px}
 .info-panel p,.info-panel li{font-size:10px;color:#d2ddec;line-height:1.8}
 .info-panel ul{padding-left:17px}
-.prize-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px}
+.prize-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:10px}
 .prize-row:last-child{border:0}
 .prize-row strong{color:var(--goldLight)}
+.winner-panel{border-color:rgba(64,217,154,.25);background:linear-gradient(145deg,rgba(19,65,62,.3),rgba(8,25,47,.95))}
+.winner-panel h3{color:#8df0c0}
+.winner-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.winner-row:last-child{border:0}
+.winner-left{min-width:0}
+.winner-position{display:block;color:var(--goldLight);font-size:10px;font-weight:900;margin-bottom:5px}
+.winner-name{display:block;color:#fff;font-size:11px;font-weight:800;overflow-wrap:anywhere}
+.winner-id{display:block;color:var(--muted);font-size:9px;margin-top:4px;overflow-wrap:anywhere}
+.winner-prize{color:#8df0c0;font-size:12px;font-weight:900;white-space:nowrap}
+.results-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:10px}
 .form-panel{margin-top:18px;padding:15px;border-radius:13px;border:1px solid var(--line);background:rgba(16,39,70,.65)}
 .form-panel h2{font-size:14px;margin-bottom:6px}
 .form-help{font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:14px}
@@ -163,8 +169,6 @@ button{cursor:pointer}
 
 <script>
 const API="https://feihiswrariohtdxmfkl.supabase.co/functions/v1/member-competitions";
-
-/* IMPORTANT: Match login.html, which saves the token in localStorage. */
 const token=localStorage.getItem("ahruh_token");
 
 let competitions=[];
@@ -255,14 +259,12 @@ function prizeSummary(competition){
   return money(competition.total_prize_amount);
 }
 
-/* Backend eligibility response includes completed_sessions and active_days. */
 function getEligibilityValues(data){
   const e=data||{};
   const completedSessions=Number(
     e.completed_sessions??e.qualifying_sessions??e.sessions_completed??e.sessions??0
   );
   const requiredSessions=Number(e.required_sessions??20);
-
   const completedDays=Number(
     e.active_days??e.completed_days??e.qualifying_days??e.days_completed??e.days??0
   );
@@ -451,6 +453,63 @@ async function openCompetition(id){
   }
 }
 
+/* Safely read a winner's display name from the data returned by the backend. */
+function getWinnerName(winner){
+  const fullName=[
+    winner.first_name,
+    winner.last_name
+  ].filter(Boolean).join(" ").trim();
+
+  return fullName ||
+    winner.full_name ||
+    winner.name ||
+    winner.member_name ||
+    winner.registration_name ||
+    winner.member_id ||
+    winner.registration_id ||
+    "Winning member";
+}
+
+function renderPublishedWinners(item){
+  if(!item.results_published)return "";
+
+  const winners=item.winners||[];
+
+  if(!winners.length){
+    return `
+      <div class="info-panel winner-panel">
+        <h3>🏆 COMPETITION RESULTS</h3>
+        <p>The results have been published.</p>
+        <p class="results-note">Winner details are not available in the response received.</p>
+      </div>`;
+  }
+
+  const sorted=[...winners].sort(
+    (a,b)=>Number(a.position||0)-Number(b.position||0)
+  );
+
+  return `
+    <div class="info-panel winner-panel">
+      <h3>🏆 COMPETITION WINNERS</h3>
+      ${sorted.map(winner=>{
+        const name=getWinnerName(winner);
+        const memberId=winner.member_id||"";
+        const showMemberId=memberId&&memberId!==name;
+
+        return `
+          <div class="winner-row">
+            <div class="winner-left">
+              <span class="winner-position">POSITION ${escapeHTML(winner.position??"-")}</span>
+              <span class="winner-name">${escapeHTML(name)}</span>
+              ${showMemberId?`<span class="winner-id">Member ID: ${escapeHTML(memberId)}</span>`:""}
+            </div>
+            <span class="winner-prize">${money(winner.prize_amount)}</span>
+          </div>`;
+      }).join("")}
+      <p class="results-note">Congratulations to all the selected winners.</p>
+    </div>`;
+}
+
 function renderDetails(item,submission){
   const container=document.getElementById("competitionDetails");
   const status=statusOf(item);
@@ -471,17 +530,6 @@ function renderDetails(item,submission){
 
   const image=item.image_url
     ?`<img class="detail-image" src="${escapeHTML(item.image_url)}" alt="Competition image">`
-    :"";
-
-  const publishedWinners=item.results_published
-    ?`<div class="info-panel">
-        <h3>COMPETITION RESULTS</h3>
-        ${(item.winners||[]).map(winner=>`
-          <div class="prize-row">
-            <span>Position ${escapeHTML(winner.position)}</span>
-            <strong>${money(winner.prize_amount)}</strong>
-          </div>`).join("")||"<p>Results have been published.</p>"}
-      </div>`
     :"";
 
   let submissionHTML="";
@@ -525,6 +573,8 @@ function renderDetails(item,submission){
         <p>This competition is no longer accepting entries.</p>
       </div>`;
   }
+
+  const publishedWinners=renderPublishedWinners(item);
 
   container.innerHTML=`
     <div class="eyebrow">${escapeHTML(item.category||"AHRUH COMPETITION")}</div>

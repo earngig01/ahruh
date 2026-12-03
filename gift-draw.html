@@ -97,6 +97,83 @@ button {
   max-width:560px;
 }
 
+/* Mining eligibility */
+.eligibility-panel {
+  border:1px solid rgba(216,173,85,.24);
+  background:linear-gradient(145deg,rgba(19,42,67,.88),rgba(9,25,44,.92));
+  border-radius:11px;
+  padding:13px;
+  margin:0 0 18px;
+}
+
+.eligibility-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.eligibility-top strong {
+  font-size:12px;
+  color:var(--gold2);
+}
+
+.eligibility-badge {
+  font-size:9px;
+  font-weight:800;
+  padding:5px 8px;
+  border-radius:20px;
+  background:rgba(240,120,120,.12);
+  color:#ffb3ad;
+}
+
+.eligibility-badge.ready {
+  background:rgba(53,201,139,.12);
+  color:#72e5b2;
+}
+
+.eligibility-note {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin-bottom:11px;
+}
+
+.progress-row {
+  margin-top:9px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:10px;
+  color:#dce5ef;
+  margin-bottom:5px;
+}
+
+.progress-track {
+  height:6px;
+  border-radius:10px;
+  background:rgba(255,255,255,.09);
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#bd8c35,#f0d18a);
+  transition:width .35s ease;
+}
+
+.eligibility-foot {
+  margin-top:9px;
+  font-size:10px;
+  color:var(--muted);
+}
+
 .tabs {
   display:flex;
   gap:8px;
@@ -505,6 +582,42 @@ button {
     </p>
   </section>
 
+  <section class="eligibility-panel" id="eligibilityPanel">
+    <div class="eligibility-top">
+      <strong>Gift Draw Eligibility</strong>
+      <span class="eligibility-badge" id="eligibilityBadge">CHECKING</span>
+    </div>
+
+    <p class="eligibility-note">
+      To collect a gift, you must complete at least 20 qualifying mining sessions
+      across at least 10 different calendar days. You can still view gifts before qualifying.
+    </p>
+
+    <div class="progress-row">
+      <div class="progress-label">
+        <span>Completed mining sessions</span>
+        <span id="sessionProgressText">0 / 20</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="sessionProgressBar"></div>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-label">
+        <span>Different active days</span>
+        <span id="dayProgressText">0 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="dayProgressBar"></div>
+      </div>
+    </div>
+
+    <div class="eligibility-foot" id="eligibilityFoot">
+      Complete qualifying mining sessions to unlock gift claims.
+    </div>
+  </section>
+
   <div id="pageMessage" class="message"></div>
 
   <nav class="tabs">
@@ -639,6 +752,7 @@ let gifts = [];
 let sessions = [];
 let claims = [];
 let selectedGift = null;
+let eligibility = null;
 
 function getToken() {
   return localStorage.getItem("ahruh_token");
@@ -662,9 +776,7 @@ function clearMessage(elementId = "pageMessage") {
   element.style.display = "none";
 }
 
-// IMPORTANT:
 // This function does not delete the member's login token.
-// A Gift Draw authentication error is displayed on the page instead.
 async function apiRequest(path = "", options = {}) {
   const token = getToken();
 
@@ -776,6 +888,56 @@ function escapeAttribute(value) {
   return escapeHtml(value);
 }
 
+function renderEligibility(data) {
+  eligibility = data || null;
+
+  const completed = Math.max(
+    0,
+    Number(data?.completed_sessions || 0)
+  );
+
+  const requiredSessions = Math.max(
+    1,
+    Number(data?.required_sessions || 20)
+  );
+
+  const activeDays = Math.max(
+    0,
+    Number(data?.active_days || 0)
+  );
+
+  const requiredDays = Math.max(
+    1,
+    Number(data?.required_days || 10)
+  );
+
+  const eligible = data?.eligible === true;
+
+  document.getElementById("sessionProgressText").textContent =
+    `${Math.min(completed, requiredSessions)} / ${requiredSessions}`;
+
+  document.getElementById("dayProgressText").textContent =
+    `${Math.min(activeDays, requiredDays)} / ${requiredDays}`;
+
+  document.getElementById("sessionProgressBar").style.width =
+    `${Math.min(100, completed / requiredSessions * 100)}%`;
+
+  document.getElementById("dayProgressBar").style.width =
+    `${Math.min(100, activeDays / requiredDays * 100)}%`;
+
+  const badge = document.getElementById("eligibilityBadge");
+
+  badge.textContent = eligible
+    ? "ELIGIBLE TO COLLECT"
+    : "NOT YET ELIGIBLE";
+
+  badge.classList.toggle("ready", eligible);
+
+  document.getElementById("eligibilityFoot").textContent = eligible
+    ? "You have met the mining requirement. You may collect one gift in an active Gift Draw session."
+    : `You still need ${Math.max(0, requiredSessions - completed)} qualifying session(s) and ${Math.max(0, requiredDays - activeDays)} active day(s) to unlock gift claims.`;
+}
+
 function renderGifts() {
   const grid = document.getElementById("giftGrid");
   const count = document.getElementById("giftCount");
@@ -812,6 +974,12 @@ function renderGifts() {
       disabled = true;
     } else if (!gift.available) {
       buttonText = "NO LONGER AVAILABLE";
+      disabled = true;
+    } else if (!eligibility?.eligible) {
+      buttonText = "NOT YET ELIGIBLE";
+      disabled = true;
+    } else if (gift.can_claim === false) {
+      buttonText = "NOT AVAILABLE TO CLAIM";
       disabled = true;
     }
 
@@ -911,6 +1079,13 @@ function formatDate(value) {
 function openClaim(giftId) {
   const gift = gifts.find(item => item.id === giftId);
 
+  if (!eligibility?.eligible) {
+    showMessage(
+      "You must complete 20 qualifying mining sessions across at least 10 different days before collecting a gift."
+    );
+    return;
+  }
+
   if (!gift || !gift.can_claim) {
     showMessage(
       "This gift is no longer available for your account."
@@ -959,6 +1134,15 @@ document.getElementById("claimForm").addEventListener(
     event.preventDefault();
 
     if (!selectedGift) return;
+
+    if (!eligibility?.eligible) {
+      showMessage(
+        "You are not yet eligible to collect a gift.",
+        "error",
+        "claimMessage"
+      );
+      return;
+    }
 
     clearMessage("claimMessage");
 
@@ -1066,6 +1250,7 @@ async function loadGiftData() {
   gifts = data.gifts || [];
   claims = data.my_claims || [];
 
+  renderEligibility(data.eligibility);
   renderGifts();
 
   const historyData = await apiRequest("?action=my_claims");

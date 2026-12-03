@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | AHRUH</title>
+
+<style>
+:root {
+  --navy: #071426;
+  --navy2: #0d2039;
+  --gold: #d9ad52;
+  --gold-light: #f2d48d;
+  --white: #f7f8fc;
+  --muted: #aab6c8;
+  --line: rgba(255,255,255,.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 5%, rgba(217,173,82,.12), transparent 28%),
+    linear-gradient(145deg, #071426, #0a1930 60%, #071426);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 22px 18px 45px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 27px;
+}
+
+.back {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 22px;
+  background: rgba(255,255,255,.035);
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.top-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 25px;
+}
+
+.section-title {
+  margin: 25px 2px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.settings-card {
+  border: 1px solid var(--line);
+  background: rgba(13,32,57,.88);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.setting-row {
+  min-height: 75px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--gold-light);
+  background: rgba(217,173,82,.10);
+  font-size: 18px;
+}
+
+.setting-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-info strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.setting-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.setting-value {
+  color: var(--gold-light);
+  font-size: 11px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.switch {
+  position: relative;
+  width: 45px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: #34445a;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 19px;
+  width: 19px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: .25s;
+}
+
+.switch input:checked + .slider {
+  background: var(--gold);
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+  background: #172033;
+}
+
+.info-box {
+  border: 1px solid rgba(217,173,82,.2);
+  background: rgba(217,173,82,.055);
+  border-radius: 15px;
+  padding: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.info-box strong {
+  display: block;
+  color: var(--gold-light);
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.action-link {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logout-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 26px;
+  border: 1px solid rgba(255,105,105,.3);
+  border-radius: 13px;
+  background: rgba(180,45,45,.10);
+  color: #ffaaaa;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-button:active {
+  transform: scale(.99);
+}
+
+.status-message {
+  color: var(--gold-light);
+  font-size: 11px;
+  min-height: 17px;
+  margin: 10px 2px 0;
+}
+
+.footer {
+  text-align: center;
+  color: #78889f;
+  font-size: 11px;
+  margin-top: 30px;
+  letter-spacing: .3px;
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <header class="topbar">
+    <a class="back" href="dashboard.html" aria-label="Back to dashboard">‹</a>
+    <div>
+      <div class="brand">AHRU<span>H</span></div>
+      <div class="top-label">Account Preferences</div>
+    </div>
+  </header>
+
+  <h1 class="heading">Settings</h1>
+  <p class="intro">
+    Manage your app preferences and review your account security information.
+  </p>
+
+  <h2 class="section-title">App Preferences</h2>
+
+  <section class="settings-card">
+
+    <div class="setting-row">
+      <div class="setting-icon">◐</div>
+      <div class="setting-info">
+        <strong>App Appearance</strong>
+        <small>Your AHRUH interface uses the official navy and gold theme.</small>
+      </div>
+      <div class="setting-value">Navy & Gold</div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-icon">✦</div>
+      <div class="setting-info">
+        <strong>Reduce Animations</strong>
+        <small>Reduce visual movement and transitions on this device.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="reduceMotion">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+  </section>
+
+  <div class="status-message" id="saveMessage" aria-live="polite"></div>
+
+  <h2 class="section-title">Account & Security</h2>
+
+  <section class="settings-card">
+
+    <div class="setting-row">
+      <div class="setting-icon">👤</div>
+      <div class="setting-info">
+        <strong>My Profile</strong>
+        <small>View or update your personal information.</small>
+      </div>
+      <a class="action-link" href="profile.html">Open ›</a>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-icon">🔒</div>
+      <div class="setting-info">
+        <strong>Account Security</strong>
+        <small>Keep your login details private. Never share your password.</small>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-icon">✉</div>
+      <div class="setting-info">
+        <strong>Help & Support</strong>
+        <small>Contact the official AHRUH support team.</small>
+      </div>
+      <a class="action-link" href="support.html">Open ›</a>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Important Information</h2>
+
+  <div class="info-box">
+    <strong>Protect your AHRUH account</strong>
+    Never share your password or verification details with anyone.
+    Always access your account through the official AHRUH platform.
+  </div>
+
+  <button class="logout-button" id="logoutButton">
+    Sign Out of AHRUH
+  </button>
+
+  <footer class="footer">
+    AHRUH · Member Settings
+  </footer>
+
+</main>
+
+<script>
+const TOKEN_KEY = "ahruh_token";
+const reduceMotion = document.getElementById("reduceMotion");
+const saveMessage = document.getElementById("saveMessage");
+
+function applyMotionPreference(enabled) {
+  document.body.classList.toggle("reduce-motion", enabled);
+}
+
+function loadSettings() {
+  const saved = localStorage.getItem("ahruh_reduce_motion") === "true";
+  reduceMotion.checked = saved;
+  applyMotionPreference(saved);
+}
+
+reduceMotion.addEventListener("change", function() {
+  const enabled = reduceMotion.checked;
+
+  localStorage.setItem("ahruh_reduce_motion", String(enabled));
+  applyMotionPreference(enabled);
+
+  saveMessage.textContent = "Your preference has been saved on this device.";
+});
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  const confirmed = window.confirm("Are you sure you want to sign out of AHRUH?");
+
+  if (!confirmed) return;
+
+  localStorage.removeItem("ahruh_token");
+  localStorage.removeItem("ahruh_member_id");
+  localStorage.removeItem("ahruh_first_name");
+
+  window.location.href = "login.html";
+});
+
+loadSettings();
+</script>
+
+</body>
+</html>

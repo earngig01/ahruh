@@ -37,7 +37,6 @@ a { color:inherit; text-decoration:none; }
   padding-bottom:85px;
   position:relative;
   overflow:hidden;
-  box-shadow:0 0 30px rgba(0,0,0,.1);
 }
 
 /* HEADER */
@@ -260,6 +259,75 @@ main { padding:19px 15px 22px; }
   color:var(--muted);
   font-size:11px;
   margin-top:5px;
+}
+
+/* NEW TRADING BUTTONS */
+
+.trading-shortcuts {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+  margin-top:17px;
+}
+
+.trading-link {
+  min-height:76px;
+  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:linear-gradient(110deg,#082b49,#0c3a60);
+  border:1px solid rgba(229,189,97,.45);
+  border-radius:15px;
+  color:white;
+  box-shadow:0 5px 16px rgba(7,35,59,.12);
+  transition:transform .2s, box-shadow .2s;
+}
+
+.trading-link:active {
+  transform:scale(.98);
+}
+
+.trading-link-icon {
+  width:47px;
+  height:47px;
+  flex:0 0 47px;
+  display:grid;
+  place-items:center;
+  background:rgba(229,189,97,.14);
+  border:1px solid rgba(229,189,97,.3);
+  border-radius:14px;
+  color:var(--gold);
+}
+
+.trading-link-icon svg {
+  width:26px;
+  height:26px;
+}
+
+.trading-link-text {
+  flex:1;
+  min-width:0;
+}
+
+.trading-link-text strong {
+  display:block;
+  font-size:14px;
+  color:#fff;
+}
+
+.trading-link-text small {
+  display:block;
+  margin-top:5px;
+  font-size:11px;
+  line-height:1.4;
+  color:#d0dce8;
+}
+
+.trading-arrow {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
 }
 
 .info-strip {
@@ -715,6 +783,51 @@ main { padding:19px 15px 22px; }
 
     </section>
 
+    <!-- NEW: TRADING CENTRE AND TRADING WALLET -->
+
+    <section class="trading-shortcuts">
+
+      <a class="trading-link" href="trading.html">
+        <span class="trading-link-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-9"/>
+            <path d="M15 6h6v6"/>
+            <path d="M3 21h18"/>
+          </svg>
+        </span>
+
+        <span class="trading-link-text">
+          <strong>Trading Centre</strong>
+          <small>Choose instruments, select UP or DOWN and place your bookings.</small>
+        </span>
+
+        <span class="trading-arrow">›</span>
+      </a>
+
+      <a class="trading-link" href="trading-wallet.html">
+        <span class="trading-link-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="15" rx="2"/>
+            <path d="M2 9h20"/>
+            <path d="M16 15h2"/>
+            <path d="M6 5V3h13"/>
+          </svg>
+        </span>
+
+        <span class="trading-link-text">
+          <strong>Trading Wallet</strong>
+          <small>View trading winnings, available balance and withdrawal requests.</small>
+        </span>
+
+        <span class="trading-arrow">›</span>
+      </a>
+
+    </section>
+
     <div class="info-strip">
       Choose a section above to continue.
       Each AHRUH activity has its own dedicated page.
@@ -805,6 +918,16 @@ main { padding:19px 15px 22px; }
 
       <a class="menu-link" href="agents.html">
         <span>⭐</span> Agents
+      </a>
+
+      <!-- NEW TRADING MENU LINKS -->
+
+      <a class="menu-link" href="trading.html">
+        <span>📈</span> Trading Centre
+      </a>
+
+      <a class="menu-link" href="trading-wallet.html">
+        <span>💰</span> Trading Wallet
       </a>
 
       <a class="menu-link" href="support.html">
